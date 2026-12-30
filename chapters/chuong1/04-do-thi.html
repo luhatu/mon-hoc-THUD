@@ -1,0 +1,196 @@
+<article class="chapter" data-chapter="1">
+  <h1>Các công cụ đồ thị</h1>
+
+  <section id="c1-bieu-do">
+    <h2>6. Các công cụ đồ thị trong Excel (Slide trang 34–46)</h2>
+
+    <div class="slide-goc">
+      <p><strong>Slide trang 34:</strong> Chương 1 giới thiệu ba loại biểu đồ phân tích chuyên sâu trên file <code>Trình bày dữ liệu/Data Demo - Trình bày dữ liệu.xlsx</code>:</p>
+      <ul>
+        <li><strong>Biểu đồ Histogram:</strong> Khám phá và phân tích tần số trong bảng thống kê (sheet <code>Histo_Graph</code>).</li>
+        <li><strong>Biểu đồ Box plot (Box &amp; Whisker):</strong> Biểu diễn sự phân bố các thành phần, trong đó thể hiện được giá trị nhỏ nhất, lớn nhất của tập dữ liệu (sheet <code>BoxPlot</code>).</li>
+        <li><strong>Biểu đồ Waterfall:</strong> Được sử dụng để chứng minh dữ liệu, từ một vị trí ban đầu, thay đổi như thế nào qua từng bước tăng/giảm (sheet <code>Waterfall</code>).</li>
+      </ul>
+    </div>
+
+    <h3 id="c1-chart-histogram">6.1. Biểu đồ Histogram (Slide trang 35–37)</h3>
+
+    <div class="slide-goc">
+      <p><strong>Slide trang 35–37:</strong> Vẽ biểu đồ Histogram trực tiếp từ cột <code>Điểm môn 1</code> (sheet <code>Histo_Graph</code>), sau đó mở <strong>Format Selection</strong> / <strong>Format Axis</strong> để tùy chỉnh số lượng khoảng (<code>Number of bins</code>) hoặc độ rộng khoảng (<code>Bin width</code>).</p>
+    </div>
+
+    <div class="dien-giai">
+      <p><strong>Biểu đồ Histogram (biểu đồ tần số dạng cột liền nhau)</strong> chia tập dữ liệu số thành các khoảng liên tiếp (<em>bins</em>) và dùng chiều cao cột để biểu diễn số lượng quan sát rơi vào mỗi khoảng.</p>
+      <ul>
+        <li><strong>Khác biệt với biểu đồ cột thông thường (Column Chart):</strong> Các cột trong Histogram nằm <strong>sát nhau</strong> để thể hiện tính liên tục của dữ liệu định lượng (thang khoảng, thang tỷ lệ); còn Column Chart tách rời từng cột để so sánh các hạng mục rời rạc (thang danh nghĩa, thứ bậc).</li>
+        <li><strong>Khi nào dùng:</strong> Muốn xem nhanh hình dạng phân phối điểm số, thu nhập, thời gian giao hàng (tập trung ở mức nào, lệch trái hay lệch phải).</li>
+        <li><strong>Khi nào không dùng:</strong> Không dùng cho dữ liệu định tính dạng chữ (như tên chi nhánh, tên hãng Dell/Lenovo/HP).</li>
+      </ul>
+    </div>
+
+    <div class="vi-du">
+      <p>Trên sheet <code>Histo_Graph</code>, 20 giá trị ở <code>D2:D21</code> (<code>Min = 3</code>, <code>Max = 8</code>) khi vẽ Histogram mặc định được Excel chia thành 3 khoảng đều nhau:</p>
+      <ul>
+        <li><code>[3, 5.4]</code>: có <strong>8</strong> sinh viên (gồm 4 điểm 3, 2 điểm 4, 2 điểm 5).</li>
+        <li><code>(5.4, 7.8]</code>: có <strong>7</strong> sinh viên (gồm 4 điểm 6, 3 điểm 7).</li>
+        <li><code>(7.8, 10.2]</code>: có <strong>5</strong> sinh viên (gồm 5 điểm 8).</li>
+      </ul>
+    </div>
+
+    <div class="thuc-hanh">
+      <ol>
+        <li>Mở sheet <strong>Histo_Graph</strong> trong <code>Data Demo - Trình bày dữ liệu.xlsx</code>.</li>
+        <li>Bôi đen vùng dữ liệu <code>D1:D21</code> (hoặc <code>D2:D21</code>).</li>
+        <li>Vào thẻ <strong>Insert → Recommended Charts → All Charts → Histogram → OK</strong> (hoặc bấm trực tiếp biểu tượng <strong>Insert Statistic Chart → Histogram</strong> trong nhóm <strong>Charts</strong>).</li>
+        <li><strong>Tùy chỉnh số khoảng (Bins) theo Slide trang 36–37:</strong>
+          <ul>
+            <li>Nhấp chọn biểu đồ → vào thẻ <strong>Format → Format Selection</strong> (hoặc nhấp đúp trực tiếp vào nhãn trục ngang bên dưới các cột).</li>
+            <li>Trong khung <strong>Format Axis</strong> bên phải (bảo đảm đang chọn <strong>Horizontal Category Axis</strong> ở mục <strong>Axis Options</strong>), mở nhóm <strong>Bins</strong>.</li>
+            <li>Chọn <strong>Number of bins</strong> và nhập <code>10</code> (như minh họa trên Slide trang 37) rồi nhấn <strong>Enter</strong>. Trục ngang sẽ chia thành 10 khoảng rộng <code>0.5</code> từ <code>[3, 3.5]</code> đến <code>(7.5, 8]</code>.</li>
+            <li>Nếu muốn mỗi cột ứng với đúng <code>1</code> đơn vị điểm, chọn <strong>Bin width</strong> và nhập <code>1</code>. Có thể tích chọn <strong>Overflow bin</strong> (gộp các giá trị lớn hơn một ngưỡng) hoặc <strong>Underflow bin</strong> (gộp các giá trị nhỏ hơn một ngưỡng) khi dữ liệu có giá trị cực trị.</li>
+          </ul>
+        </li>
+      </ol>
+    </div>
+
+    <div class="loi-thuong-gap">
+      <ul>
+        <li><strong>Bôi đen cả cột Họ tên (<code>A1:D21</code>) khi vẽ Histogram:</strong> Biểu đồ sẽ vẽ sai hoặc không chia khoảng đúng. Chỉ chọn <strong>một cột dữ liệu định lượng</strong> cần khảo sát (<code>D1:D21</code>).</li>
+        <li><strong>Không thấy mục Bins trong Format Axis:</strong> Do bạn đang chọn nhầm <em>Chart Area</em> hoặc <em>Vertical Value Axis</em> thay vì <strong>Horizontal Category Axis</strong>.</li>
+      </ul>
+    </div>
+
+    <h3 id="c1-chart-boxplot">6.2. Biểu đồ Box &amp; Whisker — Box Plot (Slide trang 38–39)</h3>
+
+    <div class="slide-goc">
+      <p><strong>Slide trang 38–39:</strong> Chọn vùng điểm ba môn <code>D1:F21</code> (sheet <code>BoxPlot</code>) → thẻ <strong>Insert → Recommended Charts → All Charts → Box &amp; Whisker → OK</strong>. Slide trang 39 chú thích các thành phần trên biểu đồ của <code>Điểm môn 1</code> (giá trị trung bình <code>5.75</code>, số trung vị <code>6</code>, cùng hai cạnh hộp).</p>
+    </div>
+
+    <div class="dien-giai">
+      <p><strong>Biểu đồ Box &amp; Whisker (biểu đồ hộp và râu)</strong> tóm tắt sự phân bố dữ liệu qua <strong>5 số tóm tắt (five-number summary)</strong> kèm giá trị ngoại lệ và trung bình:</p>
+      <ul>
+        <li><strong>Giá trị nhỏ nhất (Min — đầu râu dưới):</strong> Giá trị thấp nhất không tính ngoại lệ.</li>
+        <li><strong>Tứ phân vị thứ nhất (Q1 — cạnh dưới của hộp):</strong> Mốc chia 25% dữ liệu nhỏ nhất ở phía dưới.</li>
+        <li><strong>Trung vị (Median / Q2 — vạch ngang giữa hộp):</strong> Mốc chia đôi dữ liệu (50% bên dưới, 50% bên trên).</li>
+        <li><strong>Tứ phân vị thứ ba (Q3 — cạnh trên của hộp):</strong> Mốc chia 75% dữ liệu ở phía dưới (25% lớn nhất ở phía trên).</li>
+        <li><strong>Giá trị lớn nhất (Max — đầu râu trên):</strong> Giá trị cao nhất không tính ngoại lệ.</li>
+        <li><strong>Giá trị ngoại lệ (Outliers — các chấm tròn nằm ngoài đầu râu):</strong> Các điểm bất thường nằm ngoài khoảng <code>[Q1 − 1.5 × IQR, Q3 + 1.5 × IQR]</code>, trong đó <code>IQR = Q3 − Q1</code> (khoảng tứ phân vị).</li>
+        <li><strong>Giá trị trung bình (Mean — dấu <code>×</code> trong hộp):</strong> Trung bình cộng của tập dữ liệu.</li>
+      </ul>
+    </div>
+
+    <div class="dinh-chinh">
+      <p><strong>Đính chính so với Slide trang 39:</strong></p>
+      <ul>
+        <li>Slide trang 39 gắn nhãn cạnh dưới hộp là <em>"Trung bình nửa dưới"</em> và cạnh trên hộp là <em>"Trung bình nửa trên"</em>. <strong>Cách gọi này không chính xác về mặt thống kê.</strong></li>
+        <li>Đúng bản chất thống kê, cạnh dưới của hộp là <strong>Tứ phân vị thứ nhất (Q1)</strong> và cạnh trên của hộp là <strong>Tứ phân vị thứ ba (Q3)</strong> — tức là <em>trung vị</em> (không phải trung bình cộng) của nửa dưới và nửa trên. Với dữ liệu <code>Điểm môn 1</code>: trung bình nửa dưới là <code>4.2</code> trong khi <code>Q1 = 4</code>; trung bình nửa trên là <code>7.5</code> trong khi <code>Q3 = 7.75</code> (tính theo phương pháp Exclusive mặc định của Excel).</li>
+      </ul>
+    </div>
+
+    <div class="mo-rong">
+      <p><strong>Cách Excel tính tứ phân vị (Exclusive vs. Inclusive):</strong></p>
+      <ul>
+        <li><strong>Exclusive median</strong> (mặc định của biểu đồ Box &amp; Whisker trong Excel, tương ứng hàm <code class="cong-thuc">QUARTILE.EXC</code>): Loại bỏ phần tử trung vị khi chia đôi tập dữ liệu (nếu số quan sát lẻ) và nội suy ở vị trí <code>p × (n + 1)</code>. Với <code>Điểm môn 1</code> (<code>n = 20</code>): <code>Q1 = 4</code>, <code>Q3 = 7.75</code>.</li>
+        <li><strong>Inclusive median</strong> (tương ứng hàm <code class="cong-thuc">QUARTILE.INC</code>): Giữ lại trung vị và nội suy ở vị trí <code>1 + p × (n − 1)</code>. Với <code>Điểm môn 1</code>: <code>Q1 = 4</code>, <code>Q3 = 7.25</code>.</li>
+        <li>Để chuyển đổi qua lại giữa hai cách tính trên biểu đồ Excel: nhấp chuột phải vào hộp biểu đồ → <strong>Format Data Series… → Series Options → Quartile Calculation</strong> → chọn <strong>Exclusive median</strong> hoặc <strong>Inclusive median</strong>.</li>
+      </ul>
+    </div>
+
+    <div class="vi-du">
+      <p>Kiểm chứng các chỉ số của 3 môn trên sheet <code>BoxPlot</code> (<code>20</code> sinh viên, chế độ <strong>Exclusive median</strong> mặc định của Excel):</p>
+      <table class="bang">
+        <thead>
+          <tr><th>Chỉ số</th><th>Điểm môn 1 (D2:D21)</th><th>Điểm môn 2 (E2:E21)</th><th>Điểm môn 3 (F2:F21)</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Min</td><td>3</td><td>1</td><td>1</td></tr>
+          <tr><td>Q1 (Exclusive / Inclusive)</td><td>4 / 4</td><td>3 / 3</td><td>3.25 / 3.75</td></tr>
+          <tr><td>Trung vị (Median)</td><td>6</td><td>5</td><td>5</td></tr>
+          <tr><td>Trung bình (Mean — dấu ×)</td><td>5.75</td><td>5.55</td><td>5.75</td></tr>
+          <tr><td>Q3 (Exclusive / Inclusive)</td><td>7.75 / 7.25</td><td>8 / 8</td><td>8.75 / 8.25</td></tr>
+          <tr><td>Max</td><td>8</td><td>10</td><td>10</td></tr>
+          <tr><td>Ngoại lệ (Outliers)</td><td>Không có</td><td>Không có</td><td>Không có</td></tr>
+        </tbody>
+      </table>
+      <p>Nhìn vào bảng và biểu đồ: <code>Điểm môn 1</code> tập trung chặt hơn (<code>3</code> đến <code>8</code>), trong khi <code>Điểm môn 2</code> và <code>Điểm môn 3</code> phân tán rộng hơn từ <code>1</code> đến <code>10</code>.</p>
+    </div>
+
+    <div class="thuc-hanh">
+      <ol>
+        <li>Mở sheet <strong>BoxPlot</strong> trong <code>Data Demo - Trình bày dữ liệu.xlsx</code>.</li>
+        <li>Bôi đen vùng dữ liệu 3 cột điểm: <code>D1:F21</code>.</li>
+        <li>Vào thẻ <strong>Insert → Recommended Charts → All Charts → Box &amp; Whisker → OK</strong>.</li>
+        <li>(Tùy chọn) Để thêm chú thích hoặc xem các thành phần: nhấp vào biểu đồ → bấm nút dấu cộng <strong>(+) Chart Elements</strong> → tích <strong>Legend</strong> (để phân biệt 3 môn theo màu) hoặc <strong>Data Labels</strong>. Nhấp chuột phải vào một hộp → <strong>Format Data Series…</strong> để bật/tắt <em>Show inner points</em>, <em>Show outlier points</em>, <em>Show mean markers</em> hoặc đổi <em>Quartile Calculation</em>.</li>
+      </ol>
+    </div>
+
+    <h3 id="c1-chart-waterfall">6.3. Biểu đồ Waterfall (Slide trang 40–46)</h3>
+
+    <div class="slide-goc">
+      <p><strong>Slide trang 40–46:</strong> Trên sheet <code>Waterfall</code> (chỉ số CPI giai đoạn 2005–2019):</p>
+      <ul>
+        <li>Bước 1 (Slide trang 40): Tính cột chênh lệch <code>Base</code> tại <code>B3</code> bằng công thức <code class="cong-thuc">=C3-C2</code> rồi sao chép xuống <code>B16</code>.</li>
+        <li>Bước 2–7 (Slide trang 40): Chọn <code>B1:B16</code> → <strong>Insert → Recommended Charts → All Charts → Waterfall → OK</strong>.</li>
+        <li>Bước 8–14 (Slide trang 41–45): Nhấp chuột phải vào biểu đồ → <strong>Select Data…</strong> → ở phần <strong>Horizontal (Category) Axis Labels</strong> nhấn <strong>Edit</strong> → chọn vùng năm <code>=Waterfall!$A$2:$A$16</code> → nhấn <strong>OK → OK</strong>.</li>
+      </ul>
+    </div>
+
+    <div class="dien-giai">
+      <p><strong>Biểu đồ Waterfall (biểu đồ thác nước)</strong> trực quan hóa quá trình tích lũy: bắt đầu từ một giá trị gốc ban đầu (năm 2005 = <code>200</code>), mỗi cột tiếp theo bay lơ lửng ở đúng độ cao kết thúc của cột trước đó để cho thấy từng bước <strong>tăng (màu xanh dương — Increase)</strong> hay <strong>giảm (màu cam — Decrease)</strong> đã đưa tổng thể đến mức cuối cùng như thế nào.</p>
+    </div>
+
+    <div class="dinh-chinh">
+      <p><strong>Đính chính dữ liệu giữa Slide trang 40–46 và file bài tập (sheet <code>Waterfall</code>):</strong></p>
+      <ul>
+        <li>Trong file <code>Data Demo - Trình bày dữ liệu.xlsx</code> (sheet <code>Waterfall</code>), cột <code>Base</code> (<code>B2:B16</code>) đã được nhập sẵn giá trị chênh lệch, nhưng ô <code>C16</code> (CPI năm 2019) đang bị nhập nhầm là <strong><code>150</code></strong> (trong khi ảnh chụp Slide trang 40–46 là <strong><code>450</code></strong> = <code>420 + 30</code>).</li>
+        <li>Nếu bạn tự gõ lại công thức <code class="cong-thuc">=C3-C2</code> từ <code>B3</code> kéo xuống <code>B16</code> mà không sửa ô <code>C16</code> thành <code>450</code>, ô <code>B16</code> sẽ cho kết quả <code>-270</code> (<code>150 - 420</code>) thay vì <code>30</code> như biểu đồ mẫu trên Slide trang 46. Nếu dùng luôn cột <code>Base</code> có sẵn trong file thì biểu đồ vẫn khớp hình trang 46.</li>
+      </ul>
+    </div>
+
+    <div class="thuc-hanh">
+      <ol>
+        <li>Mở sheet <strong>Waterfall</strong>. Kiểm tra ô <code>C16</code>: nếu muốn tính lại cột <code>B</code> bằng công thức, sửa <code>C16</code> thành <code>450</code>, sau đó tại <code>B3</code> nhập <code class="cong-thuc">=C3-C2</code> và kéo xuống đến <code>B16</code> (giữ nguyên <code>B2 = 200</code>).</li>
+        <li>Bôi đen vùng <code>B1:B16</code>.</li>
+        <li>Vào thẻ <strong>Insert → Recommended Charts → All Charts → Waterfall → OK</strong>.</li>
+        <li>Nhấp chuột phải vào vùng biểu đồ → chọn <strong>Select Data…</strong>.</li>
+        <li>Tại cột bên phải <strong>Horizontal (Category) Axis Labels</strong>, bấm nút <strong>Edit</strong> → chọn vùng năm <code>A2:A16</code> (Excel điền <code>=Waterfall!$A$2:$A$16</code>) → bấm <strong>OK</strong> → bấm <strong>OK</strong>.</li>
+        <li>(Tùy chọn) Nếu muốn đặt cột năm đầu tiên (2005) hoặc thêm một cột Tổng kết cuối cùng chạm trục 0 với màu xám (<em>Total</em>), nhấp đúp chọn riêng cột đó trên biểu đồ → nhấp chuột phải → chọn <strong>Set as Total</strong>.</li>
+      </ol>
+      <p><strong>Kết quả mong đợi:</strong> Biểu đồ hiển thị đầy đủ các năm <code>2005–2019</code> ở trục ngang, các bước tăng màu xanh (<code>2006: +50</code>, <code>2007: +50</code>, <code>2009: +70</code>, <code>2012: +80</code>, <code>2013: +40</code>, <code>2014: +30</code>, <code>2017: +70</code>, <code>2018: +20</code>, <code>2019: +30</code>) và các bước giảm màu cam (<code>2008: -20</code>, <code>2010: -30</code>, <code>2011: -60</code>, <code>2015: -50</code>, <code>2016: -30</code>), đạt mức tích lũy cuối cùng <code>450</code>.</p>
+    </div>
+
+    <div class="loi-thuong-gap">
+      <ul>
+        <li><strong>Chọn cả 2 cột Năm và Base (<code>A1:B16</code>) khi chèn Waterfall:</strong> Excel có thể hiểu nhầm cột Năm (2005, 2006…) là một chuỗi số liệu cộng dồn chứ không phải nhãn trục ngang. Làm đúng theo slide: chỉ chọn <code>B1:B16</code> rồi gắn trục ngang <code>A2:A16</code> bằng <strong>Select Data → Horizontal Axis Labels → Edit</strong>.</li>
+        <li><strong>Chọn nhầm cột CPI (<code>C1:C16</code>) thay vì cột chênh lệch Base (<code>B1:B16</code>):</strong> Khi đó biểu đồ sẽ cộng dồn <code>200 + 250 + 300 + …</code> thành hàng nghìn thay vì thể hiện mức biến động qua từng năm.</li>
+      </ul>
+    </div>
+
+    <div class="tu-kiem-tra">
+      <p><strong>Câu 1:</strong> Trong biểu đồ Box &amp; Whisker (Slide trang 39), đường ngang chia đôi bên trong hộp và dấu <code>×</code> lần lượt đại diện cho đại lượng nào? Cạnh trên của hộp là đại lượng gì?</p>
+      <details>
+        <summary>Xem đáp án</summary>
+        <p>Đường ngang bên trong hộp là <strong>Trung vị (Median / Q2)</strong>; dấu <code>×</code> là <strong>Giá trị trung bình (Mean)</strong>; cạnh trên của hộp là <strong>Tứ phân vị thứ ba (Q3)</strong> (không phải "trung bình nửa trên").</p>
+      </details>
+
+      <p><strong>Câu 2:</strong> Trong biểu đồ Histogram (Slide trang 37), nếu bạn chỉ chọn 1 cột số liệu <code>Điểm môn 1</code> (<code>Min = 3</code>, <code>Max = 8</code>) và đặt <code>Number of bins = 10</code> thì độ rộng mỗi khoảng là bao nhiêu?</p>
+      <details>
+        <summary>Xem đáp án</summary>
+        <p>Độ rộng mỗi khoảng là <code>(8 − 3) / 10 = 0.5</code>, bắt đầu từ <code>[3, 3.5]</code> đến <code>(7.5, 8]</code>.</p>
+      </details>
+
+      <p><strong>Câu 3:</strong> Khi vẽ biểu đồ Waterfall cho dữ liệu 2005–2019, vì sao phải dùng cột chênh lệch <code>Base</code> (<code>=C3-C2</code>) mà không vẽ trực tiếp bằng cột <code>CPI</code>?</p>
+      <details>
+        <summary>Xem đáp án</summary>
+        <p>Vì biểu đồ Waterfall tự cộng dồn giá trị của các cột nối tiếp nhau. Nếu đưa cột <code>CPI</code> (đã là giá trị cộng dồn) vào, biểu đồ sẽ cộng chồng các mức CPI lên nhau sai bản chất; phải dùng mức thay đổi tăng/giảm của từng năm (<code>Base</code>).</p>
+      </details>
+    </div>
+
+    <div class="giang-vien">
+      <ul>
+        <li>Khi giảng Slide trang 39, nhắc rõ sinh viên sửa chú thích "Trung bình nửa dưới / nửa trên" thành <strong>Q1 / Q3</strong> và kiểm chứng ngay bằng hàm <code class="cong-thuc">=QUARTILE.EXC(...)</code> so với <code class="cong-thuc">=QUARTILE.INC(...)</code> trên sheet <code>BoxPlot</code>.</li>
+        <li>Nhắc sinh viên kiểm tra ô <code>C16</code> trong sheet <code>Waterfall</code> (<code>150</code> trong file so với <code>450</code> trên slide) nếu yêu cầu sinh viên tự gõ công thức <code class="cong-thuc">=C3-C2</code>.</li>
+      </ul>
+    </div>
+  </section>
+</article>
