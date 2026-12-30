@@ -1,0 +1,498 @@
+<article class="chapter" data-chapter="1">
+  <h1>Công cụ dò tìm, thống kê và PivotTable</h1>
+
+  <section id="c1-do-tim">
+    <h2>2. Các công cụ dò tìm dữ liệu (Slide trang 16–21)</h2>
+
+    <div class="slide-goc">
+      <p><strong>Slide trang 16–18:</strong> Nhóm <em>Các công cụ trình bày dữ liệu cơ bản</em> gồm 5 mảng: Công cụ dò tìm; Thống kê tần số; Thống kê mô tả; Bảng kết hợp; và Đồ thị. Trong đó, nhóm <strong>Công cụ dò tìm</strong> dùng file <code>Trình bày dữ liệu/Data Demo - Trình bày dữ liệu.xlsx</code>:</p>
+      <ul>
+        <li><strong>Mục đích:</strong> Tìm kiếm dựa trên dữ liệu hiện có.</li>
+        <li><strong>Đối tượng áp dụng:</strong> Dữ liệu định tính, định lượng.</li>
+        <li><strong>Công cụ:</strong> <code>VLOOKUP</code>, <code>HLOOKUP</code>, <code>MATCH</code> và <code>INDEX</code>.</li>
+      </ul>
+    </div>
+
+    <h3 id="c1-vlookup">2.1. Hàm VLOOKUP (Slide trang 19)</h3>
+
+    <div class="slide-goc">
+      <p><strong>Slide trang 19:</strong> Cú pháp <code class="cong-thuc">VLOOKUP(value, Range, Col, Type)</code> (trong Excel là <code class="cong-thuc">VLOOKUP(lookup_value, table_array, col_index_num, [range_lookup])</code>).</p>
+      <p><strong>Yêu cầu:</strong> Hiển thị mức xếp loại của sinh viên tại ô <code>E2</code> rồi sao chép đến <code>E11</code> (sheet <code>Vlookup</code>).</p>
+      <p><strong>Câu hỏi trên slide trang 19:</strong></p>
+      <ol>
+        <li>Tại sao lại lựa chọn VLOOKUP?</li>
+        <li>Tại sao giá trị cuối cùng trong công thức là TRUE chứ không phải là FALSE?</li>
+      </ol>
+    </div>
+
+    <div class="dien-giai">
+      <p><strong>VLOOKUP (Vertical Lookup)</strong> là hàm dò tìm theo <strong>cột dọc</strong>: tìm <code>lookup_value</code> trong <strong>cột đầu tiên bên trái</strong> của bảng tra cứu (<code>table_array</code>), sau đó trả về giá trị nằm trên cùng hàng đó tại cột thứ <code>col_index_num</code>.</p>
+      <ul>
+        <li><strong>Khi nào dùng:</strong> Khi bảng tra cứu xếp theo chiều dọc (mỗi mức/mã nằm trên một hàng) và cột khóa tìm kiếm nằm ở <em>bên trái</em> cột kết quả.</li>
+        <li><strong>Khi nào không dùng:</strong> Khi bảng tra cứu xếp theo chiều ngang (dùng <code>HLOOKUP</code>) hoặc cột cần lấy kết quả nằm bên trái cột khóa tìm kiếm (dùng <code>INDEX/MATCH</code> hoặc <code>XLOOKUP</code>).</li>
+        <li><strong>Trả lời câu hỏi 1 (Slide trang 19):</strong> Chọn <code>VLOOKUP</code> vì bảng xếp loại (<code>H2:I6</code>) được bố trí theo chiều dọc (cột <code>H</code> chứa mốc điểm, cột <code>I</code> chứa xếp loại tương ứng).</li>
+        <li><strong>Trả lời câu hỏi 2 (Slide trang 19):</strong> Dùng <code class="cong-thuc">TRUE</code> (dò tìm tương đối / gần đúng — <em>approximate match</em>) vì điểm trung bình của sinh viên có thể là bất kỳ số nào (ví dụ <code>3</code>, <code>5</code>, <code>6</code>, <code>7</code>) nằm trong một khoảng điểm chứ không trùng khớp hoàn toàn với các mốc <code>0, 4, 6.5, 8, 9</code>. Khi dùng <code>TRUE</code>, Excel tìm mốc <strong>lớn nhất nhỏ hơn hoặc bằng</strong> giá trị dò. Điều kiện bắt buộc là cột đầu tiên của bảng dò (<code>H2:H6</code>) phải <strong>sắp xếp theo thứ tự tăng dần</strong>.</li>
+      </ul>
+    </div>
+
+    <div class="dinh-chinh">
+      <p><strong>Đính chính so với Slide trang 19:</strong></p>
+      <ul>
+        <li>Ảnh chụp trên Slide trang 19 ghi công thức <code class="cong-thuc">=VLOOKUP(D2,$H$2:$I$7,2,TRUE)</code> (vùng bảng kéo tới dòng 7 bị trống) và điểm của các sinh viên trong ảnh khác với file bài tập (trong ảnh, Trần Viết Đức có điểm là 4, Lê Ngọc Anh là 3…).</li>
+        <li>Trong file <code>Data Demo - Trình bày dữ liệu.xlsx</code> (sheet <code>Vlookup</code>), bảng xếp loại nằm gọn ở vùng <code>$H$2:$I$6</code> và điểm của Trần Viết Đức là <code>9</code> (Lê Ngọc Anh là <code>7</code>). Tài liệu hướng dẫn công thức và kết quả theo đúng dữ liệu trong file.</li>
+      </ul>
+    </div>
+
+    <div class="vi-du">
+      <p>Trong sheet <code>Vlookup</code>, sinh viên <code>10001 — Lê Ngọc Anh</code> (ô <code>D2 = 7</code>) được so sánh với cột ngưỡng tăng dần <code>{0; 4; 6.5; 8; 9}</code>:</p>
+      <ul>
+        <li>Mốc lớn nhất <code>&lt;= 7</code> là <code>6.5</code> (hàng thứ 3 của vùng <code>H2:I6</code>) → trả về cột thứ 2 là <strong>Khá</strong>.</li>
+        <li>Sinh viên <code>10005 — Trần Viết Đức</code> (<code>D6 = 9</code>) → khớp mốc <code>9</code> → <strong>Xuất sắc</strong>.</li>
+      </ul>
+    </div>
+
+    <div class="thuc-hanh">
+      <ol>
+        <li>Mở file <code>Trình bày dữ liệu/Data Demo - Trình bày dữ liệu.xlsx</code>, chọn sheet <strong>Vlookup</strong>.</li>
+        <li>Chọn ô <code>E2</code> và nhập công thức: <code class="cong-thuc">=VLOOKUP(D2,$H$2:$I$6,2,TRUE)</code>.</li>
+        <li>Nhấn <strong>Enter</strong>, sau đó kéo Fill Handle (dấu cộng đen ở góc dưới bên phải ô <code>E2</code>) xuống đến <code>E11</code>.</li>
+      </ol>
+      <table class="bang">
+        <thead>
+          <tr>
+            <th>Ô</th>
+            <th>Sinh viên</th>
+            <th>Điểm trung bình (cột D)</th>
+            <th>Kết quả Xếp loại (cột E)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>E2</td><td>Lê Ngọc Anh</td><td>7</td><td>Khá</td></tr>
+          <tr><td>E3</td><td>Nguyễn Thị Cơ</td><td>3</td><td>Yếu</td></tr>
+          <tr><td>E4</td><td>Nguyễn Thị Thu Cúc</td><td>5</td><td>Trung bình</td></tr>
+          <tr><td>E5</td><td>Lâm Phúc Duy</td><td>8</td><td>Giỏi</td></tr>
+          <tr><td>E6</td><td>Trần Viết Đức</td><td>9</td><td>Xuất sắc</td></tr>
+          <tr><td>E7</td><td>Nguyễn Quốc Hào</td><td>6</td><td>Trung bình</td></tr>
+          <tr><td>E8</td><td>Nguyễn Thị Tuyết Hằng</td><td>6</td><td>Trung bình</td></tr>
+          <tr><td>E9</td><td>Nguyễn Thúy Hằng</td><td>7</td><td>Khá</td></tr>
+          <tr><td>E10</td><td>Âu Thị Thu Hiền</td><td>4</td><td>Trung bình</td></tr>
+          <tr><td>E11</td><td>Lê Thị Mỹ Hiền</td><td>8</td><td>Giỏi</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="loi-thuong-gap">
+      <ul>
+        <li><strong>Quên cố định bảng tra cứu (<code>$H$2:$I$6</code>):</strong> Nếu viết <code>H2:I6</code> rồi kéo xuống <code>E11</code>, vùng bảng sẽ trượt thành <code>H11:I15</code> và báo lỗi <code>#N/A</code>. Luôn nhấn phím <code>F4</code> để khóa tuyệt đối vùng bảng.</li>
+        <li><strong>Dùng <code>FALSE</code> cho thang điểm liên tục:</strong> Các điểm như <code>3, 5, 6, 7</code> không tồn tại trong cột <code>H</code> nên sẽ trả về <code>#N/A</code>.</li>
+        <li><strong>Bảng ngưỡng không sắp xếp tăng dần:</strong> Khi dùng <code>TRUE</code> mà bảng tra cứu không xếp từ nhỏ đến lớn, <code>VLOOKUP</code> sẽ trả về kết quả sai hoặc <code>#N/A</code>.</li>
+      </ul>
+    </div>
+
+    <h3 id="c1-hlookup">2.2. Hàm HLOOKUP (Slide trang 20)</h3>
+
+    <div class="slide-goc">
+      <p><strong>Slide trang 20:</strong> Cú pháp <code class="cong-thuc">HLOOKUP(value, Range, Row, Type)</code> (slide ghi tham số thứ 3 là <em>Col</em>, thực chất với <code>HLOOKUP</code> là chỉ số hàng <em>Row</em>).</p>
+      <p><strong>Yêu cầu:</strong> Hiển thị mức xếp loại của sinh viên dựa vào bảng xếp loại bố trí theo hàng ngang (sheet <code>Hlookup</code>).</p>
+    </div>
+
+    <div class="dien-giai">
+      <p><strong>HLOOKUP (Horizontal Lookup)</strong> hoạt động tương tự <code>VLOOKUP</code> nhưng tìm kiếm theo <strong>hàng ngang</strong>: dò <code>lookup_value</code> trên <strong>hàng đầu tiên</strong> của bảng tra cứu và trả về giá trị tại cột khớp ở hàng thứ <code>row_index_num</code>. Khi dùng tham số <code class="cong-thuc">TRUE</code>, các giá trị ở hàng đầu tiên của bảng dò bắt buộc phải sắp xếp <strong>tăng dần từ trái sang phải</strong>.</p>
+    </div>
+
+    <div class="dinh-chinh">
+      <p><strong>Đính chính so với Slide trang 20:</strong></p>
+      <ul>
+        <li><strong>Vị trí ô và cột:</strong> Ảnh Slide trang 20 đặt bảng dữ liệu ở cột <code>K:O</code> (công thức tại <code>O2</code> là <code class="cong-thuc">=HLOOKUP(N2,$K$14:$O$15,2,TRUE)</code>). Trong file bài tập (sheet <code>Hlookup</code>), bảng dữ liệu nằm ở cột <code>A:E</code> (công thức nhập tại <code>E2</code>) và bảng xếp loại nằm ở <code>A14:E15</code>.</li>
+        <li><strong>Chênh lệch ngưỡng xếp loại "Trung bình":</strong> Trên sheet <code>Vlookup</code> (và ảnh Slide trang 20), ngưỡng "Trung bình" là <strong>4</strong>; nhưng trong sheet <code>Hlookup</code> của file bài tập, ô <code>B14</code> ghi ngưỡng là <strong>4.5</strong> (nên sinh viên <code>10009 — Âu Thị Thu Hiền</code> có điểm <code>4</code> sẽ xếp loại <code>Yếu</code> ở sheet <code>Hlookup</code>, khác với <code>Trung bình</code> ở sheet <code>Vlookup</code>). Khi làm bài kiểm tra, <strong>cần hỏi giảng viên chốt</strong> dùng ngưỡng <code>4</code> hay <code>4.5</code>.</li>
+        <li><strong>Dấu cách thừa ở nhãn:</strong> Ô <code>C15</code> trong sheet <code>Hlookup</code> chứa chuỗi <code>"Khá "</code> (có một dấu cách thừa phía sau chữ <em>Khá</em>). Nếu sau này dùng hàm đếm theo chữ <code>"Khá"</code> mà không xóa dấu cách thừa hoặc dùng <code>TRIM()</code>, công thức đếm sẽ không khớp.</li>
+        <li><strong>Lỗi câu hỏi và tham số trên slide:</strong> Slide trang 20 ghi nhầm câu hỏi 1 là <em>"Tại sao lại lựa chọn VLOOKUP?"</em> (đúng ra là <strong>HLOOKUP</strong>) và viết tên tham số thứ 3 là <code>Col</code> (đúng ra là <strong>Row</strong> — chỉ số hàng).</li>
+      </ul>
+    </div>
+
+    <div class="thuc-hanh">
+      <ol>
+        <li>Chọn sheet <strong>Hlookup</strong> trong file <code>Data Demo - Trình bày dữ liệu.xlsx</code>.</li>
+        <li>Tại ô <code>E2</code>, nhập công thức: <code class="cong-thuc">=HLOOKUP(D2,$A$14:$E$15,2,TRUE)</code>.</li>
+        <li>Sao chép công thức xuống đến ô <code>E11</code>.</li>
+      </ol>
+      <p><strong>Kết quả mong đợi theo đúng dữ liệu hiện tại của sheet <code>Hlookup</code>:</strong> <code>E2</code>: <em>Khá </em>, <code>E3</code>: <em>Yếu</em>, <code>E4</code>: <em>Trung bình</em>, <code>E5</code>: <em>Giỏi</em>, <code>E6</code>: <em>Xuất sắc</em>, <code>E7</code>: <em>Trung bình</em>, <code>E8</code>: <em>Trung bình</em>, <code>E9</code>: <em>Khá </em>, <code>E10</code> (điểm 4): <strong>Yếu</strong> (vì <code>4 &lt; 4.5</code>), <code>E11</code>: <em>Giỏi</em>.</p>
+    </div>
+
+    <h3 id="c1-index">2.3. Hàm INDEX và kết hợp INDEX – MATCH (Slide trang 21)</h3>
+
+    <div class="slide-goc">
+      <p><strong>Slide trang 21:</strong> Sử dụng hàm <code class="cong-thuc">INDEX(Range, Row, Column)</code> để hiển thị thông tin của sinh viên có số thứ tự bất kỳ.</p>
+      <p><strong>Câu hỏi trên slide trang 21:</strong> <em>"Điều gì xảy ra nếu tại ô B17, ta cung cấp các số lần lượt 2, 3, … 10?"</em></p>
+    </div>
+
+    <div class="dien-giai">
+      <p>Hàm <code>INDEX(array, row_num, [column_num])</code> trả về giá trị (hoặc toàn bộ một hàng/cột) nằm tại giao điểm của dòng <code>row_num</code> và cột <code>column_num</code> trong vùng <code>array</code>.</p>
+      <ul>
+        <li>Khi truyền <code>column_num = 0</code>, hàm <code>INDEX</code> trả về <strong>toàn bộ hàng</strong> <code>row_num</code> của bảng dữ liệu (trên Microsoft 365, công thức sẽ tự động <strong>tràn — spill</strong> sang các cột bên phải).</li>
+        <li>Khi ghép với hàm <code>MATCH(lookup_value, lookup_array, 0)</code> (trả về vị trí dòng/cột của giá trị cần tìm), cặp <strong>INDEX – MATCH</strong> giải quyết được nhược điểm của <code>VLOOKUP</code> vì có thể dò từ phải sang trái hoặc dò hai chiều linh hoạt.</li>
+      </ul>
+    </div>
+
+    <div class="dinh-chinh">
+      <p><strong>Đính chính so với Slide trang 21:</strong></p>
+      <ul>
+        <li>Slide trang 21 minh họa vùng dữ liệu tới cột <code>K</code> (<code>$A$2:$K$11</code>), ô nhập STT là <code>B14</code>, hàng kết quả là <code>A17:K17</code> và công thức <code class="cong-thuc">=INDEX($A$2:$K$11,$B$14,0)</code>.</li>
+        <li>Trong sheet <code>Index</code> của file <code>Data Demo - Trình bày dữ liệu.xlsx</code>, bảng dữ liệu chỉ có <strong>6 cột</strong> (<code>A5:F14</code> — từ <code>MSSV</code> đến <code>Điểm môn 3</code>), ô nhập STT là <strong><code>B17</code></strong> (đang chứa giá trị <code>1</code>), và hàng cần hiển thị kết quả nằm ở <strong><code>A20:F20</code></strong> (ngay dưới hàng tiêu đề <code>A19:F19</code>). Ngoài ra, điểm của sinh viên <code>10005 — Trần Viết Đức</code> trong sheet <code>Index</code> là <code>Điểm môn 1 = 8</code> (không phải <code>9</code> như ở sheet <code>Vlookup</code>).</li>
+      </ul>
+    </div>
+
+    <div class="thuc-hanh">
+      <ol>
+        <li>Mở sheet <strong>Index</strong>. Kiểm tra bảng dữ liệu từ <code>A5:F14</code> và ô nhập STT tại <code>B17</code> (hiện bằng <code>1</code>).</li>
+        <li>Tại ô <code>A20</code> (chỉ nhập duy nhất vào <code>A20</code> trên Microsoft 365, để trống <code>B20:F20</code>), nhập công thức: <code class="cong-thuc">=INDEX($A$5:$F$14,$B$17,0)</code> rồi nhấn <strong>Enter</strong>.</li>
+        <li>Công thức sẽ tự tràn (spill) đủ 6 cột từ <code>A20</code> đến <code>F20</code>: <code>10001 | Lê Ngọc | Anh | 7 | 8 | 7</code>.</li>
+        <li><em>Cách tương thích mọi phiên bản Excel (nếu cần sao chép công thức sang phải):</em> Nhập tại <code>A20</code> công thức <code class="cong-thuc">=INDEX($A$5:$F$14,$B$17,COLUMNS($A$20:A20))</code> rồi kéo ngang đến <code>F20</code>.</li>
+      </ol>
+      <p><strong>Trả lời câu hỏi Slide trang 21:</strong> Khi thay đổi ô <code>B17</code> lần lượt thành <code>2, 3, …, 10</code>, dòng kết quả <code>A20:F20</code> sẽ tự động cập nhật sang thông tin và điểm số của sinh viên thứ 2, 3, …, 10 tương ứng (ví dụ <code>B17 = 5</code> trả về <code>10005 | Trần Viết | Đức | 8 | 10 | 8</code>; <code>B17 = 10</code> trả về <code>10010 | Lê Thị Mỹ | Hiền | 8 | 5 | 5</code>). Nếu nhập số lớn hơn 10 (vượt số dòng của <code>$A$5:$F$14</code>), Excel sẽ báo lỗi <code>#REF!</code>.</p>
+    </div>
+
+    <div class="loi-thuong-gap">
+      <ul>
+        <li><strong>Lỗi <code>#SPILL!</code> trên Microsoft 365:</strong> Xảy ra khi bạn nhập <code class="cong-thuc">=INDEX($A$5:$F$14,$B$17,0)</code> ở <code>A20</code> rồi lại sao chép công thức này sang <code>B20:F20</code>. Vì công thức tại <code>A20</code> cần các ô <code>B20:F20</code> trống để tràn kết quả 6 cột, hãy xóa nội dung ở <code>B20:F20</code> hoặc dùng hàm <code>COLUMNS($A$20:A20)</code> cho tham số cột.</li>
+      </ul>
+    </div>
+
+    <div class="tu-kiem-tra">
+      <p><strong>Câu 1:</strong> Trong sheet <code>Hlookup</code>, vì sao điểm trung bình <code>4</code> của Âu Thị Thu Hiền lại cho kết quả <em>Yếu</em> thay vì <em>Trung bình</em> như sheet <code>Vlookup</code>?</p>
+      <details>
+        <summary>Xem đáp án</summary>
+        <p>Vì bảng xếp loại trong sheet <code>Hlookup</code> đặt ngưỡng "Trung bình" ở ô <code>B14</code> là <code>4.5</code> (lớn hơn <code>4</code>), nên hàm <code>HLOOKUP(..., TRUE)</code> lùi về mốc trước đó là <code>0</code> (<code>Yếu</code>). Trong khi sheet <code>Vlookup</code> đặt ngưỡng này là <code>4</code>.</p>
+      </details>
+
+      <p><strong>Câu 2:</strong> Nếu bảng tra cứu <code>H2:I6</code> bị đảo lộn thứ tự thành <code>9, 8, 6.5, 4, 0</code> thì công thức <code class="cong-thuc">=VLOOKUP(D2,$H$2:$I$6,2,TRUE)</code> sẽ bị gì?</p>
+      <details>
+        <summary>Xem đáp án</summary>
+        <p>Công thức sẽ trả về kết quả sai hoặc lỗi <code>#N/A</code>, vì chế độ dò tương đối (<code>TRUE</code>) yêu cầu cột đầu tiên của bảng tra cứu bắt buộc phải sắp xếp theo thứ tự <strong>tăng dần</strong>.</p>
+      </details>
+    </div>
+  </section>
+
+  <section id="c1-thong-ke-tan-so">
+    <h2>3. Thống kê tần số (Slide trang 22–26)</h2>
+
+    <div class="slide-goc">
+      <p><strong>Slide trang 22:</strong></p>
+      <ul>
+        <li><strong>Mục đích:</strong> Mô tả sự xuất hiện của từng giá trị trong dữ liệu.</li>
+        <li><strong>Đối tượng áp dụng:</strong> Dữ liệu định tính; hoặc dữ liệu định lượng (có số giá trị phân biệt dưới 10).</li>
+        <li><strong>Các tiêu chí thống kê:</strong> Tần số (frequency), tần suất (relative frequency).</li>
+        <li><strong>Công cụ:</strong> Hàm <code>COUNTIF</code>, hàm <code>COUNTIFS</code>, hàm <code>FREQUENCY</code>, chức năng <strong>Data Analysis &gt; Histogram</strong>.</li>
+      </ul>
+    </div>
+
+    <div class="dien-giai">
+      <p><strong>Tần số</strong> là số lần xuất hiện của một giá trị (hoặc một nhóm giá trị) trong tập dữ liệu; <strong>tần suất</strong> là tỷ lệ phần trăm của tần số đó trên tổng số quan sát (<code class="cong-thuc">Tần số / Tổng số quan sát</code>). Khi dữ liệu định lượng có quá nhiều giá trị rời rạc khác nhau (trên 10 mức), ta không đếm từng số lẻ mà gom vào các khoảng (<em>bin</em>) bằng <code>FREQUENCY</code> hoặc <code>Histogram</code>.</p>
+    </div>
+
+    <h3 id="c1-countif">3.1. Hàm COUNTIF (Slide trang 23)</h3>
+
+    <div class="slide-goc">
+      <p><strong>Slide trang 23:</strong> Đếm tần số điểm môn 1 từ <code>1</code> đến <code>10</code> (sheet <code>Countif</code>) và tính tần suất phần trăm.</p>
+    </div>
+
+    <div class="dinh-chinh">
+      <p><strong>Đính chính so với Slide trang 23:</strong></p>
+      <ul>
+        <li>Slide trang 23 ghi công thức tại <code>G3</code> là <code class="cong-thuc">=COUNTIF($D$2:$D$21,$F$3:$F$12)</code>. Nếu nhập như vậy rồi kéo xuống <code>G12</code>, hoặc khi <code>G4:G12</code> đã có dữ liệu, Microsoft 365 sẽ báo lỗi <code>#SPILL!</code> vì tham số tiêu chí là cả một mảng 10 ô.</li>
+        <li>Công thức đúng tại <code>G3</code> để sao chép xuống <code>G12</code> phải dùng từng ô tiêu chí đơn lẻ: <code class="cong-thuc">=COUNTIF($D$2:$D$21,F3)</code>.</li>
+      </ul>
+    </div>
+
+    <div class="thuc-hanh">
+      <ol>
+        <li>Mở sheet <strong>Countif</strong> (gồm 20 sinh viên, <code>Điểm môn 1</code> tại <code>D2:D21</code>; lưu ý điểm của Trần Viết Đức ở sheet này là <code>8</code>).</li>
+        <li>Tại ô <code>G3</code>, nhập: <code class="cong-thuc">=COUNTIF($D$2:$D$21,F3)</code> và sao chép xuống đến <code>G12</code>.</li>
+        <li>Tại ô <code>G13</code>, tính tổng: <code class="cong-thuc">=SUM(G3:G12)</code> (kết quả: <code>20</code>).</li>
+        <li>Tại ô <code>H3</code>, tính tần suất: <code class="cong-thuc">=G3/$G$13</code>, định dạng kiểu phần trăm (<strong>Home → Number → %</strong>, tăng 1 chữ số thập phân) và sao chép xuống <code>H12</code>. Tại <code>H13</code> nhập <code class="cong-thuc">=SUM(H3:H12)</code> (kết quả: <code>100.0%</code>).</li>
+      </ol>
+      <table class="bang">
+        <thead>
+          <tr><th>Điểm (F3:F12)</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9</th><th>10</th><th>Tổng</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Tần số (G3:G13)</td><td>0</td><td>0</td><td>4</td><td>2</td><td>2</td><td>4</td><td>3</td><td>5</td><td>0</td><td>0</td><td>20</td></tr>
+          <tr><td>Tần suất (H3:H13)</td><td>0.0%</td><td>0.0%</td><td>20.0%</td><td>10.0%</td><td>10.0%</td><td>20.0%</td><td>15.0%</td><td>25.0%</td><td>0.0%</td><td>0.0%</td><td>100.0%</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 id="c1-countifs">3.2. Hàm COUNTIFS (Slide trang 24)</h3>
+
+    <div class="slide-goc">
+      <p><strong>Slide trang 24:</strong> Sử dụng hàm <code class="cong-thuc">COUNTIFS(&lt;Range&gt;, &lt;IF Conditions&gt;)</code> để đếm theo nhiều điều kiện đồng thời (lớp <code>D01</code>/<code>D02</code> và giới tính <code>Nam</code>/<code>Nữ</code> trên sheet <code>Countifs</code>).</p>
+    </div>
+
+    <div class="dien-giai">
+      <p>Khi cần lập bảng chéo 2 chiều giữa hai biến định tính (Lớp và Giới tính), <code>COUNTIF</code> chỉ kiểm tra được 1 điều kiện nên không dùng được; ta dùng <code>COUNTIFS</code> để ghép từng cặp <code>(vùng_điều_kiện_k, điều_kiện_k)</code>. Lưu ý kỹ thuật <strong>tham chiếu hỗn hợp</strong> (<code>$H2</code> cố định cột <code>H</code>, <code>I$1</code> cố định dòng <code>1</code>) để chỉ cần viết một công thức tại <code>I2</code> rồi sao chép ra cả 4 ô <code>I2:J3</code>.</p>
+    </div>
+
+    <div class="thuc-hanh">
+      <ol>
+        <li>Mở sheet <strong>Countifs</strong>.</li>
+        <li>Tại ô <code>I2</code>, nhập: <code class="cong-thuc">=COUNTIFS($E$2:$E$21,$H2,$D$2:$D$21,I$1)</code>.</li>
+        <li>Sao chép sang ô <code>J2</code> và kéo xuống hàng 3 (<code>I3:J3</code>).</li>
+      </ol>
+      <table class="bang">
+        <thead>
+          <tr><th>Lớp \ Giới tính</th><th>Nam (I)</th><th>Nữ (J)</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>D01 (H2)</td><td>3</td><td>7</td></tr>
+          <tr><td>D02 (H3)</td><td>4</td><td>6</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 id="c1-frequency">3.3. Hàm FREQUENCY (Slide trang 25)</h3>
+
+    <div class="slide-goc">
+      <p><strong>Slide trang 25:</strong> Sử dụng hàm <code class="cong-thuc">FREQUENCY(&lt;Range1&gt;, &lt;Range2&gt;)</code> với <code>Range1</code> là vùng dữ liệu đếm (<code>D2:D21</code>) và <code>Range2</code> là các giá trị biên (<code>F3:F12</code>). Slide hướng dẫn 3 bước: chọn <code>G3:G12</code>, nhập <code class="cong-thuc">=FREQUENCY(D2:D21,F3:F12)</code>, nhấn giữ <code>Ctrl+Shift+Enter</code>.</p>
+    </div>
+
+    <div class="dien-giai">
+      <p>Hàm <code>FREQUENCY(data_array, bins_array)</code> đếm số lượng phần tử rơi vào từng khoảng nửa mở <code>(bin_trước, bin_hiện_tại]</code>, và <strong>luôn trả về mảng gồm <code>n + 1</code> phần tử</strong> (với <code>n</code> là số giá trị biên trong <code>bins_array</code>; phần tử thứ <code>n + 1</code> đếm các giá trị lớn hơn biên lớn nhất).</p>
+    </div>
+
+    <div class="dinh-chinh">
+      <p><strong>Lưu ý cho Microsoft 365 so với Slide trang 25:</strong></p>
+      <ul>
+        <li>Tổ hợp phím <code>Ctrl+Shift+Enter</code> (công thức mảng CSE) trên slide là cách làm của <strong>Excel phiên bản cũ</strong> (2016 trở về trước).</li>
+        <li>Trên <strong>Microsoft 365</strong>, <code>FREQUENCY</code> tự động tràn (spill) đủ 11 ô. Nếu ô <code>G13</code> đã chứa chữ/công thức <code>=SUM(G3:G12)</code> mà bạn gõ <code class="cong-thuc">=FREQUENCY(D2:D21,F3:F12)</code> vào <code>G3</code> rồi nhấn <code>Enter</code>, ô <code>G3</code> sẽ báo lỗi <strong><code>#SPILL!</code></strong> vì phần tử tràn thứ 11 (giá trị <code>0</code> cho nhóm <code>&gt;10</code>) đụng vào ô <code>G13</code>.</li>
+        <li><strong>Cách xử lý trên Microsoft 365:</strong> (Cách 1) Dời dòng <code>Tổng</code> xuống hàng 14, chọn ô <code>G3</code> và gõ <code class="cong-thuc">=FREQUENCY(D2:D21,F3:F12)</code> rồi nhấn <code>Enter</code> (hoặc dùng <code class="cong-thuc">=TAKE(FREQUENCY(D2:D21,F3:F12),10)</code> nếu muốn giữ dòng <code>Tổng</code> ở hàng 13); (Cách 2) Nếu muốn giữ nguyên bố cục hàng 13 của file, bôi đen đúng <code>G3:G12</code>, gõ công thức rồi vẫn nhấn <code>Ctrl+Shift+Enter</code> để khóa mảng 10 ô.</li>
+      </ul>
+    </div>
+
+    <div class="thuc-hanh">
+      <ol>
+        <li>Mở sheet <strong>Frequency</strong>.</li>
+        <li>Nếu giữ ô <code>Tổng</code> tại <code>G13</code>: chọn vùng <code>G3:G12</code>, nhập <code class="cong-thuc">=FREQUENCY(D2:D21,F3:F12)</code> và nhấn <code>Ctrl+Shift+Enter</code> (hoặc nhập ở <code>G3</code> công thức <code class="cong-thuc">=TAKE(FREQUENCY(D2:D21,F3:F12),10)</code> rồi nhấn <code>Enter</code> trên Microsoft 365).</li>
+        <li>Tại <code>G13</code> nhập <code class="cong-thuc">=SUM(G3:G12)</code> (<code>20</code>); tại <code>H3</code> nhập <code class="cong-thuc">=G3/$G$13</code> và kéo xuống <code>H12</code>.</li>
+      </ol>
+      <p>Kết quả tần số và tần suất thu được giống hệt bảng ở mục <code>COUNTIF</code>.</p>
+    </div>
+
+    <h3 id="c1-histogram-tool">3.4. Công cụ Data Analysis &gt; Histogram (Slide trang 26)</h3>
+
+    <div class="slide-goc">
+      <p><strong>Slide trang 26:</strong> Sử dụng công cụ <strong>Histogram</strong> trong <strong>Data Analysis</strong> trên sheet <code>Histogram</code> (vùng <code>Bin</code> tại <code>G3:G12</code> chứa các số từ <code>1</code> đến <code>10</code>).</p>
+    </div>
+
+    <div class="dien-giai">
+      <p>Khác với hàm <code>COUNTIF</code>/<code>FREQUENCY</code> (tự cập nhật khi điểm gốc thay đổi), công cụ <strong>Data Analysis → Histogram</strong> sinh ra một bảng giá trị tĩnh (số cố định), nhưng ưu điểm là rất nhanh và tự động kèm thêm dòng <code>More</code> (đếm các giá trị lớn hơn biên cuối) cũng như tùy chọn vẽ luôn biểu đồ cột.</p>
+    </div>
+
+    <div class="thuc-hanh">
+      <ol>
+        <li><strong>Bật Add-in Analysis ToolPak (nếu thẻ Data chưa có nút Data Analysis):</strong> Vào <strong>File → Options → Add-ins</strong>; tại mục <strong>Manage</strong> chọn <strong>Excel Add-ins → Go…</strong>; đánh dấu chọn <strong>Analysis ToolPak → OK</strong>.</li>
+        <li>Mở sheet <strong>Histogram</strong>. Vào thẻ <strong>Data → Data Analysis → Histogram → OK</strong>.</li>
+        <li>Trong hộp thoại <strong>Histogram</strong>:
+          <ul>
+            <li><strong>Input Range:</strong> chọn <code>$D$2:$D$21</code> (hoặc <code>$D$1:$D$21</code> và tích <strong>Labels</strong>).</li>
+            <li><strong>Bin Range:</strong> chọn <code>$G$3:$G$12</code> (hoặc <code>$G$2:$G$12</code> nếu tích <strong>Labels</strong>).</li>
+            <li><strong>Output Range:</strong> chọn <code>$G$2</code> (hoặc chọn <strong>New Worksheet Ply</strong> để xuất sang sheet mới mà không ghi đè vùng mẫu).</li>
+          </ul>
+        </li>
+        <li>Nhấn <strong>OK</strong>. Kết quả trả về cột <code>Bin</code> (<code>1</code> đến <code>10</code> và <code>More</code>) cùng cột <code>Frequency</code> (<code>0, 0, 4, 2, 2, 4, 3, 5, 0, 0</code> và <code>More = 0</code>).</li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="c1-thong-ke-mo-ta">
+    <h2>4. Thống kê mô tả (Slide trang 27–31)</h2>
+
+    <div class="slide-goc">
+      <p><strong>Slide trang 27:</strong></p>
+      <ul>
+        <li><strong>Mục đích:</strong> Mô tả đặc trưng của dữ liệu định lượng.</li>
+        <li><strong>Đối tượng áp dụng:</strong> Dữ liệu định lượng (thang đo khoảng, tỷ lệ).</li>
+        <li><strong>Các tiêu chí thống kê:</strong> Lớn nhất, nhỏ nhất, trung bình, phương sai, …</li>
+        <li><strong>Công cụ:</strong> Chức năng <strong>Data Analysis &gt; Descriptive Statistics</strong> và các hàm Excel (<code>MIN</code>, <code>MAX</code>, <code>AVERAGE</code>, <code>MEDIAN</code>, <code>VAR.P</code>, <code>AVERAGEIFS</code>).</li>
+      </ul>
+    </div>
+
+    <h3 id="c1-descriptive-stats">4.1. Công cụ Data Analysis &gt; Descriptive Statistics (Slide trang 28–29)</h3>
+
+    <div class="slide-goc">
+      <p><strong>Slide trang 28–29:</strong> Chạy <strong>Descriptive Statistics</strong> cho 1 biến (<code>Điểm môn 1</code> ở trang 28) và cho nhiều biến cạnh nhau (<code>Điểm môn 1</code> và <code>Điểm môn 2</code> ở trang 29).</p>
+    </div>
+
+    <div class="dinh-chinh">
+      <p><strong>Lưu ý về dữ liệu sheet <code>Descr_Staticstics</code>:</strong> Slide trang 29 minh họa kết quả chạy Descriptive Statistics cho 2 cột (<code>Điểm môn 1</code> và <code>Điểm môn 2</code>), trong khi sheet <code>Descr_Staticstics</code> của file bài tập chỉ có 1 cột điểm (<code>Điểm môn 1</code> tại <code>D1:D21</code>). Nếu muốn thực hành với nhiều cột cùng lúc, bạn có thể dùng sheet <code>BoxPlot</code> (có đủ <code>Điểm môn 1</code>, <code>Điểm môn 2</code>, <code>Điểm môn 3</code>).</p>
+    </div>
+
+    <div class="thuc-hanh">
+      <ol>
+        <li>Mở sheet <strong>Descr_Staticstics</strong> (20 sinh viên, điểm tại <code>D1:D21</code>).</li>
+        <li>Vào thẻ <strong>Data → Data Analysis → Descriptive Statistics → OK</strong>.</li>
+        <li>Thiết lập các tham số:
+          <ul>
+            <li><strong>Input Range:</strong> <code>$D$1:$D$21</code>.</li>
+            <li><strong>Grouped By:</strong> chọn <strong>Columns</strong>; tích chọn <strong>Labels in first row</strong>.</li>
+            <li><strong>Output Range:</strong> chọn <code>$G$1</code>.</li>
+            <li>Tích chọn <strong>Summary statistics</strong> và <strong>Confidence Level for Mean: 95%</strong>.</li>
+          </ul>
+        </li>
+        <li>Nhấn <strong>OK</strong>.</li>
+      </ol>
+      <table class="bang">
+        <thead>
+          <tr><th>Chỉ số (Output)</th><th>Giá trị tính lại (Điểm môn 1)</th><th>Ý nghĩa thống kê</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Mean</td><td>5.75</td><td>Trung bình cộng (<code>115 / 20</code>)</td></tr>
+          <tr><td>Standard Error</td><td>0.422243</td><td>Sai số chuẩn của trung bình (<code>1.888330 / √20</code>)</td></tr>
+          <tr><td>Median</td><td>6</td><td>Trung vị (trung bình của hai giá trị thứ 10 và 11 sau khi sắp xếp)</td></tr>
+          <tr><td>Mode</td><td>8</td><td>Yếu vị (điểm xuất hiện nhiều nhất: 5 lần)</td></tr>
+          <tr><td>Standard Deviation</td><td>1.888330</td><td>Độ lệch chuẩn mẫu (<code>=STDEV.S(D2:D21)</code>)</td></tr>
+          <tr><td>Sample Variance</td><td>3.565789</td><td>Phương sai mẫu (<code>67.75 / 19</code>, tương ứng <code>=VAR.S(D2:D21)</code>)</td></tr>
+          <tr><td>Kurtosis</td><td>-1.359562</td><td>Độ nhọn phân phối</td></tr>
+          <tr><td>Skewness</td><td>-0.276835</td><td>Độ lệch phân phối</td></tr>
+          <tr><td>Range</td><td>5</td><td>Khoảng biến thiên (<code>Max − Min = 8 − 3</code>)</td></tr>
+          <tr><td>Minimum</td><td>3</td><td>Giá trị nhỏ nhất</td></tr>
+          <tr><td>Maximum</td><td>8</td><td>Giá trị lớn nhất</td></tr>
+          <tr><td>Sum</td><td>115</td><td>Tổng điểm của 20 sinh viên</td></tr>
+          <tr><td>Count</td><td>20</td><td>Số lượng quan sát</td></tr>
+          <tr><td>Confidence Level (95.0%)</td><td>0.883766</td><td>Biên độ tin cậy 95% quanh giá trị trung bình</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 id="c1-ham-mo-ta">4.2. Các hàm thống kê mô tả và phân biệt VAR.P với VAR.S (Slide trang 30)</h3>
+
+    <div class="slide-goc">
+      <p><strong>Slide trang 30:</strong> Dùng các hàm Excel trên sheet <code>Descr_Staticstics2</code> (vùng điểm <code>F2:F21</code>):</p>
+      <ul>
+        <li>Nhỏ nhất (<code>I2</code>): <code class="cong-thuc">=MIN(F2:F21)</code> → <code>3</code></li>
+        <li>Lớn nhất (<code>I3</code>): <code class="cong-thuc">=MAX(F2:F21)</code> → <code>8</code></li>
+        <li>Trung bình (<code>I4</code>): <code class="cong-thuc">=AVERAGE(F2:F21)</code> → <code>5.75</code></li>
+        <li>Trung vị (<code>I5</code>): <code class="cong-thuc">=MEDIAN(F2:F21)</code> → <code>6</code></li>
+        <li>Phương sai (<code>I6</code>): <code class="cong-thuc">=VAR.P(F2:F21)</code> → <code>3.3875</code></li>
+      </ul>
+    </div>
+
+    <div class="dinh-chinh">
+      <p><strong>Lưu ý quan trọng về hai giá trị Phương sai khác nhau (Slide trang 28 và trang 30):</strong></p>
+      <ul>
+        <li>Công cụ <strong>Descriptive Statistics</strong> (Slide trang 28) tính <strong>Phương sai mẫu (Sample Variance)</strong>, tương ứng hàm <code class="cong-thuc">=VAR.S(F2:F21)</code>, công thức chia cho <code>n − 1 = 19</code>, cho kết quả <strong><code>3.565789</code></strong>.</li>
+        <li>Slide trang 30 dùng hàm <code class="cong-thuc">=VAR.P(F2:F21)</code> — đây là <strong>Phương sai tổng thể (Population Variance)</strong>, công thức chia cho <code>N = 20</code>, cho kết quả <strong><code>3.3875</code></strong>.</li>
+        <li>Do mẫu số khác nhau (<code>n − 1</code> so với <code>N</code>) nên hai kết quả này <strong>không giống nhau</strong>: dùng <code>VAR.P</code> khi dữ liệu đã bao phủ toàn bộ tổng thể cần xét (ví dụ toàn bộ 20 sinh viên của danh sách); dùng <code>VAR.S</code> khi dữ liệu là một mẫu rút ra từ tổng thể lớn hơn.</li>
+      </ul>
+    </div>
+
+    <h3 id="c1-averageifs">4.3. Hàm AVERAGEIFS (Slide trang 31)</h3>
+
+    <div class="slide-goc">
+      <p><strong>Slide trang 31:</strong> Sử dụng hàm <code class="cong-thuc">AVERAGEIFS(...)</code> trên sheet <code>Descr_Staticstics3</code> để tính điểm trung bình theo từng <code>Lớp</code> (<code>D01</code>, <code>D02</code>) và <code>Giới tính</code> (<code>Nam</code>, <code>Nữ</code>).</p>
+    </div>
+
+    <div class="dien-giai">
+      <p>Khác với <code>SUMIF</code>/<code>AVERAGEIF</code> (đặt vùng tính toán ở cuối), hàm <code>AVERAGEIFS(average_range, criteria_range1, criteria1, [criteria_range2, criteria2], ...)</code> luôn đặt <strong>vùng cần tính trung bình lên vị trí đầu tiên</strong>, sau đó mới liệt kê từng cặp <em>vùng điều kiện – điều kiện</em>.</p>
+    </div>
+
+    <div class="thuc-hanh">
+      <ol>
+        <li>Mở sheet <strong>Descr_Staticstics3</strong>.</li>
+        <li>Tại ô <code>I2</code>, nhập công thức: <code class="cong-thuc">=AVERAGEIFS($F$2:$F$21,$E$2:$E$21,$H2,$D$2:$D$21,I$1)</code>.</li>
+        <li>Sao chép sang <code>J2</code> và kéo xuống hàng 3 (<code>I3:J3</code>). Định dạng hiển thị 1 chữ số thập phân.</li>
+      </ol>
+      <table class="bang">
+        <thead>
+          <tr><th>Lớp \ Giới tính</th><th>Nam (I)</th><th>Nữ (J)</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>D01 (H2)</td><td>7.0</td><td>4.7 <em>(4.714…)</em></td></tr>
+          <tr><td>D02 (H3)</td><td>6.8 <em>(6.75)</em></td><td>5.7 <em>(5.667…)</em></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="c1-pivottable">
+    <h2>5. Bảng kết hợp — PivotTable (Slide trang 32–33)</h2>
+
+    <div class="slide-goc">
+      <p><strong>Slide trang 32–33:</strong></p>
+      <ul>
+        <li><strong>Mục đích:</strong> Thống kê mô tả/tần số một số biến (biến thống kê) theo một số biến (biến chia nhóm).</li>
+        <li><strong>Đối tượng áp dụng:</strong> Biến chia nhóm là dữ liệu định tính; biến thống kê là dữ liệu định tính hoặc định lượng.</li>
+        <li><strong>Các tiêu chí thống kê:</strong> Đếm, tổng, trung bình, lớn nhất, nhỏ nhất, …</li>
+        <li><strong>Ví dụ (Slide trang 33):</strong> Từ bảng điểm trên sheet <code>Pivot</code>, lập PivotTable tính trung bình <code>Điểm môn 1</code> theo <code>Giới tính</code> (hàng) và <code>Lớp</code> (cột).</li>
+      </ul>
+    </div>
+
+    <div class="dien-giai">
+      <p><strong>PivotTable</strong> là công cụ tổng hợp dữ liệu động mạnh nhất trong Excel: chỉ với thao tác kéo–thả, bạn tạo được ngay bảng kết quả giống <code>COUNTIFS</code> hay <code>AVERAGEIFS</code> mà không cần viết công thức, đồng thời tự động có thêm tổng hàng và tổng cột (<code>Grand Total</code>).</p>
+    </div>
+
+    <div class="mo-rong">
+      <p><strong>Các phép tính PivotTable hỗ trợ:</strong> Ngoài các phép tính cơ bản như <em>Sum</em> (tổng), <em>Count</em> (đếm), <em>Max</em> (lớn nhất), <em>Min</em> (nhỏ nhất), trong hộp thoại <strong>Value Field Settings → Summarize Values By</strong>, PivotTable còn hỗ trợ <strong>Average</strong> (trung bình), <strong>Product</strong> (tích), <strong>Count Numbers</strong> (đếm số), <strong>StdDev / StdDevp</strong> (độ lệch chuẩn mẫu/tổng thể), <strong>Var / Varp</strong> (phương sai mẫu/tổng thể).</p>
+    </div>
+
+    <div class="thuc-hanh">
+      <ol>
+        <li>Mở sheet <strong>Pivot</strong>, chọn một ô bất kỳ trong bảng dữ liệu <code>A1:F21</code>.</li>
+        <li>Vào thẻ <strong>Insert → PivotTable → From Table/Range</strong>. Chọn <strong>Existing Worksheet</strong> (ví dụ đặt tại ô <code>H1</code>) → nhấn <strong>OK</strong>.</li>
+        <li>Trong khung <strong>PivotTable Fields</strong> bên phải, kéo các trường vào 4 vùng:
+          <ul>
+            <li><strong>Rows:</strong> kéo <code>Giới tính</code>.</li>
+            <li><strong>Columns:</strong> kéo <code>Lớp</code>.</li>
+            <li><strong>Values:</strong> kéo <code>Điểm môn 1</code>.</li>
+          </ul>
+        </li>
+        <li>Mặc định Excel để <code>Sum of Điểm môn 1</code>. Nhấp vào mục này ở ô <strong>Values</strong> → chọn <strong>Value Field Settings…</strong> → chọn <strong>Average</strong> → nhấn <strong>OK</strong>.</li>
+        <li>Định dạng số 1 chữ số thập phân (<strong>Number Format → Number → 1 decimal place</strong>).</li>
+      </ol>
+      <table class="bang">
+        <thead>
+          <tr><th>Average of Điểm môn 1</th><th>D01</th><th>D02</th><th>Grand Total</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Nam</td><td>7.0</td><td>6.8 <em>(6.75)</em></td><td>6.9 <em>(6.857)</em></td></tr>
+          <tr><td>Nữ</td><td>4.7 <em>(4.714)</em></td><td>5.7 <em>(5.667)</em></td><td>5.2 <em>(5.154)</em></td></tr>
+          <tr><td><strong>Grand Total</strong></td><td><strong>5.4</strong></td><td><strong>6.1</strong></td><td><strong>5.8</strong> <em>(5.75)</em></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="loi-thuong-gap">
+      <ul>
+        <li><strong>Quên đổi phép tính từ Sum sang Average:</strong> PivotTable mặc định tính <code>Sum</code> với cột số và <code>Count</code> với cột chữ; luôn kiểm tra tiêu đề góc trên trái của PivotTable.</li>
+        <li><strong>Sửa dữ liệu nguồn nhưng PivotTable không tự nhảy:</strong> PivotTable không tự cập nhật tức thì như công thức; khi dữ liệu gốc thay đổi, phải nhấp chuột phải vào PivotTable → chọn <strong>Refresh</strong> (hoặc nhấn <code>Alt + F5</code>).</li>
+      </ul>
+    </div>
+
+    <div class="tu-kiem-tra">
+      <p><strong>Câu 1:</strong> Trong sheet <code>Descr_Staticstics2</code>, giá trị phương sai của <code>F2:F21</code> khi dùng <code class="cong-thuc">=VAR.P(F2:F21)</code> là bao nhiêu và vì sao khác với mục <em>Sample Variance</em> trong Data Analysis &gt; Descriptive Statistics?</p>
+      <details>
+        <summary>Xem đáp án</summary>
+        <p><code class="cong-thuc">=VAR.P(F2:F21)</code> cho kết quả <strong>3.3875</strong> (chia cho <code>N = 20</code> — phương sai tổng thể). Còn <em>Sample Variance</em> của Descriptive Statistics (tương ứng <code>VAR.S</code>) cho kết quả <strong>3.565789</strong> vì chia cho <code>n − 1 = 19</code> (phương sai mẫu).</p>
+      </details>
+
+      <p><strong>Câu 2:</strong> Tại sao trên Microsoft 365, nếu nhập <code class="cong-thuc">=COUNTIF($D$2:$D$21,$F$3:$F$12)</code> vào ô <code>G3</code> rồi sao chép xuống <code>G4:G12</code> sẽ bị lỗi <code>#SPILL!</code>?</p>
+      <details>
+        <summary>Xem đáp án</summary>
+        <p>Vì truyền cả mảng 10 ô <code>$F$3:$F$12</code> vào tham số tiêu chí khiến công thức ở <code>G3</code> muốn tràn kết quả xuống <code>G4:G12</code>, nhưng các ô bên dưới đã có công thức khác chắn đường. Để sao chép từng dòng, tại <code>G3</code> phải viết <code class="cong-thuc">=COUNTIF($D$2:$D$21,F3)</code>.</p>
+      </details>
+
+      <p><strong>Câu 3:</strong> Trong PivotTable ở sheet <code>Pivot</code>, làm thế nào để đổi từ tổng điểm (<code>Sum</code>) sang điểm trung bình (<code>Average</code>)?</p>
+      <details>
+        <summary>Xem đáp án</summary>
+        <p>Trong khung <strong>PivotTable Fields → Values</strong>, nhấp vào trường <code>Sum of Điểm môn 1</code> → chọn <strong>Value Field Settings…</strong> → chọn hàm <strong>Average</strong> → nhấn <strong>OK</strong>.</p>
+      </details>
+    </div>
+
+    <div class="giang-vien">
+      <ul>
+        <li>Chốt trước với sinh viên quy ước ngưỡng "Trung bình" (<code>4</code> hay <code>4.5</code>) giữa hai sheet <code>Vlookup</code> và <code>Hlookup</code>, cũng như nhắc lỗi dấu cách thừa ở chữ <code>"Khá "</code> trong sheet <code>Hlookup</code>.</li>
+        <li>Nhấn mạnh sự khác nhau về hành vi mảng động của Microsoft 365 đối với hàm <code>INDEX(..., 0)</code>, <code>COUNTIF(..., F3:F12)</code> và <code>FREQUENCY</code> để sinh viên hiểu rõ nguyên nhân lỗi <code>#SPILL!</code> khi thực hành theo slide cũ.</li>
+        <li>So sánh trực tiếp kết quả <code>Descr_Staticstics3</code> (<code>AVERAGEIFS</code>) và <code>Pivot</code> (<code>PivotTable</code>) để sinh viên thấy PivotTable giải quyết cùng bài toán nhanh hơn nhiều khi có nhiều phân nhóm.</li>
+      </ul>
+    </div>
+  </section>
+</article>
