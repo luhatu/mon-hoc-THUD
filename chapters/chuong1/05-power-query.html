@@ -1,0 +1,271 @@
+<article class="chapter" data-chapter="1">
+  <h1>Power Query</h1>
+
+  <section id="c1-pq-gioi-thieu">
+    <h2>7. Giới thiệu về Power Query (Slide trang 47–63)</h2>
+
+    <div class="slide-goc">
+      <p><strong>Slide trang 47–51:</strong> Trong chuỗi công cụ phân tích hiện đại <strong>Excel → Power Query → Power Pivot → Power BI</strong> (Slide trang 48), <strong>Power Query</strong> là công cụ do Microsoft phát triển để hỗ trợ biến đổi và chuẩn bị dữ liệu theo quy trình <strong>ETL</strong> (<em>Extract</em> — trích xuất, <em>Transform</em> — chuyển đổi, <em>Load</em> — tải dữ liệu) từ nhiều nguồn khác nhau trước khi đưa vào hệ thống đích (Microsoft, 2022).</p>
+      <ul>
+        <li>Ngôn ngữ nền tảng của Power Query là <strong>M (M Code)</strong>; mọi thao tác nhấp chọn trong giao diện đều tự động được dịch thành mã M.</li>
+        <li><strong>Power Query Editor</strong> là cửa sổ làm việc chuyên biệt bên trong Power Query để làm sạch, đổi cấu trúc hoặc tạo thêm cột tính toán.</li>
+      </ul>
+    </div>
+
+    <div class="dinh-chinh">
+      <p><strong>Đính chính so với Slide trang 51:</strong></p>
+      <ul>
+        <li>Slide trang 51 ghi <em>"Power Query có sẵn dưới dạng add-in trong Excel và được tích hợp trong Power BI"</em>.</li>
+        <li><strong>Thông tin chính xác (theo Microsoft Support):</strong> Từ phiên bản <strong>Excel 2016 trở lên</strong> (bao gồm Excel 2019, 2021 và Microsoft 365), Power Query đã được <strong>tích hợp sẵn (built-in)</strong> ngay trên thẻ <strong>Data</strong> (nhóm <em>Get &amp; Transform Data</em>), người dùng không cần cài đặt thêm add-in. Dạng add-in tải ngoài chỉ áp dụng cho hai phiên bản cũ là <strong>Excel 2010</strong> và <strong>Excel 2013</strong>.</li>
+      </ul>
+    </div>
+
+    <div class="dien-giai">
+      <p>Trong thực tế, dữ liệu kế toán hoặc bán hàng hiếm khi "sạch" ngay từ đầu: có khi bảng được chia ngang theo 12 tháng, có khi nằm rải rác trong nhiều file theo từng năm, hoặc cột mã khách hàng bị gộp chung với tên. Nếu chỉnh tay bằng Excel thông thường, mỗi tháng có dữ liệu mới bạn lại phải làm lại từ đầu. Power Query ghi nhớ toàn bộ các bước xử lý (<em>Applied Steps</em>) như một công thức tự động; lần sau chỉ cần nhấn <strong>Refresh</strong> là dữ liệu mới tự động đi qua đúng quy trình cũ.</p>
+    </div>
+
+    <svg viewBox="0 0 680 120" width="680" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Sơ đồ quy trình ETL trong Power Query: Extract, Transform, Load">
+      <rect x="10" y="16" width="190" height="86" rx="8" fill="#eaf1fb" stroke="#1d4ed8" stroke-width="2" />
+      <text x="105" y="45" text-anchor="middle" font-size="14" font-weight="bold" fill="#1d4ed8">1. Extract (Trích xuất)</text>
+      <text x="105" y="68" text-anchor="middle" font-size="13" fill="#334155">Kết nối Excel, CSV, TXT,</text>
+      <text x="105" y="87" text-anchor="middle" font-size="13" fill="#334155">Folder, Web, CSDL…</text>
+
+      <line x1="200" y1="59" x2="235" y2="59" stroke="#1d4ed8" stroke-width="2" />
+      <polygon points="234,53 244,59 234,65" fill="#1d4ed8" />
+
+      <rect x="244" y="16" width="190" height="86" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="2" />
+      <text x="339" y="45" text-anchor="middle" font-size="14" font-weight="bold" fill="#047857">2. Transform (Biến đổi)</text>
+      <text x="339" y="68" text-anchor="middle" font-size="13" fill="#334155">Tách cột, Unpivot, lọc,</text>
+      <text x="339" y="87" text-anchor="middle" font-size="13" fill="#334155">đổi kiểu, thêm cột tính</text>
+
+      <line x1="434" y1="59" x2="469" y2="59" stroke="#059669" stroke-width="2" />
+      <polygon points="468,53 478,59 468,65" fill="#059669" />
+
+      <rect x="478" y="16" width="190" height="86" rx="8" fill="#fffbeb" stroke="#d97706" stroke-width="2" />
+      <text x="573" y="45" text-anchor="middle" font-size="14" font-weight="bold" fill="#b45309">3. Load (Tải dữ liệu)</text>
+      <text x="573" y="68" text-anchor="middle" font-size="13" fill="#334155">Đưa ra Table, PivotTable,</text>
+      <text x="573" y="87" text-anchor="middle" font-size="13" fill="#334155">Connection hoặc Data Model</text>
+    </svg>
+
+    <h3 id="c1-pq-giao-dien">7.1. Vị trí, giao diện Power Query Editor và 3 nhóm tính năng (Slide trang 52–63)</h3>
+
+    <div class="slide-goc">
+      <p><strong>Slide trang 52–63:</strong></p>
+      <ul>
+        <li><strong>Ưu điểm (Slide trang 53):</strong> Dễ sử dụng (không cần viết code), kết nối đa dạng nguồn dữ liệu, xử lý dữ liệu lớn nhanh, quy trình tự động định kỳ, tránh lặp lại thao tác thủ công.</li>
+        <li><strong>Vị trí công cụ (Slide trang 55):</strong>
+          <ul>
+            <li><em>Microsoft 365:</em> thẻ <strong>Data → Get &amp; Transform Data → Get Data</strong>.</li>
+            <li><em>Excel 2016:</em> thẻ <strong>Data → Get &amp; Transform → New Query</strong>.</li>
+          </ul>
+        </li>
+        <li><strong>6 vùng của Power Query Editor (Slide trang 56):</strong> (1) Thanh công cụ <strong>Ribbon</strong>; (2) Danh sách truy vấn <strong>Queries</strong>; (3) Vùng xem trước <strong>Dữ liệu</strong>; (4) Thuộc tính <strong>Properties</strong> (đặt tên truy vấn); (5) Danh sách <strong>Applied Steps</strong> (các bước đã áp dụng); (6) <strong>Thanh công thức</strong> (Formula Bar hiển thị mã M).</li>
+        <li><strong>Trích xuất dữ liệu — Extract (Slide trang 58–61):</strong> 3 nút truy cập nhanh thường dùng là <strong>From Text/CSV</strong>, <strong>From Web</strong>, <strong>From Table/Range</strong>; ngoài ra trong <strong>Get Data</strong> còn có <strong>From File</strong> (Excel Workbook, Text/CSV, XML, JSON, PDF, From Folder), <strong>From Database</strong> (SQL Server, Access…), <strong>From Azure</strong>, <strong>From Power Platform</strong>, <strong>From Other Sources</strong> (OData, ODBC, OLEDB…).</li>
+        <li><strong>Chuyển đổi dữ liệu — Transform Data (Slide trang 62):</strong> Gồm 3 thẻ chính trong Editor:
+          <ul>
+            <li><strong>Home:</strong> cài đặt chung, <em>Close &amp; Load</em>, quản lý hàng/cột, chia cột, ghép truy vấn.</li>
+            <li><strong>Transform:</strong> biến đổi <em>trực tiếp lên cột hiện có</em> (Split Column, Group By, Transpose, Unpivot Columns, Data Type…).</li>
+            <li><strong>Add Column:</strong> <em>tạo thêm cột mới</em> dựa trên điều kiện, phép toán số, xử lý chuỗi hoặc ngày tháng.</li>
+          </ul>
+        </li>
+        <li><strong>Tải dữ liệu — Load (Slide trang 63):</strong> Chọn <strong>Close &amp; Load To…</strong> (hoặc thẻ <strong>Query → Load To</strong>) gồm các tùy chọn:
+          <ul>
+            <li><strong>Table:</strong> tải dữ liệu thành bảng trên một worksheet.</li>
+            <li><strong>Only Create Connection:</strong> chỉ lưu kết nối truy vấn, không xuất bảng ra sheet.</li>
+            <li><strong>Add this data to the Data Model:</strong> nén và nạp dữ liệu vào Data Model để phân tích chuyên sâu bằng Power Pivot (hữu ích khi vượt giới hạn 1.048.576 dòng của sheet Excel).</li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="c1-pq-unpivot">
+    <h2>8. Chuẩn hóa bảng ngang thành bảng dọc bằng Unpivot (Slide trang 64–70)</h2>
+
+    <div class="slide-goc">
+      <p><strong>Slide trang 64–70 (Bài tập 1):</strong> Tình huống tính doanh thu các tháng trong năm cho 15 sản phẩm bánh kẹo từ bảng dữ liệu ngang (<em>Wide format</em>) sang bảng dọc (<em>Long format</em>) bằng tính năng <strong>Unpivot</strong> trong Power Query.</p>
+      <p><strong>Câu hỏi trên Slide trang 70:</strong> <em>"So sánh cách tính doanh thu dựa vào dữ liệu 2 bảng theo 'Long format' và 'Wide format'."</em></p>
+    </div>
+
+    <div class="dinh-chinh">
+      <p><strong>Đính chính tên file và tên sheet so với Slide trang 65–69:</strong></p>
+      <ul>
+        <li>Slide trang 65 ghi tên file là <code>PowerQuery_Ex1.xlsx</code>; tên file gốc trong thư mục bài tập là <code>Power Query/PowerQuery_Ex1_Begin.xlsx</code>.</li>
+        <li>Trong file <code>PowerQuery_Ex1_Begin.xlsx</code>, trang tính hiện đang mang tên mặc định là <strong><code>Sheet1</code></strong> (Slide trang 69 gọi là sheet <code>"Sales"</code>). Trước khi làm, bạn nên đổi tên sheet <code>Sheet1</code> thành <code>Sales</code> (nhấp đúp vào tên sheet ở góc dưới → gõ <code>Sales</code>) và đặt tên bảng (Table Name) là <code>Sales</code> đúng theo hướng dẫn trên Slide trang 66.</li>
+      </ul>
+    </div>
+
+    <div class="dien-giai">
+      <p>Bảng dữ liệu trong <code>PowerQuery_Ex1_Begin.xlsx</code> đang ở dạng <strong>Wide format</strong> (bảng chéo 14 cột: <code>STT | Sản phẩm | Tháng 1 | Tháng 2 | … | Tháng 12</code>). Dạng này dễ nhìn bằng mắt, nhưng rất khó vẽ biểu đồ theo thời gian, khó đưa vào PivotTable hay viết một công thức tổng hợp duy nhất. Tính năng <strong>Unpivot Columns</strong> sẽ xoay 12 cột tháng thành 2 cột dọc: cột <code>Attribute</code> (tên tháng) và cột <code>Value</code> (doanh thu), biến <code>15 hàng × 12 tháng</code> thành <strong>180 dòng chuẩn</strong> (<strong>Long format</strong>).</p>
+    </div>
+
+    <div class="thuc-hanh">
+      <p><strong>Các bước thực hiện trên Microsoft 365 (Slide trang 65–69):</strong></p>
+      <ol>
+        <li>Mở file <code>Power Query/PowerQuery_Ex1_Begin.xlsx</code>. Đổi tên sheet <code>Sheet1</code> thành <code>Sales</code>.</li>
+        <li>Chọn một ô bất kỳ trong bảng <code>A1:N16</code>, nhấn <code>Ctrl + T</code> (hoặc <code>Ctrl + L</code>) → tích chọn <strong>My table has headers → OK</strong>.</li>
+        <li>Tại thẻ <strong>Table Design → Table Name</strong> (góc trên bên trái), đổi tên bảng thành <code>Sales</code> rồi nhấn <strong>Enter</strong>.</li>
+        <li>Vào thẻ <strong>Data → Get &amp; Transform Data → From Table/Range</strong> để mở cửa sổ <strong>Power Query Editor</strong>.</li>
+        <li>Chọn cả 12 cột từ <code>Tháng 1</code> đến <code>Tháng 12</code> (nhấp cột <code>Tháng 1</code>, giữ phím <code>Shift</code> rồi nhấp cột <code>Tháng 12</code>).</li>
+        <li>Thực hiện Unpivot theo một trong hai cách:
+          <ul>
+            <li><em>Cách 1:</em> Nhấp chuột phải vào tiêu đề một cột đang chọn → chọn <strong>Unpivot Columns</strong>.</li>
+            <li><em>Cách 2:</em> Vào thẻ <strong>Transform → Any Column → Unpivot Columns</strong>.</li>
+            <li><em>(Mẹo nhanh:</em> Có thể chọn 2 cột <code>STT</code> và <code>Sản phẩm</code> rồi chọn <strong>Unpivot Other Columns</strong> — cách này hữu ích nếu sau này bảng gốc phát sinh thêm cột <code>Tháng 13</code>).</li>
+          </ul>
+        </li>
+        <li>Quan sát kết quả: bảng còn 4 cột (<code>STT</code>, <code>Sản phẩm</code>, <code>Attribute</code>, <code>Value</code>) với <code>180 rows</code>.</li>
+        <li>Vào thẻ <strong>Home → Close &amp; Load → Close &amp; Load To…</strong> → chọn <strong>Table</strong> → chọn <strong>Existing worksheet</strong> và nhập <code>=Sales!$P$1</code> → nhấn <strong>OK</strong>.</li>
+      </ol>
+      <p><strong>Kiểm chứng doanh thu 12 tháng (khớp Slide trang 64 &amp; trang 70):</strong></p>
+      <table class="bang">
+        <thead>
+          <tr><th>Tháng</th><th>Doanh thu</th><th>Tháng</th><th>Doanh thu</th><th>Tháng</th><th>Doanh thu</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Tháng 1</td><td>3,159,856</td><td>Tháng 5</td><td>2,622,619</td><td>Tháng 9</td><td>7,020,914</td></tr>
+          <tr><td>Tháng 2</td><td>1,593,100</td><td>Tháng 6</td><td>5,144,059</td><td>Tháng 10</td><td>5,530,449</td></tr>
+          <tr><td>Tháng 3</td><td>6,807,375</td><td>Tháng 7</td><td>3,435,672</td><td>Tháng 11</td><td>3,046,336</td></tr>
+          <tr><td>Tháng 4</td><td>5,108,442</td><td>Tháng 8</td><td>3,984,812</td><td>Tháng 12</td><td>5,473,557</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="vi-du">
+      <p><strong>Trả lời câu hỏi Slide trang 70 — So sánh cách tính doanh thu theo "Wide format" và "Long format":</strong></p>
+      <ul>
+        <li><strong>Theo Wide format (bảng trái <code>A1:N16</code>):</strong> Mỗi tháng nằm ở một cột riêng biệt nên bạn phải viết tay từng công thức cho từng tháng, ví dụ ô <code>V2</code> là <code class="cong-thuc">=SUM(Sales[Tháng 1])</code>, ô <code>V3</code> lại phải sửa tên cột thành <code class="cong-thuc">=SUM(Sales[Tháng 2])</code>… Không thể kéo công thức tự động theo chiều dọc và không thể kéo trường "Tháng" vào PivotTable để nhóm theo quý/năm.</li>
+        <li><strong>Theo Long format (bảng phải <code>P1:S181</code>):</strong> Tất cả tên tháng nằm chung ở cột <code>R</code> (<code>Attribute</code>) và tất cả số tiền nằm chung ở cột <code>S</code> (<code>Value</code>). Với danh sách tên tháng tại <code>U2:U13</code>, bạn chỉ cần viết <strong>một công thức duy nhất</strong> tại <code>W2</code>: <code class="cong-thuc">=SUMIF(R:R, U2, S:S)</code> rồi sao chép xuống đến <code>W13</code>. Ngoài ra, Long format đưa thẳng vào PivotTable để cắt lọc theo cả Sản phẩm và Tháng chỉ bằng một thao tác kéo–thả.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="c1-pq-combine-folder">
+    <h2>9. Kết hợp nhiều file từ thư mục và cập nhật dữ liệu mới (Slide trang 71–92)</h2>
+
+    <div class="slide-goc">
+      <p><strong>Slide trang 71–92 (Bài tập 2):</strong> Kết hợp 3 file đơn hàng theo năm trong thư mục <code>Power Query/Data_PowerQuery/</code> (<code>2020_OrderData.xlsx</code>, <code>2021_OrderData.xlsx</code>, <code>2022_OrderData.xlsx</code>), làm sạch cột khách hàng, tạo cột <code>Profit</code> và <code>Days to Ship</code>, xuất ra Excel, tạo PivotTable &amp; PivotChart, sau đó bổ sung <code>Power Query/2023_OrderData.xlsx</code> vào thư mục để kiểm tra khả năng tự động cập nhật (<strong>Refresh</strong>).</p>
+    </div>
+
+    <div class="dien-giai">
+      <p>Trong doanh nghiệp, dữ liệu giao dịch thường tách thành từng file theo tháng hoặc theo năm. Thay vì mở từng file copy–paste thủ công, tính năng <strong>From Folder</strong> của Power Query cho phép đọc toàn bộ file trong một thư mục, hợp nhất thành một bảng duy nhất và tự động nạp thêm file mới khi bỏ vào thư mục đó.</p>
+    </div>
+
+    <h3 id="c1-pq-ket-hop-folder">9.1. Đưa thư mục dữ liệu vào Power Query (Slide trang 72–80)</h3>
+
+    <div class="thuc-hanh">
+      <p><strong>Trên Microsoft 365 (Slide trang 72–75):</strong></p>
+      <ol>
+        <li>Mở một workbook Excel mới. Vào thẻ <strong>Data → Get Data → From File → From Folder</strong>.</li>
+        <li>Duyệt chọn thư mục <code>Data_PowerQuery</code> (lúc này bên trong đang chứa 3 file: <code>2020_OrderData.xlsx</code>, <code>2021_OrderData.xlsx</code>, <code>2022_OrderData.xlsx</code>) → nhấn <strong>Open</strong>.</li>
+        <li>Hộp thoại xem trước liệt kê 3 file → bấm mũi tên cạnh nút <strong>Combine</strong> → chọn <strong>Combine &amp; Transform Data</strong>.</li>
+        <li>Trong hộp thoại <strong>Combine Files</strong>, chọn sheet <strong>Order Data</strong> → nhấn <strong>OK</strong>. Power Query Editor sẽ mở ra với bảng gộp kèm cột <code>Source.Name</code>.</li>
+      </ol>
+    </div>
+
+    <div class="mo-rong">
+      <p><strong>Lưu ý dành cho Excel 2016 (Slide trang 76–80):</strong></p>
+      <p>Excel 2016 không có sẵn nút <em>Combine &amp; Transform Data</em> trong bước chọn thư mục. Theo Slide trang 76–80, bạn bấm <strong>OK</strong> để vào Power Query Editor, mở <strong>Home → Advanced Editor</strong>, dùng đoạn mã M gọi hàm <code class="cong-thuc">Excel.Workbook</code> và <code class="cong-thuc">Table.ExpandTableColumn</code> để mở rộng dữ liệu các file <code>.xlsx</code>/<code>.xls</code> (nhớ sửa đúng đường dẫn thư mục trong <code>Folder.Files("...")</code>), sau đó giữ <code>Ctrl</code> chọn hai cột <code>Order Date</code> và <code>Ship Date</code> → chuột phải → <strong>Change Type → Date</strong>.</p>
+    </div>
+
+    <h3 id="c1-pq-lam-sach-tinh-toan">9.2. Làm sạch dữ liệu và tạo cột tính toán (Slide trang 81–85)</h3>
+
+    <div class="dinh-chinh">
+      <p><strong>Lưu ý về tách cột <code>Customer ID</code> so với Slide trang 81:</strong></p>
+      <ul>
+        <li>Cột <code>Customer ID</code> có dạng <code>152689 - YT Restaurants</code> (giữa mã số và tên khách hàng có cụm 3 ký tự <code>" - "</code> gồm dấu cách, dấu gạch ngang, dấu cách).</li>
+        <li>Slide trang 81 hướng dẫn tách chỉ bằng ký tự <code>-</code> (không có dấu cách). Nếu tách theo <code>-</code>, cột <code>Customer ID.1</code> sẽ dính dấu cách ở cuối và cột <code>Customer ID.2</code> (<code>Customer name</code>) sẽ bị dính <strong>một dấu cách thừa ở đầu</strong> (<code>" YT Restaurants"</code>).</li>
+        <li><strong>Cách làm chuẩn:</strong> Trong hộp thoại <strong>Split Column by Delimiter</strong>, chọn <strong>–Custom–</strong> và gõ <code>" - "</code> (có dấu cách ở cả hai bên dấu gạch ngang); <em>hoặc</em> nếu đã tách theo <code>-</code> thì chọn hai cột sau khi tách → vào thẻ <strong>Transform → Format → Trim</strong> để xóa khoảng trắng thừa.</li>
+      </ul>
+    </div>
+
+    <div class="thuc-hanh">
+      <ol>
+        <li><strong>Xóa cột <code>Source.Name</code> (Slide trang 81):</strong> Nhấp chuột phải vào tiêu đề cột <code>Source.Name</code> → chọn <strong>Remove</strong>.</li>
+        <li><strong>Tách cột <code>Customer ID</code> (Slide trang 81–82):</strong>
+          <ul>
+            <li>Nhấp chuột phải vào cột <code>Customer ID</code> → <strong>Split Column → By Delimiter…</strong>.</li>
+            <li>Chọn <strong>–Custom–</strong>, nhập <code class="cong-thuc"> - </code> (dấu cách, gạch ngang, dấu cách) → <strong>OK</strong>.</li>
+            <li>Đổi tên cột <code>Customer ID.1</code> thành <code>Customer ID</code> và <code>Customer ID.2</code> thành <code>Customer name</code> (chuột phải → <strong>Rename</strong>).</li>
+          </ul>
+        </li>
+        <li><strong>Tạo cột <code>Profit = Revenue - Cost</code> (Slide trang 83–84):</strong>
+          <ul>
+            <li>Nhấp chọn cột <code>Revenue</code> <strong>trước</strong>, giữ phím <code>Ctrl</code> rồi nhấp chọn cột <code>Cost</code> <strong>sau</strong> (chọn đúng thứ tự để phép trừ là <code>Revenue − Cost</code>).</li>
+            <li>Vào thẻ <strong>Add Column → From Number → Standard → Subtract</strong>.</li>
+            <li>Đổi tên cột mới <code>Subtraction</code> (nằm cuối bảng) thành <code>Profit</code>, rồi kéo thả cột <code>Profit</code> đặt ngay sau cột <code>Cost</code>.</li>
+          </ul>
+        </li>
+        <li><strong>Tạo cột <code>Days to Ship</code> (Slide trang 85):</strong>
+          <ul>
+            <li>Nhấp chọn cột <code>Ship Date</code> <strong>trước</strong>, giữ phím <code>Ctrl</code> rồi nhấp chọn cột <code>Order Date</code> <strong>sau</strong> (bảo đảm hai cột đều có kiểu dữ liệu <em>Date</em>).</li>
+            <li>Vào thẻ <strong>Add Column → From Date &amp; Time → Date → Subtract Days</strong>.</li>
+            <li>Đổi tên cột <code>Subtraction</code> thành <code>Days to Ship</code> và kéo đặt ngay sau cột <code>Ship Date</code>.</li>
+          </ul>
+        </li>
+      </ol>
+    </div>
+
+    <h3 id="c1-pq-load-pivot-refresh">9.3. Tải ra Excel, lập PivotChart &amp; Bổ sung dữ liệu 2023 (Slide trang 86–92)</h3>
+
+    <div class="thuc-hanh">
+      <ol>
+        <li><strong>Tải bảng dữ liệu vào Excel (Slide trang 86–87):</strong> Vào thẻ <strong>Home → Close &amp; Load → Close &amp; Load To…</strong> → chọn <strong>Table</strong> → <strong>Existing worksheet</strong> <code>=$A$1</code> (trên <code>Sheet1</code>) → nhấn <strong>OK</strong>. Tổng cộng <strong>2.483 dòng</strong> đơn hàng của 3 năm 2020–2022 được tải vào bảng (2020: 799 dòng; 2021: 845 dòng; 2022: 839 dòng).</li>
+        <li><strong>Tạo PivotTable &amp; PivotChart (Slide trang 88–89):</strong>
+          <ul>
+            <li>Đặt con trỏ trong bảng kết quả vừa tải → vào thẻ <strong>Insert → PivotChart → PivotChart &amp; PivotTable</strong> → chọn đặt ở <strong>New Worksheet</strong> → <strong>OK</strong>.</li>
+            <li>Kéo <code>Order Date</code> vào <strong>Axis (Categories)</strong> (Excel tự nhóm theo <em>Years, Quarters, Months</em>; có thể chỉ giữ lại <em>Years (Order Date)</em> hoặc mở rộng khi cần) và kéo <code>Profit</code> vào <strong>Values</strong> (<code>Sum of Profit</code>).</li>
+            <li>Kết quả 3 năm ban đầu (khớp Slide trang 89): 2020 = <code>1,018,470.00</code>; 2021 = <code>1,116,512.50</code>; 2022 = <code>1,073,637.50</code>; Grand Total = <code>3,208,620.00</code>.</li>
+          </ul>
+        </li>
+        <li><strong>Bổ sung dữ liệu năm 2023 và Refresh (Slide trang 90–92):</strong>
+          <ul>
+            <li>Sao chép (hoặc di chuyển) file <code>Power Query/2023_OrderData.xlsx</code> (đang nằm ngoài) vào bên trong thư mục <code>Power Query/Data_PowerQuery/</code>.</li>
+            <li>Quay lại sheet bảng dữ liệu, vào thẻ <strong>Data → Refresh All</strong> (hoặc bấm phím tắt <code>Ctrl + Alt + F5</code>) — số dòng tăng từ 2.483 lên <strong>3.173 dòng</strong> (thêm 690 đơn năm 2023).</li>
+            <li>Chuyển sang sheet chứa PivotTable &amp; PivotChart, vào thẻ <strong>PivotChart Analyze → Refresh</strong> (hoặc <code>Alt + F5</code>). Dữ liệu năm 2023 (<code>913,722.50</code>) tự động hiện lên bảng và biểu đồ đường, nâng Grand Total lên <code>4,122,342.50</code> (khớp Slide trang 71 và trang 92).</li>
+          </ul>
+        </li>
+      </ol>
+    </div>
+
+    <div class="dien-giai">
+      <p><strong>Giải thích các ô trống ở cột <code>Days to Ship</code> sau khi thêm <code>2023_OrderData.xlsx</code>:</strong></p>
+      <p>Trong file <code>2023_OrderData.xlsx</code>, 13 đơn hàng từ ngày 19/11/2023 đến 23/11/2023 có trạng thái <code>Order Status = Open</code> (đơn đang mở, chưa giao hàng) nên ô <code>Ship Date</code> để trống. Khi Power Query thực hiện phép trừ <code>Ship Date − Order Date</code> với giá trị rỗng (<code>null</code>), kết quả cột <code>Days to Ship</code> ở 13 dòng này trả về <strong>trống (null)</strong> chứ không báo lỗi. Điều này hoàn toàn chính xác vì đơn chưa xuất kho nên chưa thể tính số ngày giao hàng.</p>
+    </div>
+
+    <div class="loi-thuong-gap">
+      <ul>
+        <li><strong>Chọn ngược thứ tự cột khi dùng Subtract / Subtract Days:</strong> Nếu chọn <code>Cost</code> trước rồi mới chọn <code>Revenue</code>, cột tạo ra sẽ là <code>Cost − Revenue</code> (ra số âm). Tương tự, nếu chọn <code>Order Date</code> trước <code>Ship Date</code>, số ngày giao hàng sẽ bị âm. Luôn chọn <strong>số bị trừ trước, số trừ sau</strong>.</li>
+        <li><strong>Thư mục chứa file nháp (<code>~$2020_OrderData.xlsx</code>) khi đang mở file nguồn:</strong> Khi bạn đang mở một file Excel nằm trong thư mục <code>Data_PowerQuery</code>, Excel tạo thêm một file ẩn bắt đầu bằng <code>~$</code>. Nếu bấm <em>Refresh</em> lúc file đang mở, Power Query có thể báo lỗi không đọc được file tạm này. Hãy đóng tất cả các file nguồn trong thư mục trước khi bấm Refresh, hoặc thêm bước lọc loại bỏ tên file bắt đầu bằng <code>~$</code>.</li>
+        <li><strong>Đổi dữ liệu trong thư mục nhưng PivotTable chưa hiện năm 2023:</strong> Cần chạy <strong>Data → Refresh All</strong> (cập nhật bảng Power Query trước) rồi <strong>Refresh</strong> lại PivotTable (nếu PivotTable đọc từ bảng Excel trên <code>Sheet1</code>).</li>
+      </ul>
+    </div>
+
+    <div class="tu-kiem-tra">
+      <p><strong>Câu 1:</strong> Khi tách cột <code>Customer ID</code> có dạng <code>"152689 - YT Restaurants"</code> bằng dấu phân tách <code>-</code> (không có dấu cách), vấn đề gì xảy ra và khắc phục bằng cách nào?</p>
+      <details>
+        <summary>Xem đáp án</summary>
+        <p>Cột tên khách hàng sau khi tách sẽ bị thừa 1 dấu cách ở đầu (<code>" YT Restaurants"</code>) và cột mã dính dấu cách ở cuối. Khắc phục bằng cách chọn dấu phân tách tùy chỉnh là <code class="cong-thuc"> - </code> (có dấu cách hai bên) hoặc dùng <strong>Transform → Format → Trim</strong> ngay sau khi tách.</p>
+      </details>
+
+      <p><strong>Câu 2:</strong> Sau khi chép file <code>2023_OrderData.xlsx</code> vào thư mục <code>Data_PowerQuery</code> và bấm Refresh, vì sao có 13 dòng bị trống ở cột <code>Days to Ship</code>?</p>
+      <details>
+        <summary>Xem đáp án</summary>
+        <p>Vì 13 đơn hàng này có <code>Order Status = Open</code> và chưa có <code>Ship Date</code> (để trống). Phép trừ ngày với giá trị <code>null</code> trong Power Query trả về trống (<code>null</code>), phản ánh đúng thực tế là đơn chưa giao.</p>
+      </details>
+
+      <p><strong>Câu 3:</strong> Trong <strong>Power Query Editor</strong>, thẻ <strong>Transform</strong> và thẻ <strong>Add Column</strong> khác nhau ở điểm cốt lõi nào?</p>
+      <details>
+        <summary>Xem đáp án</summary>
+        <p>Các lệnh trong thẻ <strong>Transform</strong> sửa đổi <em>trực tiếp trên cột đang chọn</em> (ví dụ đổi kiểu dữ liệu, tách cột, trim), còn các lệnh trong thẻ <strong>Add Column</strong> giữ nguyên cột cũ và <em>tạo thêm một cột mới</em> ở cuối bảng (ví dụ tạo cột <code>Profit</code>, <code>Days to Ship</code>).</p>
+      </details>
+    </div>
+
+    <div class="giang-vien">
+      <ul>
+        <li>Nhắc sinh viên kiểm tra kỹ tên sheet trong <code>PowerQuery_Ex1_Begin.xlsx</code> (đang là <code>Sheet1</code>) và đổi tên thành <code>Sales</code> cả tên sheet lẫn tên Table trước khi Unpivot để khớp hướng dẫn trên slide trang 66–69.</li>
+        <li>Khi giảng Bài tập 2, cố ý cho sinh viên chép <code>2023_OrderData.xlsx</code> vào thư mục <code>Data_PowerQuery</code> ở bước cuối (không chép ngay từ đầu) để sinh viên thấy rõ sức mạnh tự động hóa của nút <strong>Refresh All</strong> và hiểu bản chất dữ liệu <code>null</code> của các đơn <code>Open</code>.</li>
+      </ul>
+    </div>
+  </section>
+</article>
