@@ -1,0 +1,260 @@
+<article class="chapter" data-chapter="1">
+  <h1>Power Pivot</h1>
+
+  <section id="c1-pp-gioi-thieu">
+    <h2>10. Giới thiệu về Power Pivot và Data Model (Slide trang 93–96)</h2>
+
+    <div class="slide-goc">
+      <p><strong>Slide trang 93–95:</strong></p>
+      <ul>
+        <li><strong>Power Pivot là gì (Slide trang 94):</strong> Công cụ giúp tạo mô hình dữ liệu (<em>Data Model</em>), kết nối các bảng dữ liệu và thực hiện các phép tính. Power Pivot có thể làm việc với các tập dữ liệu lớn, xây dựng nhiều mối liên kết giữa các bảng và tạo ra các phép tính đơn giản hoặc phức tạp trong môi trường hiệu suất cao ngay bên trong Excel (Microsoft, 2021).</li>
+        <li><strong>Ngôn ngữ biểu thức chính:</strong> <strong>DAX</strong> (<em>Data Analysis Expressions</em> — biểu thức phân tích dữ liệu).</li>
+        <li><strong>4 ưu điểm nổi bật (Slide trang 95):</strong> Mô hình hóa dữ liệu (<em>data modelling</em>), Xử lý dữ liệu lớn, Tính toán phức tạp (nhờ DAX), và Kinh doanh thông minh (<em>Business intelligence</em>).</li>
+      </ul>
+    </div>
+
+    <div class="dien-giai">
+      <p>Một bảng tính Excel truyền thống bị giới hạn tối đa <code>1.048.576</code> dòng và xử lý rất chậm nếu phải dùng hàng trăm nghìn hàm <code>VLOOKUP</code> nối nhiều bảng với nhau. <strong>Power Pivot</strong> giải quyết cả hai rào cản đó bằng cách nén dữ liệu vào bộ nhớ trong <strong>Data Model</strong> và liên kết các bảng thông qua các mối quan hệ (<em>Relationships</em>) thay vì dùng công thức dò tìm lặp đi lặp lại trên từng dòng.</p>
+    </div>
+
+    <h3 id="c1-pp-so-sanh">10.1. So sánh PivotTable thông thường và Power Pivot (Slide trang 96)</h3>
+
+    <div class="slide-goc">
+      <p><strong>Slide trang 96</strong> đối chiếu hai công cụ qua 5 tiêu chí:</p>
+      <table class="bang">
+        <thead>
+          <tr><th>PivotTable thông thường</th><th>Power Pivot (Data Model)</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Giới hạn dữ liệu trên một sheet (&lt; 1 triệu hàng)</td><td>Xử lý dữ liệu dung lượng lớn vượt xa giới hạn worksheet</td></tr>
+          <tr><td>Phép tính tổng hợp có sẵn trên giao diện</td><td>Thực hiện các phép tính phức tạp hơn nhờ ngôn ngữ DAX</td></tr>
+          <tr><td>Hiệu suất chậm khi dữ liệu lớn</td><td>Hiệu suất nhanh nhờ cơ chế nén cột trong bộ nhớ</td></tr>
+          <tr><td>Đôi khi cần nhiều cột VLOOKUP để nối bảng trước</td><td>Dùng <em>Relationships</em> để kết nối trực tiếp nhiều bảng</td></tr>
+          <tr><td>Không hỗ trợ tạo KPI</td><td>Tạo được KPI (<em>Key Performance Indicator</em>) bằng Data Model</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="dinh-chinh">
+      <p><strong>Đính chính so với Slide trang 96:</strong></p>
+      <ul>
+        <li><strong>Về phép tính của PivotTable:</strong> Slide trang 96 ghi PivotTable <em>"Chỉ hỗ trợ các phép tính cơ bản: Sum, Count, Max, Min"</em>. Thực tế, PivotTable thông thường trong Excel vẫn hỗ trợ thêm <strong>Average</strong> (trung bình), <strong>Product</strong> (tích), <strong>Count Numbers</strong>, <strong>StdDev / StdDevp</strong> (độ lệch chuẩn) và <strong>Var / Varp</strong> (phương sai) trong <em>Value Field Settings</em>. Điểm hạn chế thực sự của PivotTable thường là không viết được các thước đo tùy biến đa điều kiện hay hàm thời gian như DAX.</li>
+        <li><strong>Về giới hạn của Power Pivot:</strong> Slide trang 96 ghi Power Pivot <em>"Không giới hạn"</em>. Theo tài liệu chính thức của <strong>Microsoft Support</strong> (<em>Data Model specification and limits</em>), Data Model vẫn có giới hạn kỹ thuật cụ thể: tối đa khoảng <strong>1.999.999.997 dòng</strong> trên một bảng, <strong>2.147.483.647 cột/bảng</strong>, tối đa khoảng <strong>2 tỷ bảng/cột/đối tượng</strong> trong một mô hình, và độ dài chuỗi tối đa mỗi ô là <code>536.870.912</code> ký tự; dung lượng thực tế phụ thuộc vào <strong>RAM</strong> của máy tính và phiên bản Excel (Excel 32-bit bị giới hạn khoảng 2 GB không gian địa chỉ ảo, còn Excel 64-bit tận dụng được bộ nhớ RAM lớn hơn nhiều).</li>
+      </ul>
+    </div>
+
+    <h3 id="c1-pp-bat-addin">10.2. Cách bật thẻ Power Pivot trên Excel (Slide trang 98–100)</h3>
+
+    <div class="thuc-hanh">
+      <ol>
+        <li>Mở Excel, vào thẻ <strong>File → Options → Add-ins</strong>.</li>
+        <li>Ở khung <strong>Manage</strong> phía dưới cùng, bấm mũi tên chọn <strong>COM Add-ins</strong> rồi bấm nút <strong>Go…</strong> (lưu ý không để mặc định là <em>Excel Add-ins</em>).</li>
+        <li>Trong hộp thoại <strong>COM Add-ins</strong>, tích chọn mục <strong>Microsoft Power Pivot for Excel</strong> → nhấn <strong>OK</strong>.</li>
+        <li>Thẻ <strong>Power Pivot</strong> sẽ xuất hiện trên thanh Ribbon. Khi bấm <strong>Power Pivot → Manage</strong>, một cửa sổ làm việc riêng của Power Pivot sẽ mở ra (hoạt động song song với cửa sổ Excel).</li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="c1-pp-ex1">
+    <h2>11. Tạo mô hình quan hệ một–nhiều và cột tính DAX (Slide trang 97–108)</h2>
+
+    <div class="slide-goc">
+      <p><strong>Slide trang 97–108 (Bài tập 1):</strong> Sử dụng file <code>Power Pivot/PowerPivot_Ex_1.xlsx</code> để đưa 2 bảng <code>Sales</code> và <code>Price</code> vào Data Model, thiết lập quan hệ <strong>một–nhiều (one-to-many)</strong>, tạo cột tính toán bằng hàm DAX <code>RELATED</code> và lập PivotTable từ Data Model.</p>
+    </div>
+
+    <div class="dinh-chinh">
+      <p><strong>Đính chính cấu trúc file so với Slide trang 101–107:</strong></p>
+      <ul>
+        <li>Trong file <code>PowerPivot_Ex_1.xlsx</code> (<code>Sheet1</code>), dữ liệu bán hàng (<code>A1:C16</code>) và bảng giá trái cây (<code>E1:G6</code>) hiện đang nằm chung trên một sheet dưới dạng vùng ô thông thường (chưa phải Table). Bạn bắt buộc phải <strong>tách hai vùng này thành hai Excel Table riêng biệt</strong> (<code>Sales</code> và <code>Price</code>) trước khi bấm <em>Add to Data Model</em>.</li>
+        <li>Slide trang 105 ghi kéo cột <code>Product_ID</code> (có dấu gạch dưới <code>_</code>). Thực tế trong file <code>PowerPivot_Ex_1.xlsx</code>, tên cột khóa ở bảng bán hàng là <strong><code>Product ID</code></strong> (có dấu cách) còn ở bảng giá là <strong><code>ProductID</code></strong> (viết liền). Hai cột khóa khác tên nhau vẫn liên kết được bình thường miễn cùng kiểu dữ liệu (số nguyên).</li>
+        <li>Các dòng minh họa trên ảnh Slide trang 107 có một vài số lượng và ngày khác với file (như 29, 93, năm 2020); bảng kết quả kiểm chứng bên dưới được tính theo đúng số liệu trong file <code>PowerPivot_Ex_1.xlsx</code>.</li>
+      </ul>
+    </div>
+
+    <div class="dien-giai">
+      <p><strong>Hiểu đúng quan hệ một–nhiều (1 : * — Slide trang 104):</strong></p>
+      <ul>
+        <li><strong>Bảng tra cứu (Lookup Table — bảng <code>Price</code>):</strong> Chứa danh mục 5 loại trái cây duy nhất (<code>1001</code> đến <code>1005</code>). Cột <code>ProductID</code> là <strong>Khóa chính (Primary key)</strong> — <em>không được phép trùng lặp</em> (ứng với đầu <strong>"1"</strong>).</li>
+        <li><strong>Bảng giao dịch (Transaction / Fact Table — bảng <code>Sales</code>):</strong> Ghi nhận 15 lần bán hàng, mỗi mã trái cây có thể xuất hiện nhiều lần. Cột <code>Product ID</code> là <strong>Khóa ngoại (Foreign key)</strong> — <em>cho phép trùng lặp</em> (ứng với đầu nhiều <strong>"*"</strong>).</li>
+      </ul>
+    </div>
+
+    <svg viewBox="0 0 640 165" width="640" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Sơ đồ quan hệ một-nhiều giữa bảng Price và bảng Sales trong PowerPivot_Ex_1">
+      <rect x="20" y="18" width="215" height="130" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="2" />
+      <rect x="20" y="18" width="215" height="32" rx="8" fill="#059669" />
+      <text x="127" y="39" text-anchor="middle" font-size="14" font-weight="bold" fill="#ffffff">Sales (Bảng giao dịch)</text>
+      <text x="36" y="72" font-size="13" font-weight="bold" fill="#1e293b">• Product ID (Foreign key)</text>
+      <text x="36" y="96" font-size="13" fill="#334155">• Quantity</text>
+      <text x="36" y="120" font-size="13" fill="#334155">• Date</text>
+
+      <line x1="235" y1="68" x2="395" y2="68" stroke="#17365d" stroke-width="2.5" />
+      <text x="252" y="58" font-size="14" font-weight="bold" fill="#b91c1c">*</text>
+      <text x="374" y="58" font-size="14" font-weight="bold" fill="#047857">1</text>
+      <polygon points="244,62 235,68 244,74" fill="#17365d" />
+
+      <rect x="395" y="18" width="225" height="130" rx="8" fill="#eaf1fb" stroke="#1d4ed8" stroke-width="2" />
+      <rect x="395" y="18" width="225" height="32" rx="8" fill="#1d4ed8" />
+      <text x="507" y="39" text-anchor="middle" font-size="14" font-weight="bold" fill="#ffffff">Price (Bảng tra cứu)</text>
+      <text x="411" y="72" font-size="13" font-weight="bold" fill="#1e293b">• ProductID (Primary key)</text>
+      <text x="411" y="96" font-size="13" fill="#334155">• Fruit</text>
+      <text x="411" y="120" font-size="13" fill="#334155">• Price</text>
+    </svg>
+
+    <div class="thuc-hanh">
+      <ol>
+        <li><strong>Tạo hai Table riêng biệt (Slide trang 101):</strong>
+          <ul>
+            <li>Mở <code>Power Pivot/PowerPivot_Ex_1.xlsx</code>.</li>
+            <li>Chọn vùng <code>A1:C16</code> → nhấn <code>Ctrl + T</code> → <strong>OK</strong> → tại <strong>Table Design → Table Name</strong>, đặt tên là <code>Sales</code>.</li>
+            <li>Chọn vùng <code>E1:G6</code> → nhấn <code>Ctrl + T</code> → <strong>OK</strong> → đặt tên là <code>Price</code>.</li>
+          </ul>
+        </li>
+        <li><strong>Thêm 2 bảng vào Data Model (Slide trang 102):</strong>
+          <ul>
+            <li>Chọn một ô trong bảng <code>Sales</code> → thẻ <strong>Power Pivot → Add to Data Model</strong>.</li>
+            <li>Quay lại cửa sổ Excel, chọn một ô trong bảng <code>Price</code> → thẻ <strong>Power Pivot → Add to Data Model</strong>.</li>
+          </ul>
+        </li>
+        <li><strong>Tạo quan hệ một–nhiều (Slide trang 103–106):</strong>
+          <ul>
+            <li>Trong cửa sổ Power Pivot, vào thẻ <strong>Home → Diagram View</strong>.</li>
+            <li>Kéo cột <code>ProductID</code> từ bảng <code>Price</code> thả vào cột <code>Product ID</code> của bảng <code>Sales</code>. Đường nối xuất hiện với ký hiệu <code>1</code> ở phía <code>Price</code> và <code>*</code> ở phía <code>Sales</code>.</li>
+            <li>Kiểm tra lại bằng thẻ <strong>Design → Manage Relationships</strong>: thấy dòng <code>Active: Yes | Table 1: Sales [Product ID] | Cardinality: Many to One (*:1) | Table 2: Price [ProductID]</code>.</li>
+          </ul>
+        </li>
+        <li><strong>Thêm cột tính DAX vào bảng <code>Sales</code> (Slide trang 107):</strong>
+          <ul>
+            <li>Chuyển về chế độ xem dữ liệu (<strong>Home → Data View</strong>), chọn tab bảng <code>Sales</code> ở phía dưới.</li>
+            <li>Nhấp vào cột <em>Add Column</em> bên phải, gõ công thức DAX lấy đơn giá từ bảng <code>Price</code>: <code class="cong-thuc">=RELATED(Price[Price])</code> → nhấn <strong>Enter</strong> → nhấp đúp tiêu đề cột đổi tên thành <code>Prices</code>.</li>
+            <li>Ở cột <em>Add Column</em> tiếp theo, nhập công thức tính doanh thu: <code class="cong-thuc">=RELATED(Price[Price])*Sales[Quantity]</code> → nhấn <strong>Enter</strong> → đổi tên cột thành <code>Revenue</code>.</li>
+          </ul>
+        </li>
+        <li><strong>Tạo PivotTable từ Data Model (Slide trang 108):</strong>
+          <ul>
+            <li>Quay lại cửa sổ Excel → vào thẻ <strong>Insert → PivotTable → From Data Model</strong>.</li>
+            <li>Chọn vị trí đặt (ví dụ <strong>Existing Worksheet</strong> tại ô <code>I1</code> hoặc <strong>New Worksheet</strong>) → <strong>OK</strong>.</li>
+            <li>Trong khung <strong>PivotTable Fields</strong>: kéo <code>Price[Fruit]</code> vào <strong>Rows</strong>; kéo <code>Sales[Quantity]</code> và <code>Sales[Revenue]</code> vào <strong>Values</strong>.</li>
+          </ul>
+        </li>
+      </ol>
+      <table class="bang">
+        <thead>
+          <tr><th>Fruit</th><th>Sum of Quantity</th><th>Sum of Revenue</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Apple</td><td>91</td><td>2,730</td></tr>
+          <tr><td>Banana</td><td>222</td><td>3,330</td></tr>
+          <tr><td>Mango</td><td>35</td><td>1,400</td></tr>
+          <tr><td>Peach</td><td>32</td><td>800</td></tr>
+          <tr><td>Strawberry</td><td>373</td><td>10,444</td></tr>
+          <tr><td><strong>Grand Total</strong></td><td><strong>753</strong></td><td><strong>18,704</strong></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="loi-thuong-gap">
+      <ul>
+        <li><strong>Hàm <code>RELATED(...)</code> báo lỗi không tìm thấy cột hoặc không tạo được quan hệ:</strong> Thường do bạn chưa thiết lập mối quan hệ giữa <code>Sales</code> và <code>Price</code>, hoặc kéo nhầm cột không phải khóa chính (ví dụ bảng <code>Price</code> bị trùng mã <code>ProductID</code>).</li>
+        <li><strong>Chỉ có 1 bảng trong Data Model:</strong> Do quên bấm <strong>Add to Data Model</strong> cho bảng thứ hai, hoặc chưa chuyển hai vùng <code>A1:C16</code> và <code>E1:G6</code> thành hai Excel Table độc lập.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="c1-pp-bigdata">
+    <h2>12. Xử lý dữ liệu hơn 1 triệu dòng với Power Query và Power Pivot (Slide trang 109–118)</h2>
+
+    <div class="slide-goc">
+      <p><strong>Slide trang 109–118 (Bài tập 2):</strong> Kết hợp nhiều tập tin dữ liệu bán ô tô trong thư mục <code>Power Pivot/Data_PowerQuery_BigData/</code> (tổng cộng hơn 1 triệu dòng) bằng Power Query, chỉ tải vào <strong>Data Model</strong> (không xuất ra sheet), kết nối với bảng <code>Managers</code> trong <code>Power Pivot/PowerPivot_Ex2.xlsx</code> và lập PivotTable báo cáo doanh thu theo khu vực (<code>Region</code>) và năm.</p>
+    </div>
+
+    <div class="dinh-chinh">
+      <p><strong>Đính chính quan trọng so với Slide trang 109–117:</strong></p>
+      <ul>
+        <li><strong>Tên các file nguồn:</strong> Slide trang 109–112 ghi tên file là <code>2021_Data.txt</code>, <code>2022_Data.txt</code>, <code>2023_Data.txt</code>. Thực tế trong thư mục <code>Power Pivot/Data_PowerQuery_BigData/</code> là 4 file giai đoạn 2015–2018: <code>2015Data.txt</code>, <code>2016Data.TXT</code>, <code>2017Data.txt</code> và <code>2018Data.txt</code> (tổng hơn 1,8 triệu dòng).</li>
+        <li><strong>Phần mở rộng <code>.TXT</code> viết hoa:</strong> File <code>2016Data.TXT</code> có đuôi viết hoa. Nếu thiết lập bộ lọc phần mở rộng trong Power Query, phải chọn điều kiện <strong>không phân biệt hoa–thường</strong> (ví dụ <code class="cong-thuc">Text.Lower([Extension]) = ".txt"</code>), nếu lọc cứng <code>".txt"</code> sẽ bị bỏ sót dữ liệu năm 2016.</li>
+        <li><strong>Lệch cấu trúc ở file <code>2018Data.txt</code>:</strong> Ba file 2015–2017 có <strong>4 cột</strong> (<code>Date | Sales Rep | Product | Revenue</code>), nhưng file <code>2018Data.txt</code> có <strong>5 cột</strong> vì cột <code>Sales Rep</code> bị tách thành hai cột riêng là <code>Sales</code> và <code>Rep</code> (<code>Date | Sales | Rep | Product | Revenue</code>), đồng thời cuối file có các <strong>dòng trống</strong>. Nếu bấm <em>Combine &amp; Transform Data</em> mặc định theo file mẫu đầu tiên (4 cột), dữ liệu năm 2018 sẽ bị lệch cột (hãng xe rơi vào cột <code>Revenue</code> gây lỗi số!). Bạn phải xử lý ghép hai cột <code>Sales</code> + <code>Rep</code> thành <code>Sales Rep</code> và bỏ dòng trống trước khi nối với dữ liệu 2015–2017.</li>
+        <li><strong>Tính chất dữ liệu thực hành:</strong> Trong bộ bài tập, các cột <code>Product</code> và <code>Revenue</code> ở <code>2018Data.txt</code> trùng khớp với phần đầu dữ liệu <code>2017Data.txt</code>; chỉ sử dụng bộ số liệu này để thực hành kỹ thuật xử lý dữ liệu lớn và làm sạch cấu trúc, không rút ra kết luận kinh doanh thực tế.</li>
+      </ul>
+    </div>
+
+    <div class="thuc-hanh">
+      <p><strong>Bước 1: Đưa thư mục <code>Data_PowerQuery_BigData</code> vào Power Query và xử lý lệch cột</strong></p>
+      <ol>
+        <li>Mở workbook <code>Power Pivot/PowerPivot_Ex2.xlsx</code> (hoặc mở workbook mới rồi đưa <code>Managers</code> vào sau).</li>
+        <li>Vào thẻ <strong>Data → Get Data → From File → From Folder</strong> → chọn thư mục <code>Data_PowerQuery_BigData</code> → bấm <strong>Open</strong>.</li>
+        <li>Để không bị lệch cột năm 2018, thay vì bấm <em>Combine</em> ngay, bấm nút <strong>Transform Data</strong> để xem danh sách 4 file trong Power Query Editor:
+          <ul>
+            <li><em>Lọc đúng file văn bản (không phân biệt hoa–thường):</em> Nếu thư mục có lẫn file khác, chọn mũi tên lọc ở cột <code>Extension</code> → <strong>Text Filters → Equals…</strong> hoặc dùng công thức <code class="cong-thuc">Text.Lower([Extension]) = ".txt"</code>.</li>
+            <li><em>Cách xử lý trực quan (khuyên dùng trên giao diện):</em>
+              <ol>
+                <li><strong>Nhánh 2015–2017:</strong> Nhấp chuột phải vào truy vấn đang mở → <strong>Duplicate</strong> đặt tên là <code>Data_2015_2017</code>. Bấm lọc cột <code>Name</code> bỏ chọn <code>2018Data.txt</code>. Nhấp vào biểu tượng hai mũi tên xuống (<strong>Combine Files</strong>) ở tiêu đề cột <code>Content</code> → chọn <strong>Delimiter: Tab → OK</strong>. Xóa cột <code>Source.Name</code> (nếu không cần) và đổi kiểu dữ liệu chuẩn (<code>Date</code>: Date; <code>Sales Rep</code>: Text; <code>Product</code>: Text; <code>Revenue</code>: Whole Number).</li>
+                <li><strong>Nhánh 2018:</strong> Tạo truy vấn mới <strong>New Source → File → Text/CSV</strong> → chọn <code>2018Data.txt</code> (<strong>Delimiter: Tab</strong>) → <strong>Transform Data</strong>, đặt tên là <code>Data_2018</code>. Trong bảng 2018:
+                  <ul>
+                    <li>Chọn cột <code>Sales</code> trước, giữ <code>Ctrl</code> chọn cột <code>Rep</code> → vào thẻ <strong>Transform → Text Column → Merge Columns</strong> → Separator chọn <strong>Space</strong>, New column name nhập <code>Sales Rep</code> → <strong>OK</strong>.</li>
+                    <li>Loại bỏ dòng trống cuối file: vào thẻ <strong>Home → Remove Rows → Remove Blank Rows</strong> (và bấm lọc cột <code>Date</code> bỏ <code>null</code> hoặc giá trị rỗng nếu còn).</li>
+                    <li>Đổi kiểu dữ liệu chuẩn: <code>Date</code> (Date), <code>Sales Rep</code> (Text), <code>Product</code> (Text), <code>Revenue</code> (Whole Number).</li>
+                  </ul>
+                </li>
+                <li><strong>Nối hai bảng:</strong> Chọn truy vấn <code>Data_2015_2017</code> → vào thẻ <strong>Home → Combine → Append Queries → Append Queries as New</strong> → chọn <code>Data_2015_2017</code> và <code>Data_2018</code> → <strong>OK</strong>. Đặt tên truy vấn kết quả là <code>Sales_AllYears</code>.</li>
+              </ol>
+            </li>
+          </ul>
+        </li>
+      </ol>
+
+      <p><strong>Bước 2: Chỉ tải dữ liệu lớn vào Data Model (Slide trang 114–116)</strong></p>
+      <ol>
+        <li>Với hai truy vấn trung gian <code>Data_2015_2017</code> và <code>Data_2018</code>: vào <strong>Home → Close &amp; Load To…</strong> → chọn <strong>Only Create Connection</strong> (<em>không</em> tích Add to Data Model để tránh nhân đôi dữ liệu trong RAM).</li>
+        <li>Với truy vấn tổng hợp <code>Sales_AllYears</code> (hoặc trong hộp thoại <strong>Import Data</strong> của Slide trang 114): chọn <strong>Only Create Connection</strong> và <strong>tích chọn <code>Add this data to the Data Model</code></strong> → <strong>OK</strong>. (Vì tổng số dòng hơn 1,8 triệu dòng, vượt quá giới hạn <code>1.048.576</code> dòng của một sheet, tuyệt đối không chọn tải ra <em>Table</em>).</li>
+        <li>Mở sheet chứa danh sách người quản lý trong <code>PowerPivot_Ex2.xlsx</code> (`A1:B16`: <code>Managers</code>, <code>Region</code>) → nhấn <code>Ctrl + T</code> → đặt tên Table là <code>Managers</code> → vào thẻ <strong>Power Pivot → Add to Data Model</strong> (Slide trang 116).</li>
+      </ol>
+
+      <p><strong>Bước 3: Tạo quan hệ và lập PivotTable báo cáo (Slide trang 117–118)</strong></p>
+      <ol>
+        <li>Vào thẻ <strong>Data → Manage Data Model</strong> (hoặc <strong>Power Pivot → Manage</strong>) → chuyển sang <strong>Diagram View</strong>.</li>
+        <li>Kéo cột <code>Managers</code> trong bảng <code>Managers</code> thả vào cột <code>Sales Rep</code> trong bảng <code>Sales_AllYears</code> (quan hệ <code>1 : *</code> giữa <code>Managers[Managers]</code> và <code>Sales_AllYears[Sales Rep]</code>).</li>
+        <li>Quay lại Excel → <strong>Insert → PivotTable → From Data Model</strong> → đặt ở sheet mới.</li>
+        <li>Kéo trường <code>Managers[Region]</code> vào <strong>Rows</strong>; kéo trường <code>Sales_AllYears[Date]</code> vào <strong>Columns</strong> (giữ cấp <em>Date (Year)</em> để chia cột theo các năm); kéo <code>Sales_AllYears[Revenue]</code> vào <strong>Values</strong> (<em>Sum of Revenue</em>) và định dạng số có dấu phân cách hàng nghìn.</li>
+      </ol>
+    </div>
+
+    <div class="mo-rong">
+      <p><strong>Cách xử lý động cả 4 file ngay trong một hàm M (Power Query nâng cao):</strong> Nếu muốn xử lý tự động mọi file trong thư mục mà không tách 2 nhánh, trong truy vấn biến đổi từng file (trước bước Expand), dùng mã M kiểm tra tên cột: nếu bảng có cột <code>"Sales"</code> và <code>"Rep"</code> thì gọi <code class="cong-thuc">Table.CombineColumns(tbl, {"Sales", "Rep"}, Combiner.CombineTextByDelimiter(" ", QuoteStyle.None), "Sales Rep")</code>, sau đó lọc <code class="cong-thuc">Table.SelectRows(..., each [Date] &lt;&gt; null and [Date] &lt;&gt; "")</code> để xóa dòng trống cuối file trước khi gộp.</p>
+    </div>
+
+    <div class="loi-thuong-gap">
+      <ul>
+        <li><strong>Chọn nhầm "Table" khi Close &amp; Load To… cho dữ liệu hơn 1,8 triệu dòng:</strong> Excel chỉ nạp được tối đa <code>1.048.576</code> dòng đầu tiên lên sheet và cắt bỏ hoặc báo tràn phần dữ liệu còn lại. Luôn chọn <strong>Only Create Connection + Add this data to the Data Model</strong>.</li>
+        <li><strong>Không xử lý file <code>2018Data.txt</code> trước khi Combine:</strong> Làm chữ tên họ bị tách hoặc tên hãng xe tràn sang cột <code>Revenue</code>, khiến bước chuyển kiểu số (<em>Whole Number</em>) báo lỗi <code>Error</code> hàng loạt cho toàn bộ năm 2018.</li>
+        <li><strong>Quên lọc bỏ dòng trống cuối file <code>2018Data.txt</code>:</strong> Gây lỗi chuyển kiểu dữ liệu ngày (<em>Date</em>) hoặc tạo ra nhóm <code>(blank)</code> trong PivotTable.</li>
+      </ul>
+    </div>
+
+    <div class="tu-kiem-tra">
+      <p><strong>Câu 1:</strong> Trong Bài tập 1 (<code>PowerPivot_Ex_1.xlsx</code>), vì sao cột <code>ProductID</code> của bảng <code>Price</code> là khóa chính (đầu "1") còn cột <code>Product ID</code> của bảng <code>Sales</code> là khóa ngoại (đầu "*")?</p>
+      <details>
+        <summary>Xem đáp án</summary>
+        <p>Vì bảng <code>Price</code> là bảng tra cứu danh mục sản phẩm (mỗi mã sản phẩm chỉ xuất hiện đúng 1 lần, không được phép trùng), còn bảng <code>Sales</code> là bảng giao dịch bán hàng (một mã sản phẩm có thể bán nhiều lần vào các ngày khác nhau nên được phép trùng).</p>
+      </details>
+
+      <p><strong>Câu 2:</strong> Khi tổng hợp dữ liệu bán xe (hơn 1,8 triệu dòng) trong Bài tập 2, cần chọn tùy chọn nào tại hộp thoại <strong>Import Data</strong> và vì sao?</p>
+      <details>
+        <summary>Xem đáp án</summary>
+        <p>Phải chọn <strong>Only Create Connection</strong> và tích <strong>Add this data to the Data Model</strong>. Vì một trang tính Excel chỉ chứa tối đa <code>1.048.576</code> dòng nên không thể đổ 1,8 triệu dòng ra <em>Table</em> trên sheet; đưa thẳng vào Data Model giúp Power Pivot nén và xử lý toàn bộ dữ liệu.</p>
+      </details>
+
+      <p><strong>Câu 3:</strong> Nếu không xử lý cấu trúc riêng của <code>2018Data.txt</code> trước khi nối với các năm 2015–2017, lỗi gì sẽ xảy ra?</p>
+      <details>
+        <summary>Xem đáp án</summary>
+        <p><code>2018Data.txt</code> có 5 cột (tách <code>Sales Rep</code> thành <code>Sales</code> và <code>Rep</code>) và có dòng trống cuối file. Nếu ép nối theo khuôn 4 cột của các năm trước, tên hãng xe sẽ bị đẩy sang cột <code>Revenue</code> gây lỗi kiểu dữ liệu số, và dòng trống cuối file gây lỗi kiểu dữ liệu ngày hoặc sinh dòng <code>(blank)</code>.</p>
+      </details>
+    </div>
+
+    <div class="giang-vien">
+      <ul>
+        <li>Khi giảng Slide trang 96, yêu cầu sinh viên mở hộp thoại <em>Value Field Settings</em> của một PivotTable bất kỳ để tự kiểm chứng rằng PivotTable có hỗ trợ Average, StdDev, Var… (không chỉ Sum, Count, Max, Min), đồng thời giải thích đúng giới hạn kỹ thuật của Data Model theo Microsoft Support.</li>
+        <li>Ở Bài tập 2, hướng dẫn sinh viên mở thử <code>2018Data.txt</code> bằng Notepad hoặc xem trong Power Query để tự phát hiện 3 bẫy thực tế rất hay gặp khi xử lý dữ liệu thô: tên đuôi file viết hoa (<code>.TXT</code>), lệch số lượng cột (5 cột so với 4 cột) và dòng trống cuối file.</li>
+      </ul>
+    </div>
+  </section>
+</article>
