@@ -1,0 +1,905 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tin học ứng dụng — Tài liệu tự học</title>
+  <style>
+    :root {
+      --bg: #f6f8fb;
+      --surface: #ffffff;
+      --text: #1e293b;
+      --muted: #475569;
+      --border: #dbe3ee;
+      --primary: #17365d;
+      --primary-soft: #eaf1fb;
+      --accent: #0f766e;
+      --warn: #b45309;
+      --danger: #b91c1c;
+      --code-bg: #f1f5f9;
+      --sidebar-w: 290px;
+      --header-h: 64px;
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      font-size: 16px;
+    }
+
+    /* Header */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--primary);
+      color: #fff;
+      border-bottom: 3px solid #991b1b;
+      padding: 0.6rem 1rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.75rem;
+      justify-content: space-between;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-weight: 700;
+      font-size: 1.05rem;
+      letter-spacing: 0.2px;
+    }
+
+    .brand-badge {
+      background: #991b1b;
+      color: #fff;
+      font-size: 0.75rem;
+      padding: 0.15rem 0.5rem;
+      border-radius: 4px;
+      font-weight: 700;
+    }
+
+    .chapter-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+
+    .chapter-tab {
+      appearance: none;
+      border: 1px solid rgba(255,255,255,0.3);
+      background: rgba(255,255,255,0.1);
+      color: #fff;
+      padding: 0.35rem 0.75rem;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: background 0.15s;
+    }
+
+    .chapter-tab:hover { background: rgba(255,255,255,0.22); }
+    .chapter-tab.active {
+      background: #fff;
+      color: var(--primary);
+      border-color: #fff;
+      font-weight: 700;
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .search-box {
+      display: flex;
+      align-items: center;
+      background: #fff;
+      border-radius: 6px;
+      padding: 0.15rem 0.45rem;
+      gap: 0.3rem;
+      color: var(--text);
+    }
+
+    .search-box input {
+      border: none;
+      outline: none;
+      font-size: 0.88rem;
+      width: 170px;
+      padding: 0.25rem;
+      color: var(--text);
+    }
+
+    .search-count {
+      font-size: 0.78rem;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    .btn-tool {
+      appearance: none;
+      border: 1px solid rgba(255,255,255,0.35);
+      background: rgba(255,255,255,0.12);
+      color: #fff;
+      padding: 0.35rem 0.65rem;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 0.85rem;
+      font-weight: 500;
+    }
+
+    .btn-tool:hover { background: rgba(255,255,255,0.25); }
+    .btn-tool[aria-pressed="true"] {
+      background: #fde047;
+      color: #1e293b;
+      border-color: #fde047;
+      font-weight: 700;
+    }
+
+    .btn-small {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      color: var(--text);
+      border-radius: 4px;
+      padding: 0.1rem 0.4rem;
+      font-size: 0.78rem;
+      cursor: pointer;
+    }
+
+    .btn-small:hover { background: #e2e8f0; }
+
+    .mobile-toc-btn {
+      display: none;
+    }
+
+    /* Layout */
+    .layout {
+      display: flex;
+      max-width: 1440px;
+      margin: 0 auto;
+      min-height: calc(100vh - var(--header-h));
+    }
+
+    .sidebar {
+      width: var(--sidebar-w);
+      flex-shrink: 0;
+      background: var(--surface);
+      border-right: 1px solid var(--border);
+      padding: 1rem 0.85rem 2rem;
+      position: sticky;
+      top: 58px;
+      max-height: calc(100vh - 58px);
+      overflow-y: auto;
+    }
+
+    .sidebar-title {
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      margin: 0 0 0.65rem;
+      padding-bottom: 0.4rem;
+      border-bottom: 1px solid var(--border);
+      font-weight: 700;
+    }
+
+    .toc-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .toc-list li { margin: 0.15rem 0; }
+
+    .toc-link {
+      display: block;
+      text-decoration: none;
+      color: var(--text);
+      padding: 0.3rem 0.5rem;
+      border-radius: 5px;
+      font-size: 0.88rem;
+      line-height: 1.35;
+      border-left: 2px solid transparent;
+    }
+
+    .toc-link:hover {
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    .toc-link.active {
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-weight: 700;
+      border-left-color: var(--primary);
+    }
+
+    .toc-link.toc-h3 {
+      padding-left: 1.25rem;
+      font-size: 0.83rem;
+      color: var(--muted);
+    }
+
+    .main-content {
+      flex: 1;
+      min-width: 0;
+      padding: 1.5rem 2rem 4rem;
+    }
+
+    .chapter-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 2rem 2.25rem;
+      max-width: 960px;
+      margin: 0 auto;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
+    }
+
+    /* Typography inside chapter */
+    .chapter h1 {
+      margin-top: 0;
+      color: var(--primary);
+      font-size: 1.85rem;
+      border-bottom: 2px solid var(--primary);
+      padding-bottom: 0.5rem;
+    }
+
+    .chapter section {
+      margin-top: 2.2rem;
+      scroll-margin-top: 76px;
+    }
+
+    .chapter h2 {
+      color: var(--primary);
+      font-size: 1.4rem;
+      margin: 1.8rem 0 0.85rem;
+      padding-bottom: 0.35rem;
+      border-bottom: 1px solid var(--border);
+      scroll-margin-top: 76px;
+    }
+
+    .chapter h3 {
+      color: #0f172a;
+      font-size: 1.14rem;
+      margin: 1.4rem 0 0.6rem;
+      scroll-margin-top: 76px;
+    }
+
+    .chapter p { margin: 0.65rem 0; }
+    .chapter ul, .chapter ol { padding-left: 1.4rem; margin: 0.55rem 0; }
+    .chapter li { margin: 0.3rem 0; }
+
+    .chapter img, .chapter svg {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      margin: 1rem auto;
+    }
+
+    /* Required classes */
+    .slide-goc,
+    .dien-giai,
+    .vi-du,
+    .thuc-hanh,
+    .loi-thuong-gap,
+    .tu-kiem-tra,
+    .dinh-chinh,
+    .mo-rong,
+    .giang-vien {
+      border-radius: 8px;
+      padding: 0.9rem 1.1rem;
+      margin: 0.9rem 0;
+      border: 1px solid var(--border);
+    }
+
+    .slide-goc {
+      background: #f0f6ff;
+      border-left: 4px solid #1d4ed8;
+    }
+    .slide-goc::before {
+      content: "Ý chính trong slide";
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: #1d4ed8;
+      letter-spacing: 0.04em;
+      margin-bottom: 0.35rem;
+    }
+
+    .dien-giai {
+      background: #ffffff;
+      border-left: 4px solid #64748b;
+    }
+
+    .vi-du {
+      background: #fffbeb;
+      border-color: #fde68a;
+      border-left: 4px solid #d97706;
+    }
+    .vi-du::before {
+      content: "Ví dụ minh họa";
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: #b45309;
+      letter-spacing: 0.04em;
+      margin-bottom: 0.35rem;
+    }
+
+    .thuc-hanh {
+      background: #ecfdf5;
+      border-color: #a7f3d0;
+      border-left: 4px solid #059669;
+    }
+    .thuc-hanh::before {
+      content: "Thực hành trên Excel";
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: #047857;
+      letter-spacing: 0.04em;
+      margin-bottom: 0.35rem;
+    }
+
+    .loi-thuong-gap {
+      background: #fef2f2;
+      border-color: #fecaca;
+      border-left: 4px solid #dc2626;
+    }
+    .loi-thuong-gap::before {
+      content: "Lỗi thường gặp & cách sửa";
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: #b91c1c;
+      letter-spacing: 0.04em;
+      margin-bottom: 0.35rem;
+    }
+
+    .tu-kiem-tra {
+      background: #f5f3ff;
+      border-color: #ddd6fe;
+      border-left: 4px solid #7c3aed;
+    }
+    .tu-kiem-tra::before {
+      content: "Tự kiểm tra";
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: #6d28d9;
+      letter-spacing: 0.04em;
+      margin-bottom: 0.35rem;
+    }
+
+    .dinh-chinh {
+      background: #fff7ed;
+      border-color: #fed7aa;
+      border-left: 4px solid #ea580c;
+    }
+    .dinh-chinh::before {
+      content: "Đính chính so với slide";
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: #c2410c;
+      letter-spacing: 0.04em;
+      margin-bottom: 0.35rem;
+    }
+
+    .mo-rong {
+      background: #f0fdfa;
+      border: 1px dashed #5eead4;
+      border-left: 4px solid #0d9488;
+    }
+    .mo-rong::before {
+      content: "[Mở rộng]";
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #0f766e;
+      margin-bottom: 0.35rem;
+    }
+
+    .giang-vien {
+      display: none;
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-left: 4px solid #334155;
+    }
+    .giang-vien::before {
+      content: "Gợi ý dành cho giảng viên";
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: #334155;
+      letter-spacing: 0.04em;
+      margin-bottom: 0.35rem;
+    }
+    body.show-teacher .giang-vien {
+      display: block;
+    }
+
+    /* Tables */
+    table.bang {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 0.9rem 0;
+      font-size: 0.92rem;
+    }
+
+    table.bang th,
+    table.bang td {
+      border: 1px solid var(--border);
+      padding: 0.5rem 0.65rem;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    table.bang thead th,
+    table.bang th {
+      background: #eff4fb;
+      color: var(--primary);
+      font-weight: 700;
+    }
+
+    table.bang tbody tr:nth-child(even) {
+      background: #fafcff;
+    }
+
+    /* Formulas */
+    code.cong-thuc {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+      background: var(--code-bg);
+      color: #0f172a;
+      border: 1px solid #cbd5e1;
+      border-radius: 4px;
+      padding: 0.12rem 0.4rem;
+      font-size: 0.9em;
+      word-break: break-word;
+    }
+
+    /* Details / Summary */
+    details {
+      margin: 0.55rem 0;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 0.45rem 0.75rem;
+    }
+
+    details summary {
+      cursor: pointer;
+      font-weight: 600;
+      color: var(--primary);
+      outline: none;
+    }
+
+    details[open] summary {
+      margin-bottom: 0.45rem;
+      padding-bottom: 0.35rem;
+      border-bottom: 1px dashed var(--border);
+    }
+
+    /* Search highlights */
+    mark.search-hit {
+      background: #fef08a;
+      color: #0f172a;
+      padding: 0 2px;
+      border-radius: 2px;
+    }
+    mark.search-hit.current-hit {
+      background: #fb923c;
+      color: #fff;
+    }
+
+    .status-msg {
+      text-align: center;
+      color: var(--muted);
+      padding: 2rem 1rem;
+    }
+
+    /* Responsive */
+    @media (max-width: 960px) {
+      .mobile-toc-btn { display: inline-block; }
+      .sidebar {
+        position: fixed;
+        left: -100%;
+        top: 0;
+        bottom: 0;
+        max-height: 100vh;
+        z-index: 200;
+        transition: left 0.2s ease;
+        box-shadow: 4px 0 16px rgba(0,0,0,0.18);
+      }
+      .sidebar.open { left: 0; }
+      .main-content { padding: 1rem 0.75rem 3rem; }
+      .chapter-card { padding: 1.15rem 1rem; }
+      table.bang {
+        display: block;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+      }
+      .search-box input { width: 120px; }
+    }
+
+    /* Print */
+    @media print {
+      .topbar, .sidebar { display: none !important; }
+      body { background: #fff; font-size: 11.5pt; }
+      .layout { display: block; }
+      .main-content { padding: 0; }
+      .chapter-card {
+        border: none;
+        box-shadow: none;
+        padding: 0;
+        max-width: 100%;
+      }
+      .slide-goc, .vi-du, .thuc-hanh, .loi-thuong-gap, .tu-kiem-tra, .dinh-chinh, .mo-rong {
+        break-inside: avoid;
+      }
+      table.bang { display: table; overflow: visible; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div style="display:flex;align-items:center;gap:0.6rem;flex-wrap:wrap;">
+      <button type="button" id="toc-toggle" class="btn-tool mobile-toc-btn" aria-label="Mở mục lục">☰ Mục lục</button>
+      <div class="brand">
+        <span class="brand-badge">HUB</span>
+        <span>Tin học ứng dụng</span>
+      </div>
+      <nav id="chapter-tabs" class="chapter-tabs" aria-label="Danh sách chương"></nav>
+    </div>
+    <div class="toolbar">
+      <div class="search-box">
+        <input type="search" id="search-input" placeholder="Tìm trong chương..." aria-label="Tìm trong chương">
+        <span id="search-count" class="search-count"></span>
+        <button type="button" id="search-prev" class="btn-small" title="Kết quả trước">▲</button>
+        <button type="button" id="search-next" class="btn-small" title="Kết quả sau">▼</button>
+      </div>
+      <button type="button" id="toggle-teacher" class="btn-tool" aria-pressed="false">Phần giảng viên: Tắt</button>
+      <button type="button" id="print-btn" class="btn-tool">In / PDF</button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside id="toc-sidebar" class="sidebar" aria-label="Mục lục chương">
+      <div class="sidebar-title">Mục lục chương</div>
+      <nav id="toc-nav"></nav>
+    </aside>
+    <main class="main-content">
+      <div id="chapter-container" class="chapter-card">
+        <div class="status-msg">Đang tải danh sách chương...</div>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      const tabsEl = document.getElementById('chapter-tabs');
+      const tocNavEl = document.getElementById('toc-nav');
+      const containerEl = document.getElementById('chapter-container');
+      const sidebarEl = document.getElementById('toc-sidebar');
+      const tocToggleBtn = document.getElementById('toc-toggle');
+      const teacherBtn = document.getElementById('toggle-teacher');
+      const printBtn = document.getElementById('print-btn');
+      const searchInput = document.getElementById('search-input');
+      const searchCountEl = document.getElementById('search-count');
+      const searchPrevBtn = document.getElementById('search-prev');
+      const searchNextBtn = document.getElementById('search-next');
+
+      let chapters = [];
+      let currentChapter = null;
+      let rawChapterHtml = '';
+      let hits = [];
+      let hitIndex = -1;
+      let detailsSnapshot = [];
+
+      // Toggle mobile TOC
+      tocToggleBtn.addEventListener('click', () => {
+        sidebarEl.classList.toggle('open');
+      });
+
+      // Toggle teacher notes (default OFF)
+      teacherBtn.addEventListener('click', () => {
+        const active = document.body.classList.toggle('show-teacher');
+        teacherBtn.setAttribute('aria-pressed', active ? 'true' : 'false');
+        teacherBtn.textContent = active ? 'Phần giảng viên: Bật' : 'Phần giảng viên: Tắt';
+      });
+
+      // Print / PDF: expand all <details>
+      function expandAllDetailsForPrint() {
+        const all = containerEl.querySelectorAll('details');
+        detailsSnapshot = Array.from(all).map(d => d.open);
+        all.forEach(d => { d.open = true; });
+      }
+      function restoreDetailsAfterPrint() {
+        const all = containerEl.querySelectorAll('details');
+        all.forEach((d, idx) => {
+          if (typeof detailsSnapshot[idx] === 'boolean') {
+            d.open = detailsSnapshot[idx];
+          }
+        });
+      }
+      window.addEventListener('beforeprint', expandAllDetailsForPrint);
+      window.addEventListener('afterprint', restoreDetailsAfterPrint);
+      printBtn.addEventListener('click', () => {
+        expandAllDetailsForPrint();
+        window.print();
+      });
+
+      // Parse hash: #chuong-N/id
+      function parseHash() {
+        const hash = window.location.hash.replace(/^#/, '');
+        if (!hash) return { so: null, targetId: null };
+        const parts = hash.split('/');
+        const m = parts[0].match(/^chuong-(\d+)$/i);
+        if (m) {
+          return {
+            so: parseInt(m[1], 10),
+            targetId: parts[1] || null
+          };
+        }
+        return { so: null, targetId: hash };
+      }
+
+      function setHash(so, targetId) {
+        const next = targetId ? `#chuong-${so}/${targetId}` : `#chuong-${so}`;
+        if (window.location.hash !== next) {
+          history.replaceState(null, '', next);
+        }
+      }
+
+      function renderTabs() {
+        tabsEl.innerHTML = '';
+        chapters.forEach(ch => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'chapter-tab' + (currentChapter && currentChapter.so === ch.so ? ' active' : '');
+          btn.textContent = `Chương ${ch.so}: ${ch.ten}`;
+          btn.addEventListener('click', () => {
+            if (!currentChapter || currentChapter.so !== ch.so) {
+              setHash(ch.so, null);
+              loadChapter(ch.so, null);
+            }
+          });
+          tabsEl.appendChild(btn);
+        });
+      }
+
+      function buildToc() {
+        tocNavEl.innerHTML = '';
+        const headings = containerEl.querySelectorAll('article.chapter h2, article.chapter h3');
+        if (!headings.length) return;
+        const ul = document.createElement('ul');
+        ul.className = 'toc-list';
+
+        headings.forEach((h, i) => {
+          let targetId = h.id;
+          if (!targetId) {
+            const parentSec = h.closest('section[id]');
+            if (parentSec && h.tagName === 'H2') {
+              targetId = parentSec.id;
+            } else {
+              targetId = `c${currentChapter.so}-sec-${i}`;
+              h.id = targetId;
+            }
+          }
+          const li = document.createElement('li');
+          const a = document.createElement('a');
+          a.className = 'toc-link ' + (h.tagName === 'H3' ? 'toc-h3' : 'toc-h2');
+          a.href = `#chuong-${currentChapter.so}/${targetId}`;
+          a.textContent = h.textContent;
+          a.dataset.targetId = targetId;
+          a.addEventListener('click', (e) => {
+            e.preventDefault();
+            scrollToId(targetId);
+            setHash(currentChapter.so, targetId);
+            sidebarEl.classList.remove('open');
+          });
+          li.appendChild(a);
+          ul.appendChild(li);
+        });
+
+        tocNavEl.appendChild(ul);
+      }
+
+      function scrollToId(id) {
+        if (!id) return;
+        const el = document.getElementById(id);
+        if (el) {
+          el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          highlightActiveToc(id);
+        }
+      }
+
+      function highlightActiveToc(id) {
+        tocNavEl.querySelectorAll('.toc-link').forEach(link => {
+          link.classList.toggle('active', link.dataset.targetId === id);
+        });
+      }
+
+      function bindInternalLinks() {
+        containerEl.querySelectorAll('a[href^="#"]').forEach(a => {
+          a.addEventListener('click', (e) => {
+            const href = a.getAttribute('href').slice(1);
+            if (!href) return;
+            if (href.startsWith('chuong-')) return;
+            e.preventDefault();
+            scrollToId(href);
+            if (currentChapter) setHash(currentChapter.so, href);
+          });
+        });
+      }
+
+      // Search inside current chapter
+      function clearSearchHighlights() {
+        if (!rawChapterHtml) return;
+        containerEl.innerHTML = rawChapterHtml;
+        buildToc();
+        bindInternalLinks();
+        hits = [];
+        hitIndex = -1;
+        searchCountEl.textContent = '';
+      }
+
+      function performSearch(query) {
+        const q = query.trim();
+        containerEl.innerHTML = rawChapterHtml;
+        buildToc();
+        bindInternalLinks();
+        hits = [];
+        hitIndex = -1;
+
+        if (!q) {
+          searchCountEl.textContent = '';
+          return;
+        }
+
+        const lowerQ = q.toLowerCase();
+        const root = containerEl.querySelector('article.chapter') || containerEl;
+        const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+          acceptNode(node) {
+            if (!node.nodeValue || !node.nodeValue.trim()) return NodeFilter.FILTER_REJECT;
+            const parent = node.parentElement;
+            if (!parent) return NodeFilter.FILTER_REJECT;
+            if (parent.closest('script, style, svg')) return NodeFilter.FILTER_REJECT;
+            if (!document.body.classList.contains('show-teacher') && parent.closest('.giang-vien')) {
+              return NodeFilter.FILTER_REJECT;
+            }
+            return NodeFilter.FILTER_ACCEPT;
+          }
+        });
+
+        const textNodes = [];
+        let n;
+        while ((n = walker.nextNode())) {
+          if (n.nodeValue.toLowerCase().includes(lowerQ)) {
+            textNodes.push(n);
+          }
+        }
+
+        textNodes.forEach(node => {
+          const text = node.nodeValue;
+          const lowerText = text.toLowerCase();
+          const frag = document.createDocumentFragment();
+          let pos = 0;
+          let idx;
+          while ((idx = lowerText.indexOf(lowerQ, pos)) !== -1) {
+            if (idx > pos) frag.appendChild(document.createTextNode(text.slice(pos, idx)));
+            const mark = document.createElement('mark');
+            mark.className = 'search-hit';
+            mark.textContent = text.slice(idx, idx + q.length);
+            frag.appendChild(mark);
+            hits.push(mark);
+            pos = idx + q.length;
+          }
+          if (pos < text.length) frag.appendChild(document.createTextNode(text.slice(pos)));
+          node.parentNode.replaceChild(frag, node);
+        });
+
+        if (hits.length > 0) {
+          jumpToHit(0);
+        } else {
+          searchCountEl.textContent = '0 kết quả';
+        }
+      }
+
+      function jumpToHit(index) {
+        if (!hits.length) return;
+        hits.forEach(h => h.classList.remove('current-hit'));
+        hitIndex = (index + hits.length) % hits.length;
+        const target = hits[hitIndex];
+        target.classList.add('current-hit');
+        const details = target.closest('details');
+        if (details) details.open = true;
+        target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        searchCountEl.textContent = `${hitIndex + 1}/${hits.length}`;
+      }
+
+      let searchTimer = null;
+      searchInput.addEventListener('input', () => {
+        clearTimeout(searchTimer);
+        searchTimer = setTimeout(() => performSearch(searchInput.value), 180);
+      });
+      searchNextBtn.addEventListener('click', () => jumpToHit(hitIndex + 1));
+      searchPrevBtn.addEventListener('click', () => jumpToHit(hitIndex - 1));
+
+      async function loadChapter(so, targetId) {
+        const chap = chapters.find(c => c.so === so) || chapters[0];
+        if (!chap) return;
+        currentChapter = chap;
+        renderTabs();
+        containerEl.innerHTML = `<div class="status-msg">Đang tải Chương ${chap.so}...</div>`;
+
+        try {
+          const res = await fetch(chap.file);
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          rawChapterHtml = await res.text();
+          containerEl.innerHTML = rawChapterHtml;
+          buildToc();
+          bindInternalLinks();
+          searchInput.value = '';
+          searchCountEl.textContent = '';
+          hits = [];
+          hitIndex = -1;
+
+          if (targetId) {
+            setTimeout(() => scrollToId(targetId), 50);
+          } else {
+            window.scrollTo({ top: 0, behavior: 'auto' });
+          }
+        } catch (err) {
+          containerEl.innerHTML = `<div class="loi-thuong-gap"><p>Không thể tải file <code>${chap.file}</code>. Nếu bạn đang mở trực tiếp bằng giao thức <code>file://</code>, hãy chạy qua máy chủ web cục bộ (ví dụ <code>python3 -m http.server</code>) hoặc xem trực tiếp trên GitHub Pages.</p></div>`;
+        }
+      }
+
+      window.addEventListener('hashchange', () => {
+        const { so, targetId } = parseHash();
+        if (so && (!currentChapter || currentChapter.so !== so)) {
+          loadChapter(so, targetId);
+        } else if (targetId) {
+          scrollToId(targetId);
+        }
+      });
+
+      async function init() {
+        try {
+          const res = await fetch('chapters.json');
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          chapters = await res.json();
+          chapters.sort((a, b) => a.so - b.so);
+          const { so, targetId } = parseHash();
+          const initialSo = so || (chapters[0] && chapters[0].so);
+          await loadChapter(initialSo, targetId);
+        } catch (err) {
+          containerEl.innerHTML = `<div class="loi-thuong-gap"><p>Không thể đọc <code>chapters.json</code>. Hãy kiểm tra file tồn tại cùng thư mục với <code>index.html</code> và mở trang thông qua GitHub Pages hoặc local server.</p></div>`;
+        }
+      }
+
+      init();
+    })();
+  </script>
+</body>
+</html>
