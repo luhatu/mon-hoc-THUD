@@ -1,0 +1,323 @@
+<article class="chapter" data-chapter="1">
+  <h1>Dữ liệu và thang đo</h1>
+
+  <section id="c1-du-lieu-thang-do">
+    <h2>1. Giới thiệu chung: Dữ liệu, thông tin, tri thức và các loại thang đo</h2>
+
+    <h3 id="c1-khai-niem-co-ban">1.1. Một số khái niệm: Dữ liệu, Thông tin và Tri thức (Slide trang 5–6)</h3>
+
+    <div class="slide-goc">
+      <p><strong>Slide trang 5–6:</strong> Phần <em>Giới thiệu chung</em> đặt nền tảng từ ba khái niệm cốt lõi:</p>
+      <ul>
+        <li>Dữ liệu (Data)</li>
+        <li>Thông tin (Information)</li>
+        <li>Tri thức (Knowledge)</li>
+      </ul>
+    </div>
+
+    <div class="dien-giai">
+      <p>Slide trang 6 liệt kê ba khái niệm theo đúng trình tự chuyển hóa giá trị trong phân tích dữ liệu (chuỗi <em>Dữ liệu → Thông tin → Tri thức</em>). Hiểu đúng sự khác biệt giúp bạn biết vì sao không thể chỉ dừng lại ở việc lưu bảng tính mà phải xử lý và trực quan hóa dữ liệu.</p>
+    </div>
+
+    <div class="mo-rong">
+      <ul>
+        <li><strong>Dữ liệu (Data):</strong> Là các sự kiện, con số, chuỗi ký tự thô được ghi nhận lại nhưng chưa qua xử lý hay đặt trong ngữ cảnh phân tích. Bản thân một con số riêng lẻ chưa trả lời được câu hỏi quản trị.</li>
+        <li><strong>Thông tin (Information):</strong> Là dữ liệu đã được làm sạch, sắp xếp, phân loại, tính toán hoặc đặt vào ngữ cảnh cụ thể (thời gian, chi nhánh, sản phẩm…) để tạo ra ý nghĩa cho người đọc.</li>
+        <li><strong>Tri thức (Knowledge):</strong> Là sự hiểu biết, quy luật hoặc nhận định rút ra từ việc tổng hợp và đối chiếu thông tin theo thời gian, giúp con người đưa ra quyết định hoặc hành động phù hợp.</li>
+      </ul>
+    </div>
+
+    <div class="vi-du">
+      <p><strong>Áp dụng vào cửa hàng máy tính (Dell, Lenovo, HP):</strong></p>
+      <ul>
+        <li><strong>Dữ liệu:</strong> Các dòng ghi nhận rời rạc trong sheet <code>Data</code> của <code>Data_Dashboard.xlsx</code>, ví dụ: mã sản phẩm <code>L001</code>, số lượng <code>1</code>, tổng tiền <code>39,900,000</code>, nhân viên <code>HN001</code>, tháng <code>5</code>.</li>
+        <li><strong>Thông tin:</strong> Sau khi tổng hợp bằng công thức hoặc biểu đồ, ta biết được <em>"Tháng 5, chi nhánh Hà Nội bán được 154 đơn hàng, doanh thu 6,125,713,500 đồng; dòng Dell XPS139310 bán chạy nhất"</em>.</li>
+        <li><strong>Tri thức:</strong> Quan sát Dashboard qua nhiều tháng thấy nhu cầu Laptop Dell tăng mạnh vào quý III (mùa tựu trường) trong khi Desktop ổn định quanh năm → Ban giám đốc quyết định tăng tồn kho Laptop Dell trước tháng 8 và chạy khuyến mãi cho nhóm nhân viên ở chi nhánh có doanh số thấp.</li>
+      </ul>
+    </div>
+
+    <h3 id="c1-phan-loai-du-lieu">1.2. Phân loại dữ liệu và hệ thống 4 thang đo (Slide trang 7)</h3>
+
+    <div class="slide-goc">
+      <p><strong>Slide trang 7:</strong> Dữ liệu được chia thành hai nhóm lớn dựa trên bản chất và khả năng tính toán:</p>
+      <ul>
+        <li><strong>Dữ liệu định tính (Qualitative data):</strong> Phản ánh tính chất, sự hơn kém; thể hiện bằng chuỗi hoặc số; <strong>không tính được trị trung bình</strong>. Gồm 2 thang đo:
+          <ul>
+            <li><em>Thang đo danh nghĩa (Nominal scale)</em> — Ví dụ: Nam, Nữ (Giới tính).</li>
+            <li><em>Thang đo thứ bậc (Ordinal scale)</em> — Ví dụ: Tốt, Bình thường, Xấu (Chất lượng).</li>
+          </ul>
+        </li>
+        <li><strong>Dữ liệu định lượng (Quantitative data):</strong> Phản ánh mức độ, mức độ hơn kém; thể hiện bằng số; <strong>tính được trị trung bình</strong>. Gồm 2 thang đo:
+          <ul>
+            <li><em>Thang đo khoảng cách / Thang đo khoảng (Interval scale)</em> — Ví dụ: 1, 2, 3, 4, 5, 6, 7 (Mức độ quan trọng).</li>
+            <li><em>Thang đo tỷ lệ (Ratio scale)</em> — Ví dụ: 23, 36, 43 (Tuổi).</li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+
+    <svg viewBox="0 0 880 280" width="880" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Sơ đồ phân loại dữ liệu và 4 loại thang đo theo Slide trang 7">
+      <rect x="15" y="114" width="120" height="52" rx="8" fill="#17365d" />
+      <text x="75" y="145" text-anchor="middle" font-size="14" font-weight="bold" fill="#ffffff">Dữ liệu</text>
+
+      <line x1="135" y1="140" x2="205" y2="74" stroke="#17365d" stroke-width="2" />
+      <line x1="135" y1="140" x2="205" y2="206" stroke="#17365d" stroke-width="2" />
+
+      <rect x="205" y="48" width="160" height="52" rx="8" fill="#2563eb" />
+      <text x="285" y="79" text-anchor="middle" font-size="14" font-weight="bold" fill="#ffffff">Dữ liệu định tính</text>
+
+      <rect x="205" y="180" width="160" height="52" rx="8" fill="#059669" />
+      <text x="285" y="211" text-anchor="middle" font-size="14" font-weight="bold" fill="#ffffff">Dữ liệu định lượng</text>
+
+      <line x1="365" y1="74" x2="430" y2="40" stroke="#2563eb" stroke-width="2" />
+      <line x1="365" y1="74" x2="430" y2="108" stroke="#2563eb" stroke-width="2" />
+      <line x1="365" y1="206" x2="430" y2="172" stroke="#059669" stroke-width="2" />
+      <line x1="365" y1="206" x2="430" y2="240" stroke="#059669" stroke-width="2" />
+
+      <rect x="430" y="14" width="190" height="52" rx="8" fill="#eaf1fb" stroke="#2563eb" stroke-width="1.5" />
+      <text x="525" y="45" text-anchor="middle" font-size="13.5" font-weight="bold" fill="#1e3a8a">Thang đo danh nghĩa</text>
+
+      <rect x="430" y="82" width="190" height="52" rx="8" fill="#eaf1fb" stroke="#2563eb" stroke-width="1.5" />
+      <text x="525" y="113" text-anchor="middle" font-size="13.5" font-weight="bold" fill="#1e3a8a">Thang đo thứ bậc</text>
+
+      <rect x="430" y="146" width="190" height="52" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.5" />
+      <text x="525" y="177" text-anchor="middle" font-size="13.5" font-weight="bold" fill="#065f46">Thang đo khoảng cách</text>
+
+      <rect x="430" y="214" width="190" height="52" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.5" />
+      <text x="525" y="245" text-anchor="middle" font-size="13.5" font-weight="bold" fill="#065f46">Thang đo tỷ lệ</text>
+
+      <line x1="620" y1="40" x2="650" y2="40" stroke="#2563eb" stroke-width="1.5" />
+      <line x1="620" y1="108" x2="650" y2="108" stroke="#2563eb" stroke-width="1.5" />
+      <line x1="620" y1="172" x2="650" y2="172" stroke="#059669" stroke-width="1.5" />
+      <line x1="620" y1="240" x2="650" y2="240" stroke="#059669" stroke-width="1.5" />
+
+      <rect x="650" y="14" width="215" height="52" rx="8" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5" />
+      <text x="757" y="36" text-anchor="middle" font-size="13" fill="#1e293b">Nam, Nữ</text>
+      <text x="757" y="55" text-anchor="middle" font-size="13" fill="#475569">(Giới tính)</text>
+
+      <rect x="650" y="82" width="215" height="52" rx="8" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5" />
+      <text x="757" y="104" text-anchor="middle" font-size="13" fill="#1e293b">Tốt, Bình thường, Xấu</text>
+      <text x="757" y="123" text-anchor="middle" font-size="13" fill="#475569">(Chất lượng)</text>
+
+      <rect x="650" y="146" width="215" height="52" rx="8" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5" />
+      <text x="757" y="168" text-anchor="middle" font-size="13" fill="#1e293b">1, 2, 3, 4, 5, 6, 7</text>
+      <text x="757" y="187" text-anchor="middle" font-size="13" fill="#475569">(Mức độ quan trọng)</text>
+
+      <rect x="650" y="214" width="215" height="52" rx="8" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5" />
+      <text x="757" y="236" text-anchor="middle" font-size="13" fill="#1e293b">23, 36, 43</text>
+      <text x="757" y="255" text-anchor="middle" font-size="13" fill="#475569">(Tuổi)</text>
+    </svg>
+
+    <div class="dien-giai">
+      <p><strong>Vì sao phải phân biệt 4 thang đo trước khi dùng Excel?</strong> Vì mỗi thang đo chỉ cho phép một tập hợp phép toán thống kê và biểu đồ nhất định. Nếu dùng hàm <code class="cong-thuc">=AVERAGE(...)</code> trên mã chi nhánh (<code>1 = Cần Thơ, 2 = Đà Nẵng, 3 = Hà Nội</code>) hoặc vẽ biểu đồ cột trên mã khách hàng, Excel vẫn tính ra một con số, nhưng con số đó <strong>vô nghĩa</strong> về mặt phân tích.</p>
+      <p>4 thang đo được xếp theo bậc thông tin tăng dần: <strong>Danh nghĩa &lt; Thứ bậc &lt; Khoảng &lt; Tỷ lệ</strong>. Thang đo bậc cao hơn sở hữu toàn bộ phép toán của thang đo bậc thấp hơn, cộng thêm các phép toán mới.</p>
+    </div>
+
+    <h3 id="c1-thang-danh-nghia">1.3. Thang đo danh nghĩa — Nominal scale (Slide trang 8–9)</h3>
+
+    <div class="slide-goc">
+      <p><strong>Slide trang 8–9:</strong></p>
+      <ul>
+        <li><strong>Khái niệm:</strong> Phân loại đối tượng và đặt tên cho các biểu hiện, ấn định cho chúng một ký số tương ứng.</li>
+        <li><strong>Ý nghĩa:</strong> Các con số chỉ dùng để phân loại (đặt nhãn/mã hóa) đối tượng; <strong>không thể sắp xếp, so sánh</strong> hơn kém.</li>
+        <li><strong>Các phép toán thống kê:</strong> Phép đếm (count), tính tần suất (frequency/percentage), xác định giá trị <strong>mode</strong> (giá trị xuất hiện nhiều nhất).</li>
+        <li><strong>Ví dụ (Slide trang 9):</strong> Câu hỏi khảo sát <em>"Tình trạng nhà ở hiện tại của anh/chị?"</em> gồm 3 biểu hiện được quy ước mã số: <code>1 = Ở nhà thuê</code>, <code>2 = Ở nhà bố mẹ/người thân</code>, <code>3 = Ở nhà riêng</code>.</li>
+      </ul>
+    </div>
+
+    <div class="dien-giai">
+      <p><strong>Khi nào dùng:</strong> Dùng cho các thuộc tính phân nhóm không có thứ tự tự nhiên như Giới tính (Nam/Nữ), Chi nhánh (Cần Thơ/Đà Nẵng/Hà Nội/Hải Phòng/Hồ Chí Minh), Thương hiệu (Dell/Lenovo/HP), Loại sản phẩm (Laptop/Desktop), Mã sinh viên.</p>
+      <p><strong>Khi nào KHÔNG dùng:</strong> Không dùng cho các biến có thứ hạng rõ ràng (ví dụ xếp loại học lực) hoặc cần đo độ lớn/cộng trừ.</p>
+    </div>
+
+    <div class="vi-du">
+      <p>Trong cửa hàng máy tính (<code>Data_Dashboard.xlsx</code>), cột <code>ProductBrand</code> có 3 nhãn <code>Dell</code>, <code>Lenovo</code>, <code>HP</code> và cột <code>BranchID</code> có các mã <code>CT</code>, <code>DN</code>, <code>HN</code>, <code>HP</code>, <code>HCM</code>. Dù ta mã hóa <code>Dell = 1</code>, <code>Lenovo = 2</code>, <code>HP = 3</code> thì cũng <strong>không thể nói</strong> "HP lớn gấp 3 lần Dell", mà chỉ có thể đếm xem mỗi hãng bán được bao nhiêu đơn hàng hoặc hãng nào có số đơn nhiều nhất (Mode).</p>
+    </div>
+
+    <div class="thuc-hanh">
+      <p>Trên Excel, với thang đo danh nghĩa ta thường dùng:</p>
+      <ul>
+        <li>Đếm số lượng từng nhóm: <code class="cong-thuc">=COUNTIF(vùng_dữ_liệu, "Dell")</code> hoặc nhóm theo cột Rows trong <strong>PivotTable</strong> (Value Field Settings → <strong>Count</strong>).</li>
+        <li>Tìm giá trị số hóa xuất hiện nhiều nhất: <code class="cong-thuc">=MODE.SNGL(vùng_mã_số)</code> (hoặc nhìn cột tần số cao nhất đối với chuỗi chữ).</li>
+      </ul>
+    </div>
+
+    <h3 id="c1-thang-thu-bac">1.4. Thang đo thứ bậc — Ordinal scale (Slide trang 10–11)</h3>
+
+    <div class="slide-goc">
+      <p><strong>Slide trang 10–11:</strong></p>
+      <ul>
+        <li><strong>Khái niệm:</strong> Phân loại đối tượng và đặt tên cho các biểu hiện, ấn định cho chúng một ký số tương ứng, <strong>được sắp xếp theo một quy ước nào đó</strong>.</li>
+        <li><strong>Ý nghĩa:</strong> Các con số được sắp xếp theo thứ bậc / sự hơn kém; <strong>không xác định khoảng cách</strong> giữa các con số.</li>
+        <li><strong>Các phép toán thống kê:</strong> Số trung vị (median), số mode; Khoảng (range), khoảng tứ trung vị (interquartile range).</li>
+        <li><strong>Ví dụ (Slide trang 11):</strong> Câu hỏi khảo sát <em>"Mức độ hài lòng của khách hàng?"</em> gồm 3 mức quy ước: <code>3 = Hài lòng</code>, <code>2 = Bình thường</code>, <code>1 = Không hài lòng</code>.</li>
+      </ul>
+    </div>
+
+    <div class="dien-giai">
+      <p>Điểm nâng cấp so với thang danh nghĩa là <strong>có thứ tự hơn kém</strong> (<code>3 &gt; 2 &gt; 1</code>, hay <code>Xuất sắc &gt; Giỏi &gt; Khá &gt; Trung bình &gt; Yếu</code>). Tuy nhiên, <strong>khoảng cách giữa các bậc không bằng nhau</strong> (hoặc không đo được chính xác): mức độ nhảy tâm lý từ <em>Không hài lòng (1) → Bình thường (2)</em> không nhất thiết bằng khoảng cách từ <em>Bình thường (2) → Hài lòng (3)</em>. Vì vậy không nên thực hiện phép cộng, trừ hay tính trung bình cộng thuần túy một cách cứng nhắc.</p>
+    </div>
+
+    <div class="vi-du">
+      <p>Nếu khảo sát 5 khách hàng mua Laptop tại cửa hàng về độ hài lòng và thu được dãy điểm thứ bậc: <code>1, 2, 2, 3, 3</code>:</p>
+      <ul>
+        <li>Giá trị giữa sau khi sắp xếp là <strong>Trung vị (Median) = 2</strong> (Bình thường).</li>
+        <li>Hai giá trị xuất hiện nhiều nhất là 2 và 3.</li>
+        <li>Xếp hạng nhân viên theo doanh số (hạng 1, hạng 2, hạng 3… ở sheet <code>Calc05</code> của bài Dashboard) cũng mang bản chất <strong>thứ bậc</strong>: người hạng 1 bán tốt hơn người hạng 2, nhưng chênh lệch doanh số giữa hạng 1 và hạng 2 không bằng chênh lệch giữa hạng 2 và hạng 3.</li>
+      </ul>
+    </div>
+
+    <h3 id="c1-thang-khoang">1.5. Thang đo khoảng — Interval scale (Slide trang 12–13)</h3>
+
+    <div class="slide-goc">
+      <p><strong>Slide trang 12–13:</strong></p>
+      <ul>
+        <li><strong>Khái niệm:</strong> Phân loại đối tượng và đặt tên cho các biểu hiện, ấn định cho chúng một ký số tương ứng, được sắp xếp theo quy ước nào đó <strong>với một khoảng cách nhất định giữa các giá trị</strong>.</li>
+        <li><strong>Ý nghĩa:</strong> Các con số được sắp xếp theo thứ bậc / sự hơn kém; xác định được khoảng cách giữa các con số.</li>
+        <li><strong>Các phép toán thống kê:</strong> Số trung vị, số mode, khoảng, khoảng tứ trung vị; Khoảng biến thiên, số trung bình (mean), độ lệch chuẩn (standard deviation). Có thể thực hiện phép tính <code>+</code>, <code>-</code>; phép <code>/</code> (chia) không có ý nghĩa.</li>
+        <li><strong>Ví dụ (Slide trang 13):</strong> Câu hỏi khảo sát <em>"Tầm quan trọng của các yếu tố sau đây đối với chất lượng đào tạo đại học?"</em> trên thang 7 mức từ <code>1</code> (Không quan trọng) đến <code>7</code> (Rất quan trọng) cho 5 yếu tố: Chương trình đào tạo, Cơ sở vật chất, Phương pháp giảng dạy, Đội ngũ giáo viên, Công tác hỗ trợ sinh viên.</li>
+      </ul>
+    </div>
+
+    <div class="dien-giai">
+      <p>Thang đo khoảng có đơn vị đo đều nhau nên hiệu số giữa hai giá trị có ý nghĩa thực sự (khoảng cách từ 20°C đến 30°C bằng đúng khoảng cách từ 30°C đến 40°C, đều là 10°C). Tuy nhiên, thang đo khoảng <strong>không có điểm 0 tuyệt đối</strong> (điểm 0 chỉ mang tính quy ước chứ không có nghĩa là "không tồn tại gì cả" — ví dụ 0°C không phải là "không có nhiệt độ"). Do không có mốc 0 tuyệt đối nên phép chia lấy tỷ số không có nghĩa: 40°C không "nóng gấp đôi" 20°C.</p>
+    </div>
+
+    <div class="mo-rong">
+      <p><strong>Lưu ý học thuật về thang Likert 1–7 (Slide trang 13):</strong></p>
+      <p>Về mặt <strong>chặt chẽ lý thuyết đo lường</strong>, thang đánh giá 1–7 dạng rời rạc (thang Likert, ví dụ 1 = Không quan trọng đến 7 = Rất quan trọng) là <strong>thang đo thứ bậc</strong>, vì người trả lời tự cảm nhận khoảng cách tâm lý giữa các mức (khoảng cách 1→2 có thể khác 6→7). Tuy nhiên, trong thực hành nghiên cứu kinh tế – xã hội và phân tích dữ liệu ứng dụng (như trình bày ở Slide trang 7 và trang 13), khi thang đo có đủ nhiều mức (thường 5 hoặc 7 mức) với các mốc đối xứng, người ta thường <strong>quy ước coi như thang đo khoảng</strong> để có thể tính điểm trung bình (<code class="cong-thuc">=AVERAGE(...)</code>) và độ lệch chuẩn (<code class="cong-thuc">=STDEV.S(...)</code>).</p>
+    </div>
+
+    <h3 id="c1-thang-ty-le">1.6. Thang đo tỷ lệ — Ratio scale (Slide trang 14–15)</h3>
+
+    <div class="slide-goc">
+      <p><strong>Slide trang 14–15:</strong></p>
+      <ul>
+        <li><strong>Khái niệm:</strong> Phân loại đối tượng và đặt tên cho các biểu hiện, ấn định cho chúng một ký số tương ứng, được sắp xếp theo quy ước nào đó với một khoảng cách nhất định giữa các giá trị, <strong>có hỗ trợ phép tính chia</strong>.</li>
+        <li><strong>Ý nghĩa:</strong> Các con số được sắp xếp theo thứ bậc / sự hơn kém; xác định khoảng cách giữa các con số (và tồn tại điểm 0 tuyệt đối).</li>
+        <li><strong>Các phép toán thống kê:</strong> Đầy đủ các chỉ số của thang đo khoảng (trung vị, mode, khoảng, khoảng tứ trung vị, khoảng biến thiên, trung bình, độ lệch chuẩn) và hỗ trợ đầy đủ phép tính số học.</li>
+        <li><strong>Ví dụ (Slide trang 15):</strong>
+          <ul>
+            <li><em>"Bạn bao nhiêu tuổi?"</em>: Người 40 tuổi gấp 2 lần tuổi người 20 tuổi, nhưng chỉ bằng 2/3 lần tuổi người 60 tuổi.</li>
+            <li><em>"Bạn thu nhập bình quân bao nhiêu?"</em>: Người thu nhập 20 triệu/tháng gấp đôi so với người thu nhập 10 triệu/tháng.</li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+
+    <div class="dinh-chinh">
+      <p><strong>Đính chính so với Slide trang 14:</strong></p>
+      <ul>
+        <li><strong>Thiếu phép nhân:</strong> Slide trang 14 ghi <em>"Hỗ trợ phép tính cộng, trừ, và chia"</em>. Đúng ra thang đo tỷ lệ hỗ trợ đầy đủ cả bốn phép tính: <strong>cộng (+), trừ (−), nhân (×) và chia (÷)</strong>.</li>
+        <li><strong>Lỗi chính tả:</strong> Slide trang 14 ghi nhầm chữ <em>"hoảng"</em> trong cụm <em>"Số trung vị, số mode, hoảng, khoảng tứ trung vị"</em>; từ đúng là <strong>"khoảng"</strong> (range).</li>
+      </ul>
+    </div>
+
+    <div class="dien-giai">
+      <p>Thang đo tỷ lệ là bậc đo lường cao nhất vì nó vừa có khoảng cách đều nhau, vừa có <strong>điểm 0 tuyệt đối (true zero)</strong> — giá trị 0 biểu thị sự vắng mặt hoàn toàn của đại lượng (0 đồng thu nhập = không có tiền; 0 sản phẩm = không bán được chiếc nào). Nhờ có mốc 0 tuyệt đối, mọi phép so sánh gấp bội (nhân, chia, tính tỷ lệ phần trăm thay đổi) đều hợp lệ.</p>
+    </div>
+
+    <div class="vi-du">
+      <p>Trong bài toán cửa hàng máy tính (<code>Data_Dashboard.xlsx</code>), các cột <code>Quantity</code> (số lượng bán), <code>Price</code> (đơn giá) và <code>Total</code> (doanh thu) đều thuộc <strong>thang đo tỷ lệ</strong>: bán <code>2</code> máy gấp đôi <code>1</code> máy, doanh thu <code>60,000,000</code> đồng gấp <code>1.5</code> lần <code>40,000,000</code> đồng, và <code>0</code> đồng nghĩa là không phát sinh doanh thu.</p>
+    </div>
+
+    <h3 id="c1-so-sanh-thang-do">Bảng tổng hợp so sánh 4 loại thang đo</h3>
+    <table class="bang">
+      <thead>
+        <tr>
+          <th>Tiêu chí</th>
+          <th>Danh nghĩa (Nominal)</th>
+          <th>Thứ bậc (Ordinal)</th>
+          <th>Khoảng (Interval)</th>
+          <th>Tỷ lệ (Ratio)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Nhóm dữ liệu</td>
+          <td>Định tính</td>
+          <td>Định tính</td>
+          <td>Định lượng</td>
+          <td>Định lượng</td>
+        </tr>
+        <tr>
+          <td>Phân loại / Đặt nhãn</td>
+          <td>Có</td>
+          <td>Có</td>
+          <td>Có</td>
+          <td>Có</td>
+        </tr>
+        <tr>
+          <td>Thứ tự hơn kém</td>
+          <td>Không</td>
+          <td>Có</td>
+          <td>Có</td>
+          <td>Có</td>
+        </tr>
+        <tr>
+          <td>Khoảng cách bằng nhau</td>
+          <td>Không</td>
+          <td>Không</td>
+          <td>Có</td>
+          <td>Có</td>
+        </tr>
+        <tr>
+          <td>Điểm 0 tuyệt đối</td>
+          <td>Không</td>
+          <td>Không</td>
+          <td>Không</td>
+          <td>Có</td>
+        </tr>
+        <tr>
+          <td>Phép toán hợp lệ</td>
+          <td>Đếm, tần suất, Mode</td>
+          <td>Thêm: Trung vị, Khoảng, Tứ phân vị</td>
+          <td>Thêm: <code>+</code>, <code>−</code>, Trung bình, Độ lệch chuẩn</td>
+          <td>Thêm: <code>×</code>, <code>÷</code>, Tỷ số gấp bội</td>
+        </tr>
+        <tr>
+          <td>Ví dụ (Slide &amp; Dashboard)</td>
+          <td>Tình trạng nhà ở; Chi nhánh; Hãng Dell/HP/Lenovo</td>
+          <td>Mức hài lòng (1–3); Xếp hạng nhân viên</td>
+          <td>Nhiệt độ (°C); Thang Likert 1–7 (theo quy ước)</td>
+          <td>Tuổi, Thu nhập; Số lượng, Đơn giá, Doanh thu</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="loi-thuong-gap">
+      <ul>
+        <li><strong>Nhầm mã số với dữ liệu định lượng:</strong> Mã sinh viên (<code>10001</code>, <code>10002</code>) hay mã khách hàng (<code>152689</code>) tuy viết bằng chữ số nhưng là <strong>thang danh nghĩa</strong>, tuyệt đối không tính trung bình hay vẽ biểu đồ đường xu hướng trên mã số.</li>
+        <li><strong>Tính trung bình cho thang thứ bậc:</strong> Nếu chỉ có dữ liệu xếp loại chữ (<code>Yếu, Trung bình, Khá, Giỏi</code>) hoặc mức hài lòng 3 bậc không đều nhau, nên dùng <strong>tần số/tần suất</strong> hoặc <strong>trung vị</strong> thay vì tính trung bình cộng.</li>
+      </ul>
+    </div>
+
+    <div class="tu-kiem-tra">
+      <p><strong>Câu 1:</strong> Trong bảng dữ liệu <code>Data_Dashboard.xlsx</code>, cột <code>ProductType</code> (<code>Laptop</code>, <code>Desktop</code>), cột <code>Discount</code> (<code>0%</code>, <code>10%</code>, <code>15%</code>) và cột <code>SalerID</code> (<code>HN001</code>, <code>CT002</code>…) lần lượt thuộc những thang đo nào?</p>
+      <details>
+        <summary>Xem đáp án</summary>
+        <p><code>ProductType</code> và <code>SalerID</code> thuộc <strong>thang đo danh nghĩa</strong> (chỉ dùng để phân loại nhóm sản phẩm và định danh nhân viên, không có thứ tự hơn kém). Cột <code>Discount</code> (tỷ lệ chiết khấu 0%–15%) thuộc <strong>thang đo tỷ lệ</strong> vì có mốc 0% tuyệt đối (không giảm giá) và 15% gấp 1,5 lần 10%.</p>
+      </details>
+
+      <p><strong>Câu 2:</strong> Một khảo sát đo mức độ hài lòng bằng 3 mức <code>1 = Không hài lòng, 2 = Bình thường, 3 = Hài lòng</code>. Vì sao nói nhận định <em>"người chọn mức 3 hài lòng gấp 3 lần người chọn mức 1"</em> là sai?</p>
+      <details>
+        <summary>Xem đáp án</summary>
+        <p>Vì đây là <strong>thang đo thứ bậc</strong>: các con số 1, 2, 3 chỉ thể hiện thứ tự tăng dần chứ không xác định được khoảng cách bằng nhau và không có điểm 0 tuyệt đối, nên phép chia tỷ lệ ("gấp 3 lần") hoàn toàn không có ý nghĩa.</p>
+      </details>
+
+      <p><strong>Câu 3:</strong> Khảo sát chất lượng đào tạo dùng thang Likert từ 1 đến 7 (Slide trang 13). Thang này chặt chẽ là thang đo gì và vì sao thực tế thường dùng như thang đo khoảng?</p>
+      <details>
+        <summary>Xem đáp án</summary>
+        <p>Về mặt chặt chẽ lý thuyết đo lường, thang 1–7 là <strong>thang đo thứ bậc</strong> (khoảng cách cảm nhận giữa các mức không chắc bằng nhau tuyệt đối). Trong thực hành phân tích, nhờ có nhiều mức đối xứng nên thường được <strong>quy ước coi là thang đo khoảng</strong> để tính điểm trung bình và độ lệch chuẩn.</p>
+      </details>
+    </div>
+
+    <div class="giang-vien">
+      <ul>
+        <li>Khi giảng Slide trang 6, nên lấy ngay một bảng dữ liệu bán hàng của sinh viên để chỉ ra sự chuyển hóa từ 1 dòng hóa đơn (Dữ liệu) → bảng tổng hợp tháng (Thông tin) → quyết định nhập hàng (Tri thức).</li>
+        <li>Nhấn mạnh trực tiếp hai chỗ cần đính chính trên Slide trang 14 (thiếu phép nhân và lỗi đánh máy "hoảng") để sinh viên không chép nhầm vào vở.</li>
+        <li>Làm rõ ranh giới giữa lý thuyết và quy ước thực hành đối với thang Likert 1–7 ở Slide trang 7 và 13.</li>
+      </ul>
+    </div>
+  </section>
+</article>

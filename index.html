@@ -14,15 +14,12 @@
       --primary: #17365d;
       --primary-soft: #eaf1fb;
       --accent: #0f766e;
-      --warn: #b45309;
-      --danger: #b91c1c;
       --code-bg: #f1f5f9;
-      --sidebar-w: 290px;
-      --header-h: 64px;
+      --sidebar-w: 300px;
+      --topbar-h: 64px;
     }
 
     * { box-sizing: border-box; }
-
     html { scroll-behavior: smooth; }
 
     body {
@@ -34,7 +31,7 @@
       font-size: 16px;
     }
 
-    /* Header */
+    /* Topbar */
     .topbar {
       position: sticky;
       top: 0;
@@ -42,21 +39,27 @@
       background: var(--primary);
       color: #fff;
       border-bottom: 3px solid #991b1b;
-      padding: 0.6rem 1rem;
+      padding: 0.55rem 1rem;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 0.75rem;
+      gap: 0.65rem;
       justify-content: space-between;
+    }
+
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      flex-wrap: wrap;
     }
 
     .brand {
       display: flex;
       align-items: center;
-      gap: 0.6rem;
+      gap: 0.55rem;
       font-weight: 700;
-      font-size: 1.05rem;
-      letter-spacing: 0.2px;
+      font-size: 1.02rem;
     }
 
     .brand-badge {
@@ -82,11 +85,9 @@
       padding: 0.35rem 0.75rem;
       border-radius: 6px;
       cursor: pointer;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       font-weight: 500;
-      transition: background 0.15s;
     }
-
     .chapter-tab:hover { background: rgba(255,255,255,0.22); }
     .chapter-tab.active {
       background: #fff;
@@ -99,7 +100,7 @@
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 0.5rem;
+      gap: 0.45rem;
     }
 
     .search-box {
@@ -108,7 +109,7 @@
       background: #fff;
       border-radius: 6px;
       padding: 0.15rem 0.45rem;
-      gap: 0.3rem;
+      gap: 0.25rem;
       color: var(--text);
     }
 
@@ -116,13 +117,13 @@
       border: none;
       outline: none;
       font-size: 0.88rem;
-      width: 170px;
+      width: 175px;
       padding: 0.25rem;
       color: var(--text);
     }
 
     .search-count {
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       color: var(--muted);
       white-space: nowrap;
     }
@@ -135,10 +136,9 @@
       padding: 0.35rem 0.65rem;
       border-radius: 6px;
       cursor: pointer;
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       font-weight: 500;
     }
-
     .btn-tool:hover { background: rgba(255,255,255,0.25); }
     .btn-tool[aria-pressed="true"] {
       background: #fde047;
@@ -153,23 +153,20 @@
       background: #f8fafc;
       color: var(--text);
       border-radius: 4px;
-      padding: 0.1rem 0.4rem;
+      padding: 0.1rem 0.42rem;
       font-size: 0.78rem;
       cursor: pointer;
     }
-
     .btn-small:hover { background: #e2e8f0; }
 
-    .mobile-toc-btn {
-      display: none;
-    }
+    .mobile-toc-btn { display: none; }
 
     /* Layout */
     .layout {
       display: flex;
       max-width: 1440px;
       margin: 0 auto;
-      min-height: calc(100vh - var(--header-h));
+      min-height: calc(100vh - var(--topbar-h));
     }
 
     .sidebar {
@@ -177,11 +174,20 @@
       flex-shrink: 0;
       background: var(--surface);
       border-right: 1px solid var(--border);
-      padding: 1rem 0.85rem 2rem;
+      padding: 0.9rem 0.85rem 2rem;
       position: sticky;
-      top: 58px;
-      max-height: calc(100vh - 58px);
+      top: var(--topbar-h);
+      max-height: calc(100vh - var(--topbar-h));
       overflow-y: auto;
+    }
+
+    .sidebar-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin: 0 0 0.65rem;
+      padding-bottom: 0.45rem;
+      border-bottom: 1px solid var(--border);
     }
 
     .sidebar-title {
@@ -189,53 +195,92 @@
       text-transform: uppercase;
       letter-spacing: 0.06em;
       color: var(--muted);
-      margin: 0 0 0.65rem;
-      padding-bottom: 0.4rem;
-      border-bottom: 1px solid var(--border);
       font-weight: 700;
+      margin: 0;
     }
 
-    .toc-list {
+    .toc-close-btn {
+      display: none;
+      appearance: none;
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      color: var(--text);
+      border-radius: 6px;
+      padding: 0.25rem 0.6rem;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .toc-backdrop {
+      display: none;
+    }
+
+    .toc-pages {
       list-style: none;
       margin: 0;
       padding: 0;
     }
 
-    .toc-list li { margin: 0.15rem 0; }
+    .toc-page-item {
+      margin: 0.25rem 0;
+    }
+
+    .toc-page-link {
+      display: block;
+      text-decoration: none;
+      color: var(--text);
+      padding: 0.42rem 0.55rem;
+      border-radius: 6px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      border-left: 3px solid transparent;
+    }
+    .toc-page-link:hover {
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+    .toc-page-link.active {
+      background: var(--primary-soft);
+      color: var(--primary);
+      border-left-color: var(--primary);
+    }
+
+    .toc-sublist {
+      list-style: none;
+      margin: 0.2rem 0 0.5rem 0.55rem;
+      padding: 0 0 0 0.55rem;
+      border-left: 1px solid var(--border);
+    }
 
     .toc-link {
       display: block;
       text-decoration: none;
       color: var(--text);
-      padding: 0.3rem 0.5rem;
-      border-radius: 5px;
-      font-size: 0.88rem;
+      padding: 0.26rem 0.45rem;
+      border-radius: 4px;
+      font-size: 0.84rem;
       line-height: 1.35;
-      border-left: 2px solid transparent;
     }
-
     .toc-link:hover {
       background: var(--primary-soft);
       color: var(--primary);
     }
-
     .toc-link.active {
-      background: var(--primary-soft);
       color: var(--primary);
       font-weight: 700;
-      border-left-color: var(--primary);
+      background: #f1f5f9;
     }
-
     .toc-link.toc-h3 {
-      padding-left: 1.25rem;
-      font-size: 0.83rem;
+      padding-left: 1rem;
+      font-size: 0.81rem;
       color: var(--muted);
     }
 
     .main-content {
       flex: 1;
       min-width: 0;
-      padding: 1.5rem 2rem 4rem;
+      padding: 1.4rem 2rem 4rem;
     }
 
     .chapter-card {
@@ -248,34 +293,85 @@
       box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
     }
 
+    /* Search status banner */
+    .search-banner {
+      display: none;
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      border-radius: 8px;
+      padding: 0.55rem 0.9rem;
+      margin-bottom: 1rem;
+      font-size: 0.88rem;
+      color: #92400e;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+    }
+    .search-banner.visible { display: flex; }
+
+    /* Pager */
+    .pager {
+      display: flex;
+      justify-content: space-between;
+      gap: 0.8rem;
+      margin-top: 2.2rem;
+      padding-top: 1.2rem;
+      border-top: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+
+    .pager-btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      color: var(--primary);
+      padding: 0.6rem 1rem;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.92rem;
+      font-weight: 600;
+      text-align: left;
+      max-width: 48%;
+    }
+    .pager-btn:hover {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+    }
+    .pager-btn.next {
+      margin-left: auto;
+      text-align: right;
+    }
+
     /* Typography inside chapter */
     .chapter h1 {
       margin-top: 0;
       color: var(--primary);
-      font-size: 1.85rem;
+      font-size: 1.8rem;
       border-bottom: 2px solid var(--primary);
       padding-bottom: 0.5rem;
+      scroll-margin-top: calc(var(--topbar-h) + 16px);
     }
 
     .chapter section {
-      margin-top: 2.2rem;
-      scroll-margin-top: 76px;
+      margin-top: 1.6rem;
+      scroll-margin-top: calc(var(--topbar-h) + 16px);
     }
 
     .chapter h2 {
       color: var(--primary);
-      font-size: 1.4rem;
-      margin: 1.8rem 0 0.85rem;
+      font-size: 1.38rem;
+      margin: 1.4rem 0 0.85rem;
       padding-bottom: 0.35rem;
       border-bottom: 1px solid var(--border);
-      scroll-margin-top: 76px;
+      scroll-margin-top: calc(var(--topbar-h) + 16px);
     }
 
     .chapter h3 {
       color: #0f172a;
-      font-size: 1.14rem;
-      margin: 1.4rem 0 0.6rem;
-      scroll-margin-top: 76px;
+      font-size: 1.13rem;
+      margin: 1.35rem 0 0.6rem;
+      scroll-margin-top: calc(var(--topbar-h) + 16px);
     }
 
     .chapter p { margin: 0.65rem 0; }
@@ -289,7 +385,7 @@
       margin: 1rem auto;
     }
 
-    /* Required classes */
+    /* Required 11 classes */
     .slide-goc,
     .dien-giai,
     .vi-du,
@@ -435,9 +531,7 @@
       letter-spacing: 0.04em;
       margin-bottom: 0.35rem;
     }
-    body.show-teacher .giang-vien {
-      display: block;
-    }
+    body.show-teacher .giang-vien { display: block; }
 
     /* Tables */
     table.bang {
@@ -446,7 +540,6 @@
       margin: 0.9rem 0;
       font-size: 0.92rem;
     }
-
     table.bang th,
     table.bang td {
       border: 1px solid var(--border);
@@ -454,19 +547,14 @@
       text-align: left;
       vertical-align: top;
     }
-
     table.bang thead th,
     table.bang th {
       background: #eff4fb;
       color: var(--primary);
       font-weight: 700;
     }
+    table.bang tbody tr:nth-child(even) { background: #fafcff; }
 
-    table.bang tbody tr:nth-child(even) {
-      background: #fafcff;
-    }
-
-    /* Formulas */
     code.cong-thuc {
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
       background: var(--code-bg);
@@ -478,7 +566,6 @@
       word-break: break-word;
     }
 
-    /* Details / Summary */
     details {
       margin: 0.55rem 0;
       background: #fff;
@@ -486,21 +573,18 @@
       border-radius: 6px;
       padding: 0.45rem 0.75rem;
     }
-
     details summary {
       cursor: pointer;
       font-weight: 600;
       color: var(--primary);
       outline: none;
     }
-
     details[open] summary {
       margin-bottom: 0.45rem;
       padding-bottom: 0.35rem;
       border-bottom: 1px dashed var(--border);
     }
 
-    /* Search highlights */
     mark.search-hit {
       background: #fef08a;
       color: #0f172a;
@@ -518,9 +602,25 @@
       padding: 2rem 1rem;
     }
 
+    .print-page-break {
+      margin-top: 2rem;
+      padding-top: 1.5rem;
+      border-top: 2px dashed var(--border);
+    }
+
     /* Responsive */
     @media (max-width: 960px) {
       .mobile-toc-btn { display: inline-block; }
+      .toc-close-btn { display: inline-block; }
+
+      .toc-backdrop.visible {
+        display: block;
+        position: fixed;
+        inset: 0;
+        background: rgba(15, 23, 42, 0.45);
+        z-index: 190;
+      }
+
       .sidebar {
         position: fixed;
         left: -100%;
@@ -529,9 +629,10 @@
         max-height: 100vh;
         z-index: 200;
         transition: left 0.2s ease;
-        box-shadow: 4px 0 16px rgba(0,0,0,0.18);
+        box-shadow: 4px 0 16px rgba(0,0,0,0.2);
       }
       .sidebar.open { left: 0; }
+
       .main-content { padding: 1rem 0.75rem 3rem; }
       .chapter-card { padding: 1.15rem 1rem; }
       table.bang {
@@ -540,11 +641,13 @@
         -webkit-overflow-scrolling: touch;
       }
       .search-box input { width: 120px; }
+      .pager-btn { max-width: 100%; width: 100%; }
+      .pager-btn.next { text-align: left; }
     }
 
     /* Print */
     @media print {
-      .topbar, .sidebar { display: none !important; }
+      .topbar, .sidebar, .toc-backdrop, .pager, .search-banner { display: none !important; }
       body { background: #fff; font-size: 11.5pt; }
       .layout { display: block; }
       .main-content { padding: 0; }
@@ -557,13 +660,19 @@
       .slide-goc, .vi-du, .thuc-hanh, .loi-thuong-gap, .tu-kiem-tra, .dinh-chinh, .mo-rong {
         break-inside: avoid;
       }
+      .print-page-break {
+        break-before: page;
+        border-top: none;
+        margin-top: 0;
+        padding-top: 0;
+      }
       table.bang { display: table; overflow: visible; }
     }
   </style>
 </head>
 <body>
-  <header class="topbar">
-    <div style="display:flex;align-items:center;gap:0.6rem;flex-wrap:wrap;">
+  <header id="topbar" class="topbar">
+    <div class="topbar-left">
       <button type="button" id="toc-toggle" class="btn-tool mobile-toc-btn" aria-label="Mở mục lục">☰ Mục lục</button>
       <div class="brand">
         <span class="brand-badge">HUB</span>
@@ -579,96 +688,127 @@
         <button type="button" id="search-next" class="btn-small" title="Kết quả sau">▼</button>
       </div>
       <button type="button" id="toggle-teacher" class="btn-tool" aria-pressed="false">Phần giảng viên: Tắt</button>
-      <button type="button" id="print-btn" class="btn-tool">In / PDF</button>
+      <button type="button" id="print-page-btn" class="btn-tool">In trang này</button>
+      <button type="button" id="print-all-btn" class="btn-tool">In cả chương</button>
     </div>
   </header>
 
+  <div id="toc-backdrop" class="toc-backdrop"></div>
+
   <div class="layout">
     <aside id="toc-sidebar" class="sidebar" aria-label="Mục lục chương">
-      <div class="sidebar-title">Mục lục chương</div>
+      <div class="sidebar-header">
+        <h2 class="sidebar-title">Mục lục chương</h2>
+        <button type="button" id="toc-close" class="toc-close-btn" aria-label="Đóng mục lục">✕ Đóng</button>
+      </div>
       <nav id="toc-nav"></nav>
     </aside>
     <main class="main-content">
-      <div id="chapter-container" class="chapter-card">
-        <div class="status-msg">Đang tải danh sách chương...</div>
+      <div class="chapter-card">
+        <div id="search-banner" class="search-banner"></div>
+        <div id="page-content">
+          <div class="status-msg">Đang tải danh sách chương...</div>
+        </div>
+        <nav id="pager-nav" class="pager" aria-label="Chuyển trang"></nav>
       </div>
     </main>
   </div>
 
   <script>
     (function () {
+      const topbarEl = document.getElementById('topbar');
       const tabsEl = document.getElementById('chapter-tabs');
       const tocNavEl = document.getElementById('toc-nav');
-      const containerEl = document.getElementById('chapter-container');
+      const pageContentEl = document.getElementById('page-content');
+      const pagerNavEl = document.getElementById('pager-nav');
       const sidebarEl = document.getElementById('toc-sidebar');
+      const backdropEl = document.getElementById('toc-backdrop');
       const tocToggleBtn = document.getElementById('toc-toggle');
+      const tocCloseBtn = document.getElementById('toc-close');
       const teacherBtn = document.getElementById('toggle-teacher');
-      const printBtn = document.getElementById('print-btn');
+      const printPageBtn = document.getElementById('print-page-btn');
+      const printAllBtn = document.getElementById('print-all-btn');
       const searchInput = document.getElementById('search-input');
       const searchCountEl = document.getElementById('search-count');
       const searchPrevBtn = document.getElementById('search-prev');
       const searchNextBtn = document.getElementById('search-next');
+      const searchBannerEl = document.getElementById('search-banner');
 
       let chapters = [];
       let currentChapter = null;
-      let rawChapterHtml = '';
-      let hits = [];
-      let hitIndex = -1;
-      let detailsSnapshot = [];
+      let currentPage = null;
+      const pageCache = new Map();
+      let allSearchMatches = [];
+      let currentSearchIdx = -1;
+      let activeQuery = '';
+      let printRestoreFn = null;
 
-      // Toggle mobile TOC
+      // Dynamic topbar height -> prevents headings from being covered by sticky header
+      function updateTopbarHeight() {
+        const h = topbarEl.offsetHeight || 64;
+        document.documentElement.style.setProperty('--topbar-h', h + 'px');
+      }
+      if ('ResizeObserver' in window) {
+        new ResizeObserver(updateTopbarHeight).observe(topbarEl);
+      }
+      window.addEventListener('resize', updateTopbarHeight);
+      updateTopbarHeight();
+
+      // Mobile TOC open/close
+      function openSidebar() {
+        sidebarEl.classList.add('open');
+        backdropEl.classList.add('visible');
+      }
+      function closeSidebar() {
+        sidebarEl.classList.remove('open');
+        backdropEl.classList.remove('visible');
+      }
       tocToggleBtn.addEventListener('click', () => {
-        sidebarEl.classList.toggle('open');
+        sidebarEl.classList.contains('open') ? closeSidebar() : openSidebar();
       });
+      tocCloseBtn.addEventListener('click', closeSidebar);
+      backdropEl.addEventListener('click', closeSidebar);
 
       // Toggle teacher notes (default OFF)
       teacherBtn.addEventListener('click', () => {
         const active = document.body.classList.toggle('show-teacher');
         teacherBtn.setAttribute('aria-pressed', active ? 'true' : 'false');
         teacherBtn.textContent = active ? 'Phần giảng viên: Bật' : 'Phần giảng viên: Tắt';
+        if (activeQuery) performSearch(activeQuery);
       });
 
-      // Print / PDF: expand all <details>
-      function expandAllDetailsForPrint() {
-        const all = containerEl.querySelectorAll('details');
-        detailsSnapshot = Array.from(all).map(d => d.open);
-        all.forEach(d => { d.open = true; });
-      }
-      function restoreDetailsAfterPrint() {
-        const all = containerEl.querySelectorAll('details');
-        all.forEach((d, idx) => {
-          if (typeof detailsSnapshot[idx] === 'boolean') {
-            d.open = detailsSnapshot[idx];
-          }
-        });
-      }
-      window.addEventListener('beforeprint', expandAllDetailsForPrint);
-      window.addEventListener('afterprint', restoreDetailsAfterPrint);
-      printBtn.addEventListener('click', () => {
-        expandAllDetailsForPrint();
-        window.print();
-      });
-
-      // Parse hash: #chuong-N/id
+      // Hash format: #chuong-N/trang/id
       function parseHash() {
-        const hash = window.location.hash.replace(/^#/, '');
-        if (!hash) return { so: null, targetId: null };
-        const parts = hash.split('/');
-        const m = parts[0].match(/^chuong-(\d+)$/i);
+        const raw = window.location.hash.replace(/^#/, '');
+        if (!raw) return { so: null, pageId: null, targetId: null };
+        const parts = raw.split('/').filter(Boolean);
+        const m = parts[0] && parts[0].match(/^chuong-(\d+)$/i);
         if (m) {
           return {
             so: parseInt(m[1], 10),
-            targetId: parts[1] || null
+            pageId: parts[1] || null,
+            targetId: parts[2] || null
           };
         }
-        return { so: null, targetId: hash };
+        return { so: null, pageId: null, targetId: parts[0] || null };
       }
 
-      function setHash(so, targetId) {
-        const next = targetId ? `#chuong-${so}/${targetId}` : `#chuong-${so}`;
+      function setHash(so, pageId, targetId) {
+        let next = `#chuong-${so}`;
+        if (pageId) next += `/${pageId}`;
+        if (targetId) next += `/${targetId}`;
         if (window.location.hash !== next) {
           history.replaceState(null, '', next);
         }
+      }
+
+      async function fetchPageHtml(file) {
+        if (pageCache.has(file)) return pageCache.get(file);
+        const res = await fetch(file);
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const html = await res.text();
+        pageCache.set(file, html);
+        return html;
       }
 
       function renderTabs() {
@@ -680,190 +820,392 @@
           btn.textContent = `Chương ${ch.so}: ${ch.ten}`;
           btn.addEventListener('click', () => {
             if (!currentChapter || currentChapter.so !== ch.so) {
-              setHash(ch.so, null);
-              loadChapter(ch.so, null);
+              const firstPage = ch.trang && ch.trang[0] ? ch.trang[0].id : null;
+              setHash(ch.so, firstPage, null);
+              loadPage(ch.so, firstPage, null);
             }
           });
           tabsEl.appendChild(btn);
         });
       }
 
-      function buildToc() {
+      function renderSidebar() {
         tocNavEl.innerHTML = '';
-        const headings = containerEl.querySelectorAll('article.chapter h2, article.chapter h3');
-        if (!headings.length) return;
+        if (!currentChapter || !currentChapter.trang) return;
         const ul = document.createElement('ul');
-        ul.className = 'toc-list';
+        ul.className = 'toc-pages';
 
-        headings.forEach((h, i) => {
-          let targetId = h.id;
-          if (!targetId) {
-            const parentSec = h.closest('section[id]');
-            if (parentSec && h.tagName === 'H2') {
-              targetId = parentSec.id;
-            } else {
-              targetId = `c${currentChapter.so}-sec-${i}`;
-              h.id = targetId;
-            }
-          }
+        currentChapter.trang.forEach(pg => {
           const li = document.createElement('li');
+          li.className = 'toc-page-item';
+
+          const isCurrent = currentPage && currentPage.id === pg.id;
           const a = document.createElement('a');
-          a.className = 'toc-link ' + (h.tagName === 'H3' ? 'toc-h3' : 'toc-h2');
-          a.href = `#chuong-${currentChapter.so}/${targetId}`;
-          a.textContent = h.textContent;
-          a.dataset.targetId = targetId;
+          a.className = 'toc-page-link' + (isCurrent ? ' active' : '');
+          a.href = `#chuong-${currentChapter.so}/${pg.id}`;
+          a.textContent = pg.ten;
           a.addEventListener('click', (e) => {
             e.preventDefault();
-            scrollToId(targetId);
-            setHash(currentChapter.so, targetId);
-            sidebarEl.classList.remove('open');
+            closeSidebar();
+            if (!isCurrent) {
+              setHash(currentChapter.so, pg.id, null);
+              loadPage(currentChapter.so, pg.id, null);
+            } else {
+              window.scrollTo({ top: 0, behavior: 'smooth' });
+              setHash(currentChapter.so, pg.id, null);
+            }
           });
           li.appendChild(a);
+
+          // Only expand h2, h3 for the active page
+          if (isCurrent) {
+            const headings = pageContentEl.querySelectorAll('article.chapter h2, article.chapter h3');
+            if (headings.length) {
+              const subUl = document.createElement('ul');
+              subUl.className = 'toc-sublist';
+              headings.forEach((h, idx) => {
+                let targetId = h.id;
+                if (!targetId) {
+                  const sec = h.closest('section[id]');
+                  if (sec && h.tagName === 'H2') {
+                    targetId = sec.id;
+                  } else {
+                    targetId = `c${currentChapter.so}-h-${idx}`;
+                    h.id = targetId;
+                  }
+                }
+                const subLi = document.createElement('li');
+                const subA = document.createElement('a');
+                subA.className = 'toc-link ' + (h.tagName === 'H3' ? 'toc-h3' : 'toc-h2');
+                subA.href = `#chuong-${currentChapter.so}/${pg.id}/${targetId}`;
+                subA.textContent = h.textContent;
+                subA.dataset.targetId = targetId;
+                subA.addEventListener('click', (e) => {
+                  e.preventDefault();
+                  closeSidebar();
+                  scrollToId(targetId);
+                  setHash(currentChapter.so, pg.id, targetId);
+                });
+                subLi.appendChild(subA);
+                subUl.appendChild(subLi);
+              });
+              li.appendChild(subUl);
+            }
+          }
+
           ul.appendChild(li);
         });
 
         tocNavEl.appendChild(ul);
       }
 
+      function renderPager() {
+        pagerNavEl.innerHTML = '';
+        if (!currentChapter || !currentChapter.trang || !currentPage) return;
+        const list = currentChapter.trang;
+        const idx = list.findIndex(p => p.id === currentPage.id);
+        if (idx === -1) return;
+
+        if (idx > 0) {
+          const prev = list[idx - 1];
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'pager-btn prev';
+          btn.textContent = `← Trang trước: ${prev.ten}`;
+          btn.addEventListener('click', () => {
+            setHash(currentChapter.so, prev.id, null);
+            loadPage(currentChapter.so, prev.id, null);
+          });
+          pagerNavEl.appendChild(btn);
+        }
+
+        if (idx < list.length - 1) {
+          const next = list[idx + 1];
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'pager-btn next';
+          btn.textContent = `Trang sau: ${next.ten} →`;
+          btn.addEventListener('click', () => {
+            setHash(currentChapter.so, next.id, null);
+            loadPage(currentChapter.so, next.id, null);
+          });
+          pagerNavEl.appendChild(btn);
+        }
+      }
+
       function scrollToId(id) {
         if (!id) return;
         const el = document.getElementById(id);
         if (el) {
+          updateTopbarHeight();
           el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-          highlightActiveToc(id);
+          tocNavEl.querySelectorAll('.toc-link').forEach(l => {
+            l.classList.toggle('active', l.dataset.targetId === id);
+          });
         }
       }
 
-      function highlightActiveToc(id) {
-        tocNavEl.querySelectorAll('.toc-link').forEach(link => {
-          link.classList.toggle('active', link.dataset.targetId === id);
-        });
-      }
-
       function bindInternalLinks() {
-        containerEl.querySelectorAll('a[href^="#"]').forEach(a => {
-          a.addEventListener('click', (e) => {
-            const href = a.getAttribute('href').slice(1);
-            if (!href) return;
-            if (href.startsWith('chuong-')) return;
+        pageContentEl.querySelectorAll('a[href^="#"]').forEach(a => {
+          a.addEventListener('click', async (e) => {
+            const targetId = a.getAttribute('href').slice(1);
+            if (!targetId || targetId.startsWith('chuong-')) return;
             e.preventDefault();
-            scrollToId(href);
-            if (currentChapter) setHash(currentChapter.so, href);
+            if (document.getElementById(targetId)) {
+              scrollToId(targetId);
+              setHash(currentChapter.so, currentPage.id, targetId);
+              return;
+            }
+            // Check other pages in current chapter
+            for (const pg of currentChapter.trang) {
+              try {
+                const html = await fetchPageHtml(pg.file);
+                if (html.includes(`id="${targetId}"`) || html.includes(`id='${targetId}'`)) {
+                  setHash(currentChapter.so, pg.id, targetId);
+                  await loadPage(currentChapter.so, pg.id, targetId);
+                  return;
+                }
+              } catch (_) {}
+            }
           });
         });
       }
 
-      // Search inside current chapter
-      function clearSearchHighlights() {
-        if (!rawChapterHtml) return;
-        containerEl.innerHTML = rawChapterHtml;
-        buildToc();
-        bindInternalLinks();
-        hits = [];
-        hitIndex = -1;
-        searchCountEl.textContent = '';
-      }
-
-      function performSearch(query) {
-        const q = query.trim();
-        containerEl.innerHTML = rawChapterHtml;
-        buildToc();
-        bindInternalLinks();
-        hits = [];
-        hitIndex = -1;
-
-        if (!q) {
-          searchCountEl.textContent = '';
-          return;
-        }
-
-        const lowerQ = q.toLowerCase();
-        const root = containerEl.querySelector('article.chapter') || containerEl;
+      function applyHighlightsOnCurrentPage(query, activeLocalIdx) {
+        if (!query) return [];
+        const q = query.trim().toLowerCase();
+        const root = pageContentEl.querySelector('article.chapter') || pageContentEl;
         const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
           acceptNode(node) {
             if (!node.nodeValue || !node.nodeValue.trim()) return NodeFilter.FILTER_REJECT;
-            const parent = node.parentElement;
-            if (!parent) return NodeFilter.FILTER_REJECT;
-            if (parent.closest('script, style, svg')) return NodeFilter.FILTER_REJECT;
-            if (!document.body.classList.contains('show-teacher') && parent.closest('.giang-vien')) {
+            const p = node.parentElement;
+            if (!p || p.closest('script, style, svg')) return NodeFilter.FILTER_REJECT;
+            if (!document.body.classList.contains('show-teacher') && p.closest('.giang-vien')) {
               return NodeFilter.FILTER_REJECT;
             }
             return NodeFilter.FILTER_ACCEPT;
           }
         });
-
-        const textNodes = [];
+        const nodes = [];
         let n;
         while ((n = walker.nextNode())) {
-          if (n.nodeValue.toLowerCase().includes(lowerQ)) {
-            textNodes.push(n);
-          }
+          if (n.nodeValue.toLowerCase().includes(q)) nodes.push(n);
         }
-
-        textNodes.forEach(node => {
+        const marks = [];
+        nodes.forEach(node => {
           const text = node.nodeValue;
-          const lowerText = text.toLowerCase();
+          const lower = text.toLowerCase();
           const frag = document.createDocumentFragment();
           let pos = 0;
           let idx;
-          while ((idx = lowerText.indexOf(lowerQ, pos)) !== -1) {
+          while ((idx = lower.indexOf(q, pos)) !== -1) {
             if (idx > pos) frag.appendChild(document.createTextNode(text.slice(pos, idx)));
             const mark = document.createElement('mark');
             mark.className = 'search-hit';
             mark.textContent = text.slice(idx, idx + q.length);
             frag.appendChild(mark);
-            hits.push(mark);
+            marks.push(mark);
             pos = idx + q.length;
           }
           if (pos < text.length) frag.appendChild(document.createTextNode(text.slice(pos)));
           node.parentNode.replaceChild(frag, node);
         });
-
-        if (hits.length > 0) {
-          jumpToHit(0);
-        } else {
-          searchCountEl.textContent = '0 kết quả';
+        if (typeof activeLocalIdx === 'number' && marks[activeLocalIdx]) {
+          const m = marks[activeLocalIdx];
+          m.classList.add('current-hit');
+          const d = m.closest('details');
+          if (d) d.open = true;
+          updateTopbarHeight();
+          m.scrollIntoView({ behavior: 'smooth', block: 'center' });
         }
+        return marks;
       }
 
-      function jumpToHit(index) {
-        if (!hits.length) return;
-        hits.forEach(h => h.classList.remove('current-hit'));
-        hitIndex = (index + hits.length) % hits.length;
-        const target = hits[hitIndex];
-        target.classList.add('current-hit');
-        const details = target.closest('details');
-        if (details) details.open = true;
-        target.scrollIntoView({ behavior: 'smooth', block: 'center' });
-        searchCountEl.textContent = `${hitIndex + 1}/${hits.length}`;
+      async function performSearch(query) {
+        activeQuery = query.trim();
+        allSearchMatches = [];
+        currentSearchIdx = -1;
+
+        // Re-render clean page first
+        if (currentPage && pageCache.has(currentPage.file)) {
+          pageContentEl.innerHTML = pageCache.get(currentPage.file);
+          renderSidebar();
+          bindInternalLinks();
+        }
+
+        if (!activeQuery || !currentChapter) {
+          searchCountEl.textContent = '';
+          searchBannerEl.classList.remove('visible');
+          searchBannerEl.innerHTML = '';
+          return;
+        }
+
+        const qLower = activeQuery.toLowerCase();
+        const showTeacher = document.body.classList.contains('show-teacher');
+
+        for (let pIdx = 0; pIdx < currentChapter.trang.length; pIdx++) {
+          const pg = currentChapter.trang[pIdx];
+          try {
+            const html = await fetchPageHtml(pg.file);
+            const tmp = document.createElement('div');
+            tmp.innerHTML = html;
+            const walker = document.createTreeWalker(tmp, NodeFilter.SHOW_TEXT, {
+              acceptNode(node) {
+                if (!node.nodeValue || !node.nodeValue.trim()) return NodeFilter.FILTER_REJECT;
+                const p = node.parentElement;
+                if (!p || p.closest('script, style, svg')) return NodeFilter.FILTER_REJECT;
+                if (!showTeacher && p.closest('.giang-vien')) return NodeFilter.FILTER_REJECT;
+                return NodeFilter.FILTER_ACCEPT;
+              }
+            });
+            let localIdx = 0;
+            let n;
+            while ((n = walker.nextNode())) {
+              const lower = n.nodeValue.toLowerCase();
+              let pos = 0;
+              let idx;
+              while ((idx = lower.indexOf(qLower, pos)) !== -1) {
+                allSearchMatches.push({
+                  page: pg,
+                  localIdx: localIdx++
+                });
+                pos = idx + qLower.length;
+              }
+            }
+          } catch (_) {}
+        }
+
+        if (!allSearchMatches.length) {
+          searchCountEl.textContent = '0 kết quả';
+          searchBannerEl.textContent = `Không tìm thấy "${activeQuery}" trong Chương ${currentChapter.so}.`;
+          searchBannerEl.classList.add('visible');
+          return;
+        }
+
+        await jumpToSearchMatch(0);
+      }
+
+      async function jumpToSearchMatch(index) {
+        if (!allSearchMatches.length) return;
+        currentSearchIdx = (index + allSearchMatches.length) % allSearchMatches.length;
+        const hit = allSearchMatches[currentSearchIdx];
+        searchCountEl.textContent = `${currentSearchIdx + 1}/${allSearchMatches.length}`;
+        searchBannerEl.innerHTML = `<span>Tìm thấy <strong>${allSearchMatches.length}</strong> kết quả trên toàn chương — Đang xem kết quả <strong>${currentSearchIdx + 1}</strong> tại chủ đề: <strong>${hit.page.ten}</strong></span>`;
+        searchBannerEl.classList.add('visible');
+
+        if (!currentPage || currentPage.id !== hit.page.id) {
+          setHash(currentChapter.so, hit.page.id, null);
+          await loadPage(currentChapter.so, hit.page.id, null, false);
+        } else {
+          pageContentEl.innerHTML = pageCache.get(currentPage.file);
+          renderSidebar();
+          bindInternalLinks();
+        }
+        applyHighlightsOnCurrentPage(activeQuery, hit.localIdx);
       }
 
       let searchTimer = null;
       searchInput.addEventListener('input', () => {
         clearTimeout(searchTimer);
-        searchTimer = setTimeout(() => performSearch(searchInput.value), 180);
+        searchTimer = setTimeout(() => performSearch(searchInput.value), 220);
       });
-      searchNextBtn.addEventListener('click', () => jumpToHit(hitIndex + 1));
-      searchPrevBtn.addEventListener('click', () => jumpToHit(hitIndex - 1));
+      searchNextBtn.addEventListener('click', () => jumpToSearchMatch(currentSearchIdx + 1));
+      searchPrevBtn.addEventListener('click', () => jumpToSearchMatch(currentSearchIdx - 1));
 
-      async function loadChapter(so, targetId) {
+      // Print helpers: expand all <details>, support single page OR full chapter
+      function expandAllDetailsInDom() {
+        const all = pageContentEl.querySelectorAll('details');
+        const snap = Array.from(all).map(d => d.open);
+        all.forEach(d => { d.open = true; });
+        return () => {
+          pageContentEl.querySelectorAll('details').forEach((d, i) => {
+            if (typeof snap[i] === 'boolean') d.open = snap[i];
+          });
+        };
+      }
+
+      window.addEventListener('beforeprint', () => {
+        if (!printRestoreFn) {
+          printRestoreFn = expandAllDetailsInDom();
+        }
+      });
+      window.addEventListener('afterprint', () => {
+        if (printRestoreFn) {
+          printRestoreFn();
+          printRestoreFn = null;
+        }
+      });
+
+      printPageBtn.addEventListener('click', () => {
+        printRestoreFn = expandAllDetailsInDom();
+        window.print();
+      });
+
+      printAllBtn.addEventListener('click', async () => {
+        if (!currentChapter || !currentChapter.trang) return;
+        const savedHtml = pageContentEl.innerHTML;
+        const savedScroll = window.scrollY;
+        const parts = [];
+
+        for (const pg of currentChapter.trang) {
+          try {
+            const html = await fetchPageHtml(pg.file);
+            parts.push(html);
+          } catch (_) {}
+        }
+
+        if (!parts.length) return;
+        pageContentEl.innerHTML = parts.map((h, i) =>
+          i === 0 ? h : `<div class="print-page-break">${h}</div>`
+        ).join('\n');
+        pageContentEl.querySelectorAll('details').forEach(d => { d.open = true; });
+
+        printRestoreFn = () => {
+          pageContentEl.innerHTML = savedHtml;
+          renderSidebar();
+          bindInternalLinks();
+          window.scrollTo({ top: savedScroll, behavior: 'auto' });
+        };
+
+        window.print();
+      });
+
+      async function loadPage(so, pageId, targetId, clearSearch = true) {
         const chap = chapters.find(c => c.so === so) || chapters[0];
         if (!chap) return;
         currentChapter = chap;
+        const pages = chap.trang || [];
+        const pg = pages.find(p => p.id === pageId) || pages[0];
+        currentPage = pg || null;
+
         renderTabs();
-        containerEl.innerHTML = `<div class="status-msg">Đang tải Chương ${chap.so}...</div>`;
+        if (!pg) {
+          pageContentEl.innerHTML = '<div class="status-msg">Chưa có trang nội dung cho chương này.</div>';
+          renderSidebar();
+          renderPager();
+          return;
+        }
+
+        pageContentEl.innerHTML = `<div class="status-msg">Đang tải: ${pg.ten}...</div>`;
+        renderSidebar();
+        renderPager();
 
         try {
-          const res = await fetch(chap.file);
-          if (!res.ok) throw new Error(`HTTP ${res.status}`);
-          rawChapterHtml = await res.text();
-          containerEl.innerHTML = rawChapterHtml;
-          buildToc();
+          const html = await fetchPageHtml(pg.file);
+          pageContentEl.innerHTML = html;
+          renderSidebar();
+          renderPager();
           bindInternalLinks();
-          searchInput.value = '';
-          searchCountEl.textContent = '';
-          hits = [];
-          hitIndex = -1;
+
+          if (clearSearch && activeQuery) {
+            searchInput.value = '';
+            activeQuery = '';
+            allSearchMatches = [];
+            currentSearchIdx = -1;
+            searchCountEl.textContent = '';
+            searchBannerEl.classList.remove('visible');
+            searchBannerEl.innerHTML = '';
+          }
 
           if (targetId) {
             setTimeout(() => scrollToId(targetId), 50);
@@ -871,16 +1213,24 @@
             window.scrollTo({ top: 0, behavior: 'auto' });
           }
         } catch (err) {
-          containerEl.innerHTML = `<div class="loi-thuong-gap"><p>Không thể tải file <code>${chap.file}</code>. Nếu bạn đang mở trực tiếp bằng giao thức <code>file://</code>, hãy chạy qua máy chủ web cục bộ (ví dụ <code>python3 -m http.server</code>) hoặc xem trực tiếp trên GitHub Pages.</p></div>`;
+          pageContentEl.innerHTML = `
+            <div class="dien-giai">
+              <h3>${pg.ten}</h3>
+              <p>Trang này (<code>${pg.file}</code>) hiện chưa được tải lên hoặc đang được cập nhật.</p>
+            </div>`;
+          renderSidebar();
+          renderPager();
         }
       }
 
       window.addEventListener('hashchange', () => {
-        const { so, targetId } = parseHash();
-        if (so && (!currentChapter || currentChapter.so !== so)) {
-          loadChapter(so, targetId);
-        } else if (targetId) {
-          scrollToId(targetId);
+        const { so, pageId, targetId } = parseHash();
+        if (so && currentChapter && so === currentChapter.so && pageId && currentPage && pageId === currentPage.id) {
+          if (targetId) scrollToId(targetId);
+          return;
+        }
+        if (so || pageId) {
+          loadPage(so || (currentChapter && currentChapter.so), pageId, targetId);
         }
       });
 
@@ -890,11 +1240,11 @@
           if (!res.ok) throw new Error(`HTTP ${res.status}`);
           chapters = await res.json();
           chapters.sort((a, b) => a.so - b.so);
-          const { so, targetId } = parseHash();
+          const { so, pageId, targetId } = parseHash();
           const initialSo = so || (chapters[0] && chapters[0].so);
-          await loadChapter(initialSo, targetId);
+          await loadPage(initialSo, pageId, targetId);
         } catch (err) {
-          containerEl.innerHTML = `<div class="loi-thuong-gap"><p>Không thể đọc <code>chapters.json</code>. Hãy kiểm tra file tồn tại cùng thư mục với <code>index.html</code> và mở trang thông qua GitHub Pages hoặc local server.</p></div>`;
+          pageContentEl.innerHTML = `<div class="loi-thuong-gap"><p>Không thể đọc <code>chapters.json</code>. Hãy kiểm tra file tồn tại cùng thư mục với <code>index.html</code> và mở qua GitHub Pages hoặc local server.</p></div>`;
         }
       }
 

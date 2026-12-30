@@ -2,6 +2,47 @@
   {
     "so": 1,
     "ten": "Trực quan hóa dữ liệu",
-    "file": "chapters/chuong1.html"
+    "trang": [
+      {
+        "id": "mo-dau",
+        "ten": "Mở đầu chương",
+        "file": "chapters/chuong1/01-mo-dau.html"
+      },
+      {
+        "id": "thang-do",
+        "ten": "Dữ liệu và thang đo",
+        "file": "chapters/chuong1/02-thang-do.html"
+      },
+      {
+        "id": "do-tim-thong-ke",
+        "ten": "Công cụ dò tìm, thống kê và PivotTable",
+        "file": "chapters/chuong1/03-do-tim-thong-ke.html"
+      },
+      {
+        "id": "do-thi",
+        "ten": "Các công cụ đồ thị",
+        "file": "chapters/chuong1/04-do-thi.html"
+      },
+      {
+        "id": "power-query",
+        "ten": "Power Query",
+        "file": "chapters/chuong1/05-power-query.html"
+      },
+      {
+        "id": "power-pivot",
+        "ten": "Power Pivot",
+        "file": "chapters/chuong1/06-power-pivot.html"
+      },
+      {
+        "id": "bang-dieu-khien",
+        "ten": "Bảng điều khiển (Dashboard)",
+        "file": "chapters/chuong1/07-bang-dieu-khien.html"
+      },
+      {
+        "id": "tong-ket",
+        "ten": "Tổng kết và bài tập tổng hợp",
+        "file": "chapters/chuong1/08-tong-ket.html"
+      }
+    ]
   }
 ]
