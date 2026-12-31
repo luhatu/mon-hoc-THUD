@@ -1,0 +1,121 @@
+<article class="chapter" data-chapter="1">
+  <h1>Tổng kết và bài tập tổng hợp</h1>
+
+  <section id="c1-tom-tat">
+    <h2>16. Tóm tắt kiến thức cốt lõi Chương 1 (Slide trang 174–175)</h2>
+
+    <div class="slide-goc">
+      <p><strong>Slide trang 174–175:</strong> Kết thúc Chương 1 (<em>Q&amp;A</em>), sinh viên cần xâu chuỗi được toàn bộ quy trình từ dữ liệu thô đến Bảng điều khiển hoàn chỉnh:</p>
+      <ol>
+        <li><strong>Nhận diện dữ liệu &amp; thang đo:</strong> Phân biệt dữ liệu định tính (Danh nghĩa, Thứ bậc) và định lượng (Khoảng, Tỷ lệ) để chọn đúng phép tính và biểu đồ.</li>
+        <li><strong>Công cụ Excel cơ bản:</strong> Sử dụng thành thạo nhóm hàm dò tìm (<code>VLOOKUP</code>, <code>HLOOKUP</code>, <code>INDEX</code>/<code>MATCH</code>), thống kê tần số (<code>COUNTIF</code>, <code>COUNTIFS</code>, <code>FREQUENCY</code>, <em>Data Analysis &gt; Histogram</em>), thống kê mô tả (<em>Descriptive Statistics</em>, <code>MIN</code>, <code>MAX</code>, <code>AVERAGE</code>, <code>MEDIAN</code>, <code>VAR.P</code>/<code>VAR.S</code>, <code>AVERAGEIFS</code>), <strong>PivotTable</strong> và 3 biểu đồ chuyên dụng (<em>Histogram</em>, <em>Box &amp; Whisker</em>, <em>Waterfall</em>).</li>
+        <li><strong>Power Query &amp; Power Pivot:</strong> Tự động hóa làm sạch, chuyển bảng ngang sang dọc (<em>Unpivot</em>), gộp nhiều file từ thư mục (<em>From Folder</em>) bằng Power Query; nén và liên kết đa bảng dữ liệu lớn (&gt;1 triệu dòng) trong <strong>Data Model</strong> với quan hệ <code>1 : *</code> và hàm DAX (<code>RELATED</code>) bằng Power Pivot.</li>
+        <li><strong>Bảng điều khiển (Dashboard):</strong> Thiết kế theo quy trình 6 bước tách biệt dữ liệu gốc – lớp tính toán (<code>Calc01</code>–<code>Calc05</code>) – lớp trình bày (<code>Final DashBoard</code>), kết hợp <strong>ComboBox</strong>, <strong>Option Button (RadioButton)</strong> và khóa bảo vệ trang bằng <strong>Protect Sheet</strong>.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="c1-thuat-ngu">
+    <h2>17. Bảng thuật ngữ Việt – Anh</h2>
+
+    <table class="bang">
+      <thead>
+        <tr>
+          <th>Thuật ngữ tiếng Việt</th>
+          <th>Thuật ngữ tiếng Anh</th>
+          <th>Ghi chú nhanh</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>Trực quan hóa dữ liệu</td><td>Data Visualization</td><td>Trình bày dữ liệu qua bảng biểu và đồ thị</td></tr>
+        <tr><td>Dữ liệu / Thông tin / Tri thức</td><td>Data / Information / Knowledge</td><td>Chuỗi chuyển hóa giá trị phân tích</td></tr>
+        <tr><td>Dữ liệu định tính / định lượng</td><td>Qualitative / Quantitative Data</td><td>Phân loại theo tính chất hoặc độ lớn số học</td></tr>
+        <tr><td>Thang đo danh nghĩa</td><td>Nominal Scale</td><td>Đặt nhãn/mã phân loại, không sắp xếp hơn kém</td></tr>
+        <tr><td>Thang đo thứ bậc</td><td>Ordinal Scale</td><td>Có thứ tự hơn kém, không đều khoảng cách</td></tr>
+        <tr><td>Thang đo khoảng</td><td>Interval Scale</td><td>Khoảng cách đều nhau, không có 0 tuyệt đối</td></tr>
+        <tr><td>Thang đo tỷ lệ</td><td>Ratio Scale</td><td>Đầy đủ phép tính <code>+, −, ×, ÷</code>, có 0 tuyệt đối</td></tr>
+        <tr><td>Tần số / Tần suất</td><td>Frequency / Relative Frequency</td><td>Số lần xuất hiện và tỷ lệ phần trăm</td></tr>
+        <tr><td>Khoảng chia (trong Histogram)</td><td>Bin</td><td>Ngưỡng gom nhóm giá trị liên tục</td></tr>
+        <tr><td>Trung bình / Trung vị / Yếu vị</td><td>Mean / Median / Mode</td><td>Các thước đo xu hướng trung tâm</td></tr>
+        <tr><td>Phương sai tổng thể / mẫu</td><td>Population / Sample Variance</td><td><code>VAR.P</code> (chia <code>N</code>) và <code>VAR.S</code> (chia <code>n−1</code>)</td></tr>
+        <tr><td>Tứ phân vị / Ngoại lệ</td><td>Quartile / Outlier</td><td>Thành phần cốt lõi của biểu đồ Box &amp; Whisker</td></tr>
+        <tr><td>Bảng kết hợp</td><td>PivotTable</td><td>Công cụ tổng hợp đa chiều bằng kéo–thả</td></tr>
+        <tr><td>Trích xuất – Biến đổi – Tải</td><td>ETL (Extract – Transform – Load)</td><td>Quy trình hoạt động của Power Query</td></tr>
+        <tr><td>Xoay cột ngang thành dọc</td><td>Unpivot Columns</td><td>Chuyển bảng <em>Wide format</em> sang <em>Long format</em></td></tr>
+        <tr><td>Mô hình dữ liệu</td><td>Data Model</td><td>Kho nén dữ liệu trong bộ nhớ cho Power Pivot</td></tr>
+        <tr><td>Khóa chính / Khóa ngoại</td><td>Primary Key / Foreign Key</td><td>Cột liên kết bên <code>1</code> và bên <code>*</code></td></tr>
+        <tr><td>Quan hệ một–nhiều</td><td>One-to-Many Relationship</td><td>Liên kết chuẩn giữa bảng tra cứu và bảng giao dịch</td></tr>
+        <tr><td>Bảng điều khiển</td><td>Dashboard</td><td>Màn hình tổng hợp các KPI và biểu đồ tương tác</td></tr>
+        <tr><td>Trình đơn thả xuống / Nút tùy chọn</td><td>ComboBox / Option Button (RadioButton)</td><td>Hai điều khiển thuộc nhóm Form Controls</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section id="c1-bai-tap-tong-hop">
+    <h2>18. Bài tập tổng hợp Chương 1</h2>
+
+    <div class="tu-kiem-tra">
+      <p><strong>Bài 1 (Thang đo &amp; chọn công cụ):</strong> Một ngân hàng khảo sát 500 khách hàng với 4 cột dữ liệu: (a) <code>Chi_nhanh</code> (<code>HN, HCM, DN</code>); (b) <code>Muc_hai_long</code> (<code>1 = Kém, 2 = Trung bình, 3 = Tốt</code>); (c) <code>Diem_danh_gia_1_7</code> (thang 1–7); (d) <code>So_du_tien_gui</code> (VNĐ). Hãy xác định thang đo của từng cột và cho biết cột nào phù hợp để vẽ biểu đồ <em>Histogram</em> hoặc <em>Box &amp; Whisker</em>.</p>
+      <details>
+        <summary>Xem đáp án</summary>
+        <ul>
+          <li><code>Chi_nhanh</code>: <strong>Thang đo danh nghĩa</strong> (chỉ dùng đếm tần số, tần suất, Mode; không vẽ Histogram/BoxPlot).</li>
+          <li><code>Muc_hai_long</code>: <strong>Thang đo thứ bậc</strong> (nên thống kê tần số/tần suất hoặc trung vị).</li>
+          <li><code>Diem_danh_gia_1_7</code>: Chặt chẽ là <strong>thang thứ bậc</strong>, thường được <strong>quy ước coi là thang đo khoảng</strong> trong phân tích ứng dụng (tính được trung bình, độ lệch chuẩn).</li>
+          <li><code>So_du_tien_gui</code>: <strong>Thang đo tỷ lệ</strong> (có điểm 0 tuyệt đối, thực hiện đủ <code>+, −, ×, ÷</code>). Đây là cột phù hợp nhất để vẽ <strong>Histogram</strong> (xem phân phối số dư) và <strong>Box &amp; Whisker</strong> (tìm Q1, trung vị, Q3 và khách hàng có số dư ngoại lệ).</li>
+        </ul>
+      </details>
+
+      <p><strong>Bài 2 (Viết công thức dò tìm &amp; thống kê):</strong> Trên bảng dữ liệu bán hàng của cửa hàng máy tính (sheet <code>Data</code>, Table <code>Table1</code> với các cột <code>E=MON</code>, <code>J=SalerID</code>, <code>L=BranchID</code>, <code>N=ProductID</code>, <code>Q=ProductBrand</code>, <code>S=Quantity</code>, <code>U=Total</code>):</p>
+      <ol>
+        <li>Viết công thức tính tổng doanh số của hãng <code>Dell</code> tại chi nhánh <code>HN</code> trong tháng <code>5</code>.</li>
+        <li>Trong bảng tổng hợp doanh số theo tháng của 24 sản phẩm (mã sản phẩm đặt ở <code>$B$2:$B$25</code>, tháng 5 đặt ở cột <code>G2:G25</code> và ô <code>G26</code> đã chứa giá trị <code>=MAX(G2:G25)</code>), viết công thức <code>INDEX/MATCH</code> tại ô <code>G27</code> để lấy mã sản phẩm bán chạy nhất tháng 5 mà không cần tạo cột phụ.</li>
+      </ol>
+      <details>
+        <summary>Xem đáp án</summary>
+        <ol>
+          <li><code class="cong-thuc">=SUMIFS(Table1[Total],Table1[ProductBrand],"Dell",Table1[BranchID],"HN",Table1[MON],5)</code> (hoặc dùng tham chiếu cột: <code class="cong-thuc">=SUMIFS(Data!$U:$U,Data!$Q:$Q,"Dell",Data!$L:$L,"HN",Data!$E:$E,5)</code>).</li>
+          <li><code class="cong-thuc">=INDEX($B$2:$B$25,MATCH(G26,G2:G25,0))</code>.</li>
+        </ol>
+      </details>
+
+      <p><strong>Bài 3 (Power Query &amp; Power Pivot):</strong> Khi gộp 4 file dữ liệu bán hàng <code>2015Data.txt</code>, <code>2016Data.TXT</code>, <code>2017Data.txt</code>, <code>2018Data.txt</code> (hơn 1,8 triệu dòng) để phân tích cùng bảng <code>Managers</code> (<code>Managers</code>, <code>Region</code>), hãy nêu 4 lưu ý kỹ thuật bắt buộc phải xử lý để không bị mất hoặc sai lệch dữ liệu.</p>
+      <details>
+        <summary>Xem đáp án</summary>
+        <ol>
+          <li><strong>Lọc phần mở rộng không phân biệt hoa–thường:</strong> Vì file năm 2016 có đuôi <code>.TXT</code> viết hoa, cần dùng <code class="cong-thuc">Text.Lower([Extension]) = ".txt"</code> (hoặc không lọc phân biệt hoa–thường).</li>
+          <li><strong>Xử lý lệch cột ở file <code>2018Data.txt</code>:</strong> File 2018 tách <code>Sales Rep</code> thành 2 cột <code>Sales</code> và <code>Rep</code> (5 cột thay vì 4 cột), cần ghép lại thành <code>Sales Rep</code> trước khi nối với các năm 2015–2017.</li>
+          <li><strong>Xóa dòng trống cuối file:</strong> Loại bỏ các dòng trống trong <code>2018Data.txt</code> để tránh lỗi kiểu ngày (<em>Date</em>) hoặc phát sinh nhóm <code>(blank)</code>.</li>
+          <li><strong>Chỉ tải vào Data Model &amp; tạo quan hệ <code>1 : *</code>:</strong> Chọn <em>Only Create Connection + Add this data to the Data Model</em> (không tải ra sheet vì vượt giới hạn 1.048.576 dòng), sau đó nối quan hệ giữa <code>Managers[Managers]</code> (bên <code>1</code>) và cột <code>[Sales Rep]</code> (bên <code>*</code>).</li>
+        </ol>
+      </details>
+
+      <p><strong>Bài 4 (Xử lý lỗi Dashboard):</strong> Một sinh viên làm Dashboard gặp hai sự cố: (a) Đã viết <code class="cong-thuc">=RANK(E2,$E$2:$E$45)</code> ở <code>Calc05</code> nhưng bảng Top 5 bên cạnh báo lỗi <code>#N/A</code> ở vị trí số 4; (b) Sau khi bảo vệ trang <code>Final DashBoard</code> bằng <em>Protect Sheet</em>, bấm vào ComboBox chọn chi nhánh thì Excel báo lỗi không cho thay đổi ô. Hãy giải thích nguyên nhân và cách sửa cho cả hai trường hợp.</p>
+      <details>
+        <summary>Xem đáp án</summary>
+        <ul>
+          <li><strong>Trường hợp (a):</strong> Do có ít nhất 2 nhân viên có cùng tổng doanh số (đồng hạng 3), hàm <code>RANK</code> đánh số <code>3, 3, 5</code> (bỏ qua số 4), khiến <code>VLOOKUP(4, ...)</code> không tìm thấy số 4 và báo <code>#N/A</code>. Cách sửa: dùng công thức tách đồng hạng <code class="cong-thuc">=RANK(E2,$E$2:$E$45)+COUNTIF($E$2:E2,E2)-1</code>.</li>
+          <li><strong>Trường hợp (b):</strong> Do ô <code>Cell link</code> của ComboBox đang đặt ngay trên sheet <code>Final DashBoard</code> bị khóa (hoặc quên gắn tên sheet tính toán vào <code>Cell link</code>). Cách sửa: đặt <code>Cell link</code> trỏ về sheet tính toán chưa khóa (ví dụ <code>Calc02!$B$16</code>), hoặc bỏ tích <em>Locked</em> trong <em>Format Cells → Protection</em> cho riêng ô <code>Cell link</code> trước khi bật <em>Protect Sheet</em>.</li>
+        </ul>
+      </details>
+    </div>
+  </section>
+
+  <section id="c1-nguon">
+    <h2>19. Nguồn tham khảo</h2>
+    <div class="dien-giai">
+      <ul>
+        <li>Bài giảng môn <em>Tin học ứng dụng</em> — Chương 1: <em>Trực quan hóa dữ liệu</em> (Bộ môn Khoa học máy tính, Khoa Hệ thống thông tin quản lý, Trường Đại học Ngân hàng TP.HCM — slide trang 1–175).</li>
+        <li>Bộ dữ liệu thực hành Chương 1 (<code>Data Demo - Trình bày dữ liệu.xlsx</code>, <code>PowerQuery_Ex1_Begin.xlsx</code>, <code>Data_PowerQuery</code>, <code>PowerPivot_Ex_1.xlsx</code>, <code>PowerPivot_Ex2.xlsx</code>, <code>Data_PowerQuery_BigData</code>, <code>Combobox, RadioButton.xlsx</code>, <code>Data_Dashboard.xlsx</code>).</li>
+        <li>Tài liệu kỹ thuật Microsoft Support / Microsoft Learn tham chiếu cho các giới hạn và cú pháp Excel / Power Query / Power Pivot: <em>Data Model specification and limits</em>; <em>Excel specifications and limits</em>; tài liệu hàm <code>VLOOKUP</code>, <code>HLOOKUP</code>, <code>INDEX</code>, <code>MATCH</code>, <code>COUNTIF</code>, <code>COUNTIFS</code>, <code>FREQUENCY</code>, <code>SUMIFS</code>, <code>AVERAGEIFS</code>, <code>TRANSPOSE</code>, <code>RANK</code>, <code>QUARTILE.EXC</code>, <code>QUARTILE.INC</code>, <code>VAR.P</code>, <code>VAR.S</code> và hàm DAX <code>RELATED</code>.</li>
+      </ul>
+    </div>
+
+    <div class="giang-vien">
+      <ul>
+        <li>Sử dụng phần <strong>Bài tập tổng hợp</strong> làm đề ôn tập nhanh cuối chương hoặc kiểm tra quá trình 30 phút trên máy tính.</li>
+        <li>Khuyến khích sinh viên tự kiểm tra lại toàn bộ 5 sheet tính toán (<code>Calc01</code>–<code>Calc05</code>) của Dashboard bằng cách thay đổi thử tháng chọn và chi nhánh trên <code>Final DashBoard</code> sau khi đã bật <em>Protect Sheet</em>.</li>
+      </ul>
+    </div>
+  </section>
+</article>
