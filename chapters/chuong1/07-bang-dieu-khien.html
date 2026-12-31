@@ -1,0 +1,341 @@
+<article class="chapter" data-chapter="1">
+  <h1>Bảng điều khiển (Dashboard)</h1>
+
+  <section id="c1-db-quy-trinh">
+    <h2>13. Khái niệm và quy trình 6 bước thiết kế Bảng điều khiển (Slide trang 119–128, 135)</h2>
+
+    <div class="slide-goc">
+      <p><strong>Slide trang 119–128 &amp; 135:</strong> Để xây dựng một <strong>Bảng điều khiển (Dashboard)</strong> hiệu quả trong Excel, người làm cần nắm vững 3 nhóm kỹ năng cốt lõi (hàm tìm kiếm/logic/thống kê, biểu đồ Charts, và Sparklines — Slide trang 121) và tuân thủ quy trình <strong>6 bước</strong>:</p>
+      <ol>
+        <li><strong>Bước 1 — Xác định mục đích (Slide trang 122):</strong> Trả lời 4 câu hỏi: Bảng điều khiển dùng để làm gì? Dữ liệu gốc là gì, lấy từ đâu, như thế nào? Mức độ sử dụng? Ai sẽ sử dụng?</li>
+        <li><strong>Bước 2 — Chuẩn bị dữ liệu (Slide trang 123–124):</strong> Thu thập dữ liệu (Excel, văn bản/CSV, kết nối CSDL); Làm sạch dữ liệu (khoảng trắng, ký tự thừa, dữ liệu trùng lặp, chuẩn hóa kiểu dữ liệu); Chuyển bảng tính thành <strong>Excel Table</strong> (<strong>Insert → Table</strong>) và quản lý tên bằng <strong>Name Manager</strong> (thẻ <strong>Formulas</strong>).</li>
+        <li><strong>Bước 3 — Phác thảo cấu trúc (Slide trang 125):</strong> Vẽ bố cục sơ bộ (wireframe) các thẻ chỉ số tổng quan ở trên cùng, bảng và biểu đồ phân tích ở giữa và bên dưới.</li>
+        <li><strong>Bước 4 — Tính toán giá trị (Slide trang 126–127):</strong> Lập các bảng tính trung gian từ dữ liệu bước 2 theo đúng nội dung phác thảo ở bước 3 bằng hàm luận lý (<code>IF</code>, <code>IFERROR</code>, <code>AND</code>, <code>OR</code>), hàm dò tìm (<code>VLOOKUP</code>, <code>HLOOKUP</code>, <code>MATCH</code>, <code>INDEX</code>) và hàm thống kê (<code>SUMIFS</code>, <code>AVERAGEIFS</code>, <code>COUNTIFS</code>).</li>
+        <li><strong>Bước 5 — Tạo bảng điều khiển (Slide trang 128):</strong> Kết hợp PivotTable/PivotChart/Slicer, các biểu đồ trực quan (Histogram, Box &amp; Whisker, Bar, Line, Column, Pie, Waterfall) và các công cụ điều khiển tương tác (<strong>ComboBox</strong>, <strong>RadioButton</strong>).</li>
+        <li><strong>Bước 6 — Bảo vệ bảng điều khiển (Slide trang 135):</strong> Dùng <strong>Review → Protect Sheet</strong> (giữ thiết lập mặc định, nhập mật khẩu hai lần giống nhau) để người xem chỉ tương tác được qua các nút điều khiển mà không sửa nhầm công thức hay bố cục.</li>
+      </ol>
+    </div>
+
+    <div class="dien-giai">
+      <p>Nguyên tắc vàng khi thiết kế Dashboard trong Excel là <strong>tách lớp dữ liệu</strong>: lớp dữ liệu thô (<code>Data</code>, <code>Product</code>, <code>Saler</code>) nằm riêng; lớp tính toán trung gian (<code>Calc01</code>–<code>Calc05</code>, <code>ProductByMonth</code>, <code>SalerByMonth</code>) nằm ở các sheet ẩn hoặc tách biệt; và lớp trình bày (<code>Final DashBoard</code>) chỉ chứa thẻ KPI, biểu đồ và các nút điều khiển gọn đẹp.</p>
+    </div>
+
+    <svg viewBox="0 0 360 440" width="360" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Sơ đồ quy trình 6 bước xây dựng Dashboard">
+      <rect x="20" y="10" width="320" height="48" rx="8" fill="#eaf1fb" stroke="#1d4ed8" stroke-width="1.5" />
+      <text x="180" y="39" text-anchor="middle" font-size="13.5" font-weight="bold" fill="#1e3a8a">Bước 1: Xác định mục đích &amp; đối tượng</text>
+      <line x1="180" y1="58" x2="180" y2="74" stroke="#1d4ed8" stroke-width="2" />
+      <polygon points="175,72 180,80 185,72" fill="#1d4ed8" />
+
+      <rect x="20" y="80" width="320" height="48" rx="8" fill="#eaf1fb" stroke="#1d4ed8" stroke-width="1.5" />
+      <text x="180" y="109" text-anchor="middle" font-size="13.5" font-weight="bold" fill="#1e3a8a">Bước 2: Chuẩn bị &amp; làm sạch dữ liệu (Table)</text>
+      <line x1="180" y1="128" x2="180" y2="144" stroke="#1d4ed8" stroke-width="2" />
+      <polygon points="175,142 180,150 185,142" fill="#1d4ed8" />
+
+      <rect x="20" y="150" width="320" height="48" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.5" />
+      <text x="180" y="179" text-anchor="middle" font-size="13.5" font-weight="bold" fill="#065f46">Bước 3: Phác thảo cấu trúc (Wireframe)</text>
+      <line x1="180" y1="198" x2="180" y2="214" stroke="#059669" stroke-width="2" />
+      <polygon points="175,212 180,220 185,212" fill="#059669" />
+
+      <rect x="20" y="220" width="320" height="48" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.5" />
+      <text x="180" y="249" text-anchor="middle" font-size="13.5" font-weight="bold" fill="#065f46">Bước 4: Tính toán giá trị (Hàm thống kê, dò tìm)</text>
+      <line x1="180" y1="268" x2="180" y2="284" stroke="#059669" stroke-width="2" />
+      <polygon points="175,282 180,290 185,282" fill="#059669" />
+
+      <rect x="20" y="290" width="320" height="48" rx="8" fill="#fffbeb" stroke="#d97706" stroke-width="1.5" />
+      <text x="180" y="319" text-anchor="middle" font-size="13.5" font-weight="bold" fill="#b45309">Bước 5: Tạo biểu đồ &amp; Control tương tác</text>
+      <line x1="180" y1="338" x2="180" y2="354" stroke="#d97706" stroke-width="2" />
+      <polygon points="175,352 180,360 185,352" fill="#d97706" />
+
+      <rect x="20" y="360" width="320" height="48" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.5" />
+      <text x="180" y="389" text-anchor="middle" font-size="13.5" font-weight="bold" fill="#6d28d9">Bước 6: Bảo vệ trang (Protect Sheet)</text>
+    </svg>
+  </section>
+
+  <section id="c1-db-controls">
+    <h2>14. Công cụ điều khiển tương tác: ComboBox và RadioButton (Slide trang 129–134)</h2>
+
+    <div class="dinh-chinh">
+      <p><strong>Lưu ý phạm vi dữ liệu:</strong> File <code>Bảng điều khiển - Dashboard/Combobox, RadioButton.xlsx</code> là ví dụ minh họa riêng cho hai công cụ điều khiển với số liệu năm 2020 (doanh số USD theo 5 chi nhánh ở sheet <code>Combobox</code> và số lượng bán theo tháng ở sheet <code>Radio</code>). Số liệu trong file này độc lập hoàn toàn với file chính <code>Data_Dashboard.xlsx</code>, không dùng để đối chiếu chéo.</p>
+    </div>
+
+    <h3 id="c1-db-bat-developer">14.1. Cách bật thẻ Developer trên Excel</h3>
+    <div class="thuc-hanh">
+      <p>Mặc định thẻ <strong>Developer</strong> (chứa nhóm Form Controls để chèn ComboBox và Option Button) bị ẩn trên Excel. Trước khi thực hành, hãy bật thẻ này một lần:</p>
+      <ol>
+        <li>Vào thẻ <strong>File → Options</strong>.</li>
+        <li>Trong cửa sổ <strong>Excel Options</strong>, chọn mục <strong>Customize Ribbon</strong> ở cột trái.</li>
+        <li>Ở danh sách <strong>Main Tabs</strong> bên phải, tìm và tích chọn ô <strong>Developer</strong> → nhấn <strong>OK</strong>.</li>
+      </ol>
+    </div>
+
+    <h3 id="c1-db-combobox">14.2. Trình đơn thả xuống ComboBox (Slide trang 129–131)</h3>
+
+    <div class="slide-goc">
+      <p><strong>Slide trang 129–131:</strong> Lập biểu đồ cột ngang thể hiện doanh số USD năm 2020 cho từng chi nhánh (<code>Cần Thơ</code>, <code>Đà Nẵng</code>, <code>Hà Nội</code>, <code>Hải Phòng</code>, <code>Hồ Chí Minh</code>) từ file <code>Combobox, RadioButton.xlsx</code> (sheet <code>Combobox</code>), điều khiển bằng <strong>ComboBox</strong>.</p>
+    </div>
+
+    <div class="dien-giai">
+      <p><strong>ComboBox (Drop-down list)</strong> giúp người dùng chọn 1 trong nhiều lựa chọn có sẵn mà không chiếm diện tích bảng tính. Cơ chế hoạt động gồm 3 phần nối liền nhau:</p>
+      <ul>
+        <li><strong>Input range:</strong> Danh sách các nhãn hiển thị trong menu thả xuống (<code>$A$4:$A$8</code>).</li>
+        <li><strong>Cell link:</strong> Một ô chứa số thứ tự (<code>$B$10</code>). Khi người dùng chọn mục thứ <code>k</code> trong danh sách, Excel tự ghi số <code>k</code> vào ô <code>$B$10</code>.</li>
+        <li><strong>Hàm trích xuất (<code>INDEX</code>):</strong> Đọc số <code>k</code> ở ô <code>Cell link</code> để kéo đúng dòng dữ liệu thứ <code>k</code> sang vùng vẽ biểu đồ.</li>
+      </ul>
+    </div>
+
+    <div class="thuc-hanh">
+      <ol>
+        <li><strong>Bước 1 — Lập bảng trích xuất bằng <code>INDEX</code> (Slide trang 130):</strong>
+          <ul>
+            <li>Mở sheet <strong>Combobox</strong> trong <code>Combobox, RadioButton.xlsx</code> (bảng nguồn ở <code>A3:D8</code>).</li>
+            <li>Tại <code>A10</code> gõ <code>STT</code>, tại <code>B10</code> nhập <code>1</code>. Sao chép tiêu đề <code>A3:D3</code> (<code>CN | Dell | Lenovo | HP</code>) xuống <code>A12:D12</code>.</li>
+            <li>Tại ô <code>A13</code> (chỉ nhập vào <code>A13</code> trên Microsoft 365), gõ: <code class="cong-thuc">=INDEX($A$4:$D$8,$B$10,0)</code> và nhấn <strong>Enter</strong> để kết quả tràn sang <code>A13:D13</code> (hoặc dùng <code class="cong-thuc">=INDEX($A$4:$D$8,$B$10,COLUMNS($A$13:A13))</code> kéo ngang đến <code>D13</code>). Khi <code>B10 = 1</code>, hàng 13 hiển thị: <code>Cần Thơ | 822,465 | 798,354 | 1,061,240</code>.</li>
+          </ul>
+        </li>
+        <li><strong>Bước 2 — Vẽ biểu đồ cột ngang (Slide trang 130):</strong>
+          <ul>
+            <li>Bôi đen vùng <code>B12:D13</code> → vào thẻ <strong>Insert → Bar Chart → 2-D Clustered Bar</strong>.</li>
+            <li>Để tiêu đề biểu đồ tự đổi theo tên chi nhánh: nhấp vào <strong>Chart Title</strong>, gõ dấu <code>=</code> trên thanh công thức rồi nhấp ô <code>A13</code> → <strong>Enter</strong>.</li>
+          </ul>
+        </li>
+        <li><strong>Bước 3 — Chèn và cấu hình ComboBox (Slide trang 131):</strong>
+          <ul>
+            <li>Vào thẻ <strong>Developer → Controls → Insert</strong> → trong nhóm <strong>Form Controls</strong> chọn biểu tượng <strong>Combo Box</strong> (hình thứ 2 ở hàng trên).</li>
+            <li>Kéo vẽ khung ComboBox lên trang tính. Nhấp chuột phải vào ComboBox → chọn <strong>Format Control…</strong> (một số phiên bản hiển thị <em>Format Object</em>).</li>
+            <li>Trong tab <strong>Control</strong>: điền <strong>Input range:</strong> <code>$A$4:$A$8</code>; điền <strong>Cell link:</strong> <code>$B$10</code> → nhấn <strong>OK</strong>.</li>
+            <li>Nhấp chuột ra ô bất kỳ bên ngoài để thoát chế độ chọn khung, sau đó thử bấm mũi tên chọn <code>Hà Nội</code> (<code>STT = 3</code>): bảng và biểu đồ lập tức đổi sang số liệu Hà Nội (<code>1,330,131 | 1,303,747 | 1,769,686</code>).</li>
+          </ul>
+        </li>
+      </ol>
+    </div>
+
+    <h3 id="c1-db-radiobutton">14.3. Nút tùy chọn RadioButton — Option Button (Slide trang 132–134)</h3>
+
+    <div class="slide-goc">
+      <p><strong>Slide trang 132–134:</strong> Lập biểu đồ đường thể hiện số lượng sản phẩm bán ra theo 12 tháng cho từng hãng (<code>Dell</code>, <code>Lenovo</code>, <code>HP</code>) từ sheet <code>Radio</code>, điều khiển bằng 3 nút tùy chọn (<strong>Option Button / RadioButton</strong>) cùng liên kết về ô chỉ số <code>$B$15</code>.</p>
+    </div>
+
+    <div class="dien-giai">
+      <p><strong>Option Button (RadioButton)</strong> dùng khi chỉ có vài lựa chọn (thường 2–5 lựa chọn) và bạn muốn người xem nhìn thấy tất cả lựa chọn ngay trên màn hình chỉ với 1 lần nhấp. Khi đặt nhiều Option Button trên cùng một sheet (hoặc trong cùng một Group Box), Excel tự động gắn số thứ tự <code>1, 2, 3…</code> theo thứ tự tạo nút vào chung một ô <code>Cell link</code> và chỉ cho phép chọn 1 nút tại một thời điểm.</p>
+    </div>
+
+    <div class="thuc-hanh">
+      <ol>
+        <li><strong>Bước 1 — Lập bảng dữ liệu trích xuất (Slide trang 133):</strong>
+          <ul>
+            <li>Mở sheet <strong>Radio</strong> (dữ liệu 12 tháng ở <code>A1:D13</code>). Bên dưới tại <code>A15</code> gõ <code>Chỉ số</code>, <code>B15</code> nhập <code>1</code>; <code>A16</code> gõ <code>Tháng</code>, <code>B16</code> nhập <code class="cong-thuc">="Số lượng "&amp;INDEX($B$1:$D$1,1,$B$15)</code>.</li>
+            <li>Cột <code>A17:A28</code> nhập số <code>1</code> đến <code>12</code>. Tại <code>B17</code> nhập công thức: <code class="cong-thuc">=VLOOKUP("Tháng "&amp;A17,$A$2:$D$13,$B$15+1,FALSE)</code> rồi sao chép xuống <code>B28</code>. (Cụm <code>"Tháng "&amp;A17</code> nối thành <code>"Tháng 1"</code>… để khớp cột <code>A</code>, và <code>$B$15+1</code> đổi chỉ số 1–3 thành cột 2–4 của bảng nguồn).</li>
+          </ul>
+        </li>
+        <li><strong>Bước 2 — Vẽ biểu đồ đường (Slide trang 133):</strong> Chọn <code>A16:B28</code> (hoặc chọn <code>B16:B28</code> rồi gắn nhãn trục ngang <code>A17:A28</code>) → vào thẻ <strong>Insert → Line Chart → 2-D Line</strong>. Liên kết Chart Title với ô <code>B16</code>.</li>
+        <li><strong>Bước 3 — Chèn 3 nút Option Button (Slide trang 134):</strong>
+          <ul>
+            <li>Vào thẻ <strong>Developer → Insert → Form Controls → Option Button</strong> (biểu tượng hình tròn có chấm đen ở giữa).</li>
+            <li>Vẽ lần lượt 3 nút bên dưới biểu đồ; nhấp chuột phải chọn <strong>Edit Text</strong> để sửa chữ thành <code>Dell</code>, <code>Lenovo</code>, <code>HP</code>.</li>
+            <li>Nhấp chuột phải vào một nút bất kỳ → <strong>Format Control… → Control → Cell link:</strong> <code>$B$15</code> → nhấn <strong>OK</strong> (các nút còn lại trên cùng trang tính sẽ tự động dùng chung <code>Cell link = $B$15</code>).</li>
+          </ul>
+        </li>
+      </ol>
+    </div>
+
+    <div class="loi-thuong-gap">
+      <ul>
+        <li><strong>Chọn nhầm ActiveX Controls thay vì Form Controls:</strong> Trong menu <em>Developer → Insert</em> có 2 hàng là <em>Form Controls</em> (hàng trên) và <em>ActiveX Controls</em> (hàng dưới). Luôn dùng <strong>Form Controls</strong> (hàng trên) để thiết lập nhanh qua <em>Format Control</em> mà không cần viết VBA.</li>
+        <li><strong>Hai nhóm RadioButton trên cùng một trang tính tranh nhau chọn:</strong> Nếu bạn đặt cả nhóm RadioButton chọn hãng (Dell/Lenovo/HP) và một nhóm RadioButton khác (như chọn chi nhánh) trên cùng trang tính mà không bọc trong <strong>Group Box (XYZ)</strong> của Form Controls, tất cả các nút sẽ bị gộp chung thành 1 nhóm (bấm nút bên này sẽ tắt nút bên kia). Khi có từ 2 nhóm Option Button trở lên trên cùng sheet, phải vẽ mỗi nhóm vào trong một khung <strong>Group Box</strong> riêng.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="c1-db-thuc-hanh">
+    <h2>15. Thực hành xây dựng Dashboard cửa hàng máy tính (Slide trang 136–173)</h2>
+
+    <div class="slide-goc">
+      <p><strong>Slide trang 136–137:</strong> Xây dựng hoàn chỉnh Bảng điều khiển (<code>Final DashBoard</code>) cho cửa hàng bán máy tính Dell, Lenovo, HP từ file <code>Bảng điều khiển - Dashboard/Data_Dashboard.xlsx</code> gồm 5 cụm thông tin tương ứng 5 bước tính toán (<code>Calc01</code>–<code>Calc05</code> + <code>ProductByMonth</code> + <code>SalerByMonth</code>).</p>
+    </div>
+
+    <div class="dinh-chinh">
+      <p><strong>Đính chính quan trọng về cấu trúc file <code>Data_Dashboard.xlsx</code> và các công thức trên slide:</strong></p>
+      <ul>
+        <li><strong>Chỉ sử dụng sheet <code>Data</code> (tên bảng <code>Table1</code>) cùng hai bảng tra cứu <code>Product</code> và <code>Saler</code>:</strong> Sheet <code>SaleReport</code> trong file không khớp hoàn toàn về mã nhân viên, mã sản phẩm và số lượng với sheet <code>Data</code>, vì vậy không dùng sheet <code>SaleReport</code> để tính toán.</li>
+        <li><strong>Sai lệch tên cột trong sheet <code>Data</code>:</strong> Trên ảnh Slide trang 136, một số cột của sheet <code>Data</code> đã bị ẩn nên các công thức dạng chữ cái cột ở Slide trang 143 và 153 bị lệch so với file thật. Trong file <code>Data_Dashboard.xlsx</code>, vị trí cột thật của sheet <code>Data</code> là:
+          <code>E = MON</code>, <code>J = SalerID</code>, <code>L = BranchID</code>, <code>N = ProductID</code>, <code>Q = ProductBrand</code>, <code>S = Quantity</code>, <code>U = Total</code>. (Ưu tiên dùng tên cột Table như <code>Table1[Quantity]</code>, <code>Table1[Total]</code> để tránh sai cột).</li>
+      </ul>
+    </div>
+
+    <h3 id="c1-db-buoc1">15.1. Bước 1 — Thẻ KPI tổng quan theo tháng: Calc01, ProductByMonth, SalerByMonth (Slide trang 138–160)</h3>
+
+    <div class="thuc-hanh">
+      <p><strong>A. Tạo sheet <code>Calc01</code> — Tổng doanh số &amp; Số đơn hàng theo tháng (Slide trang 139–141):</strong></p>
+      <ol>
+        <li>Tạo sheet mới đặt tên <code>Calc01</code>. Tạo bảng <code>A1:E13</code> với tiêu đề: <code>Tháng | Tổng doanh số | Số đơn hàng | Sản phẩm bán chạy | Nhân viên tốt nhất</code>; cột <code>A2:A13</code> nhập các số từ <code>1</code> đến <code>12</code>.</li>
+        <li>Tại <code>B2</code> (tổng doanh số tháng 1), nhập: <code class="cong-thuc">=SUMIF(Table1[MON],A2,Table1[Total])</code> rồi kéo xuống <code>B13</code>.</li>
+        <li>Tại <code>C2</code> (số đơn hàng tháng 1), nhập: <code class="cong-thuc">=COUNTIF(Table1[MON],A2)</code> rồi kéo xuống <code>C13</code>. <em>(Đính chính Slide trang 140: slide gõ thừa một dấu <code>=</code> là <code>==COUNTIF(...)</code>, cần bỏ bớt một dấu <code>=</code>).</em></li>
+      </ol>
+
+      <p><strong>B. Tạo sheet <code>ProductByMonth</code> — Sản phẩm bán chạy nhất từng tháng (Slide trang 142–151):</strong></p>
+      <ol>
+        <li>Tạo sheet mới tên <code>ProductByMonth</code>. Lập bảng <code>A1:O25</code>:
+          <ul>
+            <li>Cột <code>A</code> (<code>STT</code>): <code>1..24</code>. Cột <code>B</code> (<code>ID</code>): sao chép 24 mã sản phẩm <code>L001..D009</code> từ <code>Product!B2:B25</code>.</li>
+            <li>Hàng 1 từ <code>C1:N1</code>: nhập số <code>1..12</code>. Ô <code>O1</code>: nhập số <strong><code>13</code></strong>; cột <code>O2:O25</code> lặp lại 24 mã sản phẩm <code>L001..D009</code> (nếu dùng cách <code>VLOOKUP</code> của slide).</li>
+          </ul>
+        </li>
+        <li>Tại ô <code>C2</code>, nhập công thức tính <strong>tổng số lượng bán</strong> của sản phẩm <code>B2</code> trong tháng <code>C1</code>:
+          <code class="cong-thuc">=SUMIFS(Data!$S:$S,Data!$E:$E,C$1,Data!$N:$N,$B2)</code>
+          <em>(hoặc viết theo Structured Reference: <code class="cong-thuc">=SUMIFS(Table1[Quantity],Table1[MON],C$1,Table1[ProductID],$B2)</code>)</em>. Sao chép công thức cho toàn bộ vùng <code>C2:N25</code>.
+          <div class="dinh-chinh">
+            <p><strong>Đính chính so với Slide trang 143–144:</strong> Slide ghi nhầm vị trí nhập là ô <code>C1</code> (đúng phải là <code>C2</code>), ghi lẫn chữ "doanh số" thay vì "số lượng", và viết công thức <code>=SUMIFS(Data!$Q:$Q,Data!$C:$C,C$1,Data!$L:$L,$B2)</code> không khớp cột thật của sheet <code>Data</code>.</p>
+          </div>
+        </li>
+        <li>Tại hàng 26 (<code>Max value=</code>): ô <code>C26</code> nhập <code class="cong-thuc">=MAX(C2:C25)</code> và kéo sang <code>N26</code>.</li>
+        <li>Tại hàng 27 (<code>Max name=</code>): ô <code>C27</code> tìm mã sản phẩm bán chạy nhất bằng một trong hai cách (kéo sang <code>N27</code>):
+          <ul>
+            <li><em>Cách trên slide (Slide trang 146):</em> <code class="cong-thuc">=VLOOKUP(C26,C2:$O$25,$O$1+1-C1,FALSE)</code>. <strong>Giải thích:</strong> Vì <code>VLOOKUP</code> chỉ dò ở cột đầu tiên của vùng chọn (cột <code>C</code>, <code>D</code>… khi kéo ngang) nên phải đặt cột mã sản phẩm lặp lại ở cột <code>O</code> (cột thứ 13). Biểu thức <code>$O$1+1-C1</code> (chỉ chạy đúng khi <code>C1:N1</code> là các số <code>1..12</code> và <code>O1 = 13</code>) giúp tự động đếm số cột từ cột tháng hiện tại tới cột <code>O</code> (tháng 1 là <code>14−1=13</code> cột, tháng 12 là <code>14−12=2</code> cột).</li>
+            <li><em>Cách INDEX/MATCH dễ hiểu hơn (khuyên dùng, không cần cột phụ O):</em> <code class="cong-thuc">=INDEX($B$2:$B$25,MATCH(C26,C2:C25,0))</code>.</li>
+          </ul>
+        </li>
+        <li>Lập bảng chuyển vị dọc <code>Q1:T13</code> (<code>Tháng | Sản phẩm bán chạy | Doanh số | Thông tin chi tiết</code>; <code>Q2:Q13</code> = <code>1..12</code>):
+          <ul>
+            <li><strong>Đính chính Slide trang 149:</strong> Slide ghi vùng đích là <code>R2:R12</code> và <code>S2:S12</code> (chỉ 11 ô, thiếu tháng 12); vùng đúng phải đủ <strong>12 ô: <code>R2:R13</code> và <code>S2:S13</code></strong>.</li>
+            <li>Trên <strong>Microsoft 365</strong>, chỉ cần đặt con trỏ tại <code>R2</code> gõ <code class="cong-thuc">=TRANSPOSE(C27:N27)</code> → nhấn <strong>Enter</strong> (tự tràn xuống <code>R13</code>); tại <code>S2</code> gõ <code class="cong-thuc">=TRANSPOSE(C26:N26)</code> → nhấn <strong>Enter</strong> (tự tràn xuống <code>S13</code>), không cần tự gõ cặp ngoặc nhọn <code>{}</code> hay nhấn <code>Ctrl+Shift+Enter</code>.</li>
+            <li>Tại <code>T2</code> (kéo xuống <code>T13</code>), dùng dấu nháy thẳng <code>" "</code> (thay cho dấu nháy cong <code>” ”</code> trên slide để tránh lỗi <code>#NAME?</code>):
+              <code class="cong-thuc">=VLOOKUP(R2,Product!$B$2:$F$25,3,FALSE)&amp;" "&amp;VLOOKUP(R2,Product!$B$2:$F$25,2,FALSE)</code>.</li>
+          </ul>
+        </li>
+        <li>Quay lại sheet <code>Calc01</code>, tại ô <code>D2</code> nhập <code class="cong-thuc">=ProductByMonth!T2</code> và kéo xuống <code>D13</code> (Slide trang 151).</li>
+      </ol>
+
+      <p><strong>C. Tạo sheet <code>SalerByMonth</code> — Nhân viên có doanh số cao nhất từng tháng (Slide trang 152–155):</strong></p>
+      <ol>
+        <li>Tạo sheet mới tên <code>SalerByMonth</code>, bố cục tương tự <code>ProductByMonth</code> nhưng gồm <strong>44 nhân viên</strong> (<code>A1:O45</code>, mã nhân viên từ <code>Saler!B2:B45</code> đặt ở <code>B2:B45</code> và lặp lại ở <code>O2:O45</code> nếu dùng cách VLOOKUP, với <code>O1 = 13</code>).</li>
+        <li>Tại <code>C2</code> (sao chép cho <code>C2:N45</code>), tính tổng <strong>doanh số</strong> của nhân viên <code>B2</code> trong tháng <code>C1</code>:
+          <code class="cong-thuc">=SUMIFS(Data!$U:$U,Data!$E:$E,C$1,Data!$J:$J,$B2)</code>
+          <em>(hoặc <code class="cong-thuc">=SUMIFS(Table1[Total],Table1[MON],C$1,Table1[SalerID],$B2)</code>)</em>.
+          <div class="dinh-chinh">
+            <p><strong>Đính chính so với Slide trang 153:</strong> Slide viết <code>=SUMIFS(Data!$S:$S,Data!$H:$H,$B2,Data!$C:$C,C$1)</code> — sai cả cột doanh số (<code>S</code> là Quantity, cột doanh số thật là <code>U</code>) lẫn hai cột điều kiện (thật là <code>E</code> và <code>J</code>).</p>
+          </div>
+        </li>
+        <li>Tại <code>C46</code>: <code class="cong-thuc">=MAX(C2:C45)</code> (kéo sang <code>N46</code>). Tại <code>C47</code>: <code class="cong-thuc">=VLOOKUP(C46,C2:$O$45,$O$1+1-C1,FALSE)</code> hoặc cách <code>INDEX/MATCH</code> khuyên dùng: <code class="cong-thuc">=INDEX($B$2:$B$45,MATCH(C46,C2:C45,0))</code>.</li>
+        <li>Bảng chuyển vị dọc <code>Q1:T13</code>: tại <code>R2</code> nhập <code class="cong-thuc">=TRANSPOSE(C47:N47)</code> (tràn đủ 12 ô <code>R2:R13</code>), tại <code>S2</code> nhập <code class="cong-thuc">=TRANSPOSE(C46:N46)</code> (<code>S2:S13</code>), tại <code>T2</code> (kéo xuống <code>T13</code>) nhập <code class="cong-thuc">=VLOOKUP(R2,Saler!$B$2:$D$45,2,FALSE)</code>.</li>
+        <li>Quay lại sheet <code>Calc01</code>, tại <code>E2</code> nhập <code class="cong-thuc">=SalerByMonth!T2</code> và kéo xuống <code>E13</code>.</li>
+      </ol>
+
+      <p><strong>D. Trích xuất dòng tháng được chọn trên <code>Calc01</code> và đưa lên <code>Final DashBoard</code> (Slide trang 156–160):</strong></p>
+      <ol>
+        <li>Trên <code>Calc01</code>: gõ <code>Tháng chọn</code> ở <code>A15</code>, nhập <code>1</code> ở <code>B15</code>. Đặt tiêu đề ở <code>B17:E17</code>.</li>
+        <li>Tại <code>B18</code> (nhập riêng vào <code>B18</code> để spill sang <code>E18</code> trên Microsoft 365): <code class="cong-thuc">=INDEX(B2:E13,$B$15,0)</code>; hoặc nhập tại <code>B18</code> công thức <code class="cong-thuc">=INDEX(B2:B13,$B$15,0)</code> và kéo ngang sang <code>E18</code> như Slide trang 157.</li>
+        <li>Chèn ComboBox trên <code>Calc01</code> với <strong>Input range:</strong> <code>$A$2:$A$13</code> và <strong>Cell link:</strong> <code>$B$15</code> (Slide trang 159).</li>
+        <li>Tạo sheet <code>Final DashBoard</code> (hoặc dùng sheet <code>DashBoard</code>), sao chép ComboBox đặt tại <code>A1</code> và cấu hình lại: <strong>Input range:</strong> <code>Calc01!$A$2:$A$13</code>, <strong>Cell link:</strong> <code>Calc01!$B$15</code> (Slide trang 160).</li>
+        <li>Tạo 4 thẻ KPI tại <code>A3</code>, <code>D3</code>, <code>G3</code>, <code>K3</code> với công thức lần lượt: <code class="cong-thuc">=Calc01!B18</code>, <code class="cong-thuc">=Calc01!C18</code>, <code class="cong-thuc">=Calc01!D18</code>, <code class="cong-thuc">=Calc01!E18</code>.</li>
+      </ol>
+    </div>
+
+    <h3 id="c1-db-buoc2">15.2. Bước 2 — Bảng thống kê theo Chi nhánh: Calc02 (Slide trang 161–163)</h3>
+
+    <div class="thuc-hanh">
+      <ol>
+        <li>Tạo sheet mới đặt tên <code>Calc02</code>. Lập bảng <code>A1:D14</code> gồm các cột: <code>Tháng</code> (<code>1..12</code> ở <code>A2:A13</code>, chữ <code>Tổng</code> ở <code>A14</code>), <code>Số đơn hàng</code> (<code>B</code>), <code>Số sản phẩm</code> (<code>C</code>), <code>Doanh thu</code> (<code>D</code>).</li>
+        <li>Tại <code>A16</code> gõ <code>STT</code>, <code>B16</code> nhập <code>1</code>; <code>A17</code> gõ <code>CN</code>, <code>B17</code> nhập: <code class="cong-thuc">=INDEX(Saler!$G$2:$G$6,$B$16,0)</code> (trích tên chi nhánh từ cột <code>G</code> của sheet <code>Saler</code>).</li>
+        <li>Tại hàng 2, nhập các công thức rồi sao chép xuống hàng 13:
+          <ul>
+            <li><code>B2</code>: <code class="cong-thuc">=COUNTIFS(Table1[BranchName],$B$17,Table1[MON],A2)</code></li>
+            <li><code>C2</code>: <code class="cong-thuc">=SUMIFS(Table1[Quantity],Table1[BranchName],$B$17,Table1[MON],A2)</code></li>
+            <li><code>D2</code>: <code class="cong-thuc">=SUMIFS(Table1[Total],Table1[BranchName],$B$17,Table1[MON],A2)</code></li>
+          </ul>
+        </li>
+        <li>Tại hàng 14 (<code>Tổng</code>), tính tổng các cột <code>B14:D14</code> bằng <code class="cong-thuc">=SUM(B2:B13)</code>, <code class="cong-thuc">=SUM(C2:C13)</code>, <code class="cong-thuc">=SUM(D2:D13)</code>.</li>
+        <li>Sao chép bảng <code>A1:D14</code> sang sheet <code>Final DashBoard</code>, cập nhật tham chiếu <code>$B$17</code> thành <code>Calc02!$B$17</code>, rồi chèn ComboBox chọn chi nhánh đặt cạnh nhãn <code>Chi nhánh:</code> với <strong>Input range:</strong> <code>Saler!$G$2:$G$6</code> và <strong>Cell link:</strong> <code>Calc02!$B$16</code> (Slide trang 163).</li>
+      </ol>
+    </div>
+
+    <h3 id="c1-db-buoc3">15.3. Bước 3 — Biểu đồ cột Laptop / Desktop theo hãng: Calc03 (Slide trang 164–165)</h3>
+
+    <div class="thuc-hanh">
+      <ol>
+        <li>Tạo sheet mới đặt tên <code>Calc03</code>. Lập bảng <code>A1:C4</code> gồm tiêu đề <code>Branch | Laptop | Desktop</code> và 3 dòng hãng <code>Dell</code>, <code>Lenovo</code>, <code>HP</code> tại <code>A2:A4</code>.</li>
+        <li>Tại ô <code>B2</code>, nhập công thức: <code class="cong-thuc">=SUMIFS(Table1[Quantity],Table1[ProductType],B$1,Table1[ProductBrand],$A2)</code> rồi sao chép cho toàn vùng <code>B2:C4</code>.</li>
+        <li>Bôi đen <code>A1:C4</code> → <strong>Insert → Column Chart → 2-D Clustered Column</strong> → cắt/sao chép biểu đồ sang sheet <code>Final DashBoard</code>.</li>
+      </ol>
+    </div>
+
+    <h3 id="c1-db-buoc4">15.4. Bước 4 — Biểu đồ đường sản lượng theo hãng &amp; RadioButton: Calc04 (Slide trang 166–169)</h3>
+
+    <div class="dinh-chinh">
+      <p><strong>Đính chính công thức ở Slide trang 167–168:</strong> Slide ghi <code>[B2]=SUMIFS(Table1[Quantity],Table1[MON],$A$2:$A$13,Table1[ProductBrand],B$1)</code>. Truyền cả vùng <code>$A$2:$A$13</code> làm tiêu chí tại <code>B2</code> sẽ gây lỗi <code>#SPILL!</code> khi sao chép xuống dưới; tiêu chí tháng đúng tại <code>B2</code> phải là ô đơn lẻ <strong><code>$A2</code></strong>.</p>
+    </div>
+
+    <div class="thuc-hanh">
+      <ol>
+        <li>Tạo sheet mới đặt tên <code>Calc04</code>. Lập bảng <code>A1:E13</code> với 5 cột: <code>Tháng | Dell | Lenovo | HP | Tất cả</code>; cột <code>A2:A13</code> nhập <code>1..12</code>.</li>
+        <li>Tại ô <code>B2</code>, nhập: <code class="cong-thuc">=SUMIFS(Table1[Quantity],Table1[MON],$A2,Table1[ProductBrand],B$1)</code> rồi kéo xuống <code>B13</code> và sang phải đến cột <code>D</code> (<code>HP</code>).</li>
+        <li>Tại ô <code>E2</code> (cột <code>Tất cả</code>), nhập <code class="cong-thuc">=SUM(B2:D2)</code> (hoặc <code class="cong-thuc">=SUMIFS(Table1[Quantity],Table1[MON],$A2)</code>) rồi kéo xuống <code>E13</code>.</li>
+        <li>Lập bảng trích xuất vẽ biểu đồ tại <code>A15:B28</code>: <code>A15</code> = <code>Hãng</code>, <code>B15</code> = <code>1</code>, <code>A16</code> = <code>Tháng</code>, <code>B16</code> = <code class="cong-thuc">=INDEX($B$1:$E$1,1,$B$15)</code>, <code>A17:A28</code> = <code>1..12</code>. Tại <code>B17</code> nhập <code class="cong-thuc">=INDEX($B$2:$E$13,A17,$B$15)</code> và kéo xuống <code>B28</code>.</li>
+        <li>Vẽ biểu đồ đường cho <code>A16:B28</code> (liên kết Chart Title với ô <code>B16</code>). Chèn 4 nút <strong>Option Button</strong> (<code>Dell</code>, <code>Lenovo</code>, <code>HP</code>, <code>Tất cả</code>), cấu hình <strong>Cell link:</strong> <code>Calc04!$B$15</code>.</li>
+        <li>Sao chép biểu đồ và 4 nút Option Button sang <code>Final DashBoard</code>, kiểm tra lại thuộc tính <strong>Format Control → Cell link</strong> của các nút để bảo đảm vẫn trỏ đúng về <code>Calc04!$B$15</code> (Slide trang 169).</li>
+      </ol>
+    </div>
+
+    <h3 id="c1-db-buoc5">15.5. Bước 5 — Top 5 nhân viên xuất sắc nhất: Calc05 &amp; Hoàn thiện (Slide trang 170–173)</h3>
+
+    <div class="dinh-chinh">
+      <p><strong>Đính chính và xử lý đồng hạng ở Slide trang 171:</strong></p>
+      <ul>
+        <li>Slide trang 171 ghi <code>[C2]=RANK(E2,E2:E45)</code> — <strong>thiếu dấu <code>$</code> cố định vùng xếp hạng</strong>. Nếu kéo xuống mà không khóa <code>$E$2:$E$45</code>, vùng so sánh sẽ bị trượt sai lệch. Công thức đúng là <code class="cong-thuc">=RANK(E2,$E$2:$E$45)</code>.</li>
+        <li><strong>Lỗi đồng hạng làm VLOOKUP báo <code>#N/A</code>:</strong> Do cột <code>Tổng doanh số</code> dùng <code>ROUND(..., -6)</code> làm tròn đến hàng triệu, nếu có 2 nhân viên bằng doanh số sau khi làm tròn (ví dụ cùng hạng <code>3</code>), hàm <code>RANK</code> sẽ bỏ qua số <code>4</code> (nhảy từ <code>3</code> sang <code>5</code>). Khi bảng Top 5 dùng <code class="cong-thuc">=VLOOKUP(G2,$C$2:$D$45,2,FALSE)</code> để tìm hạng <code>4</code>, Excel sẽ báo <strong><code>#N/A</code></strong>.</li>
+        <li><strong>Cách chống trùng hạng:</strong> Thay công thức xếp hạng tại <code>C2</code> thành: <code class="cong-thuc">=RANK(E2,$E$2:$E$45)+COUNTIF($E$2:E2,E2)-1</code> (người có cùng doanh số gặp sau sẽ tự động cộng thêm <code>1</code> để thứ hạng luôn liên tục <code>1, 2, 3, 4, 5…</code>).</li>
+      </ul>
+    </div>
+
+    <div class="thuc-hanh">
+      <ol>
+        <li>Tạo sheet mới đặt tên <code>Calc05</code>. Lập bảng 5 cột <code>A1:E45</code>: <code>STT | ID | Xếp hạng | Họ và tên | Tổng doanh số</code> (sao chép <code>STT</code>, <code>ID</code>, <code>Họ và tên</code> của 44 nhân viên từ sheet <code>Saler</code>).</li>
+        <li>Tại <code>E2</code> (kéo xuống <code>E45</code>), nhập: <code class="cong-thuc">=ROUND(SUMIFS(Table1[Total],Table1[SalerID],B2),-6)</code>.</li>
+        <li>Tại <code>C2</code> (kéo xuống <code>C45</code>), nhập: <code class="cong-thuc">=RANK(E2,$E$2:$E$45)+COUNTIF($E$2:E2,E2)-1</code>.</li>
+        <li>Lập bảng Top 5 tại <code>G1:I6</code> (<code>STT | Họ và tên | Tổng doanh số</code>; <code>G2:G6</code> nhập <code>1..5</code>):
+          <ul>
+            <li>Tại <code>H2</code> (kéo xuống <code>H6</code>): <code class="cong-thuc">=VLOOKUP(G2,$C$2:$D$45,2,FALSE)</code>.</li>
+            <li>Tại <code>I2</code> (kéo xuống <code>I6</code>): <code class="cong-thuc">=VLOOKUP(H2,$D$2:$E$45,2,FALSE)</code>.</li>
+          </ul>
+        </li>
+        <li>Chọn vùng <code>H1:I6</code> → <strong>Insert → Bar Chart → 2-D Clustered Bar</strong>. Nhấp chuột phải vào trục tên nhân viên → <strong>Format Axis → Categories in reverse order</strong> để nhân viên hạng 1 nằm ở trên cùng (hoặc nhập <code>G2:G6</code> theo thứ tự <code>5, 4, 3, 2, 1</code> như hình Slide trang 171 để hạng 1 nằm dưới cùng tùy mẫu trình bày).</li>
+        <li>Sao chép biểu đồ sang <code>Final DashBoard</code>, căn chỉnh bố cục, màu sắc và phông chữ đồng bộ (Slide trang 172–173).</li>
+        <li><strong>Bước 6 — Bảo vệ Dashboard:</strong> Chọn sheet <code>Final DashBoard</code> → thẻ <strong>Review → Protect Sheet</strong> → giữ nguyên thiết lập mặc định → nhập mật khẩu 2 lần → <strong>OK</strong>.</li>
+      </ol>
+    </div>
+
+    <div class="loi-thuong-gap">
+      <ul>
+        <li><strong>Bấm ComboBox hoặc RadioButton trên <code>Final DashBoard</code> bị báo lỗi sheet đang khóa:</strong> Khi bảo vệ trang bằng <em>Protect Sheet</em>, nếu ô <code>Cell link</code> đặt trên chính sheet bị khóa mà không mở khóa ô đó (<em>Format Cells → Protection → bỏ tích Locked</em>), nút điều khiển sẽ không ghi được số mới. Đặt <code>Cell link</code> ở các sheet tính toán riêng (<code>Calc01</code>, <code>Calc02</code>, <code>Calc04</code>) giúp khóa <code>Final DashBoard</code> mà mọi nút vẫn bấm bình thường.</li>
+        <li><strong>Quên cập nhật tên sheet trong <code>Cell link</code> khi sao chép Control từ sheet tính toán sang <code>Final DashBoard</code>:</strong> Nếu <code>Cell link</code> chỉ ghi <code>$B$15</code> (thiếu tên sheet <code>Calc04!</code>), sau khi dán sang <code>Final DashBoard</code>, nút điều khiển sẽ ghi vào ô <code>B15</code> của <code>Final DashBoard</code> làm biểu đồ không đổi. Luôn kiểm tra lại <code>Cell link</code> có tiền tố tên sheet (<code>Calc01!$B$15</code>, <code>Calc02!$B$16</code>, <code>Calc04!$B$15</code>).</li>
+      </ul>
+    </div>
+
+    <div class="tu-kiem-tra">
+      <p><strong>Câu 1:</strong> Trong sheet <code>ProductByMonth</code> (Slide trang 146), công thức <code class="cong-thuc">=VLOOKUP(C26,C2:$O$25,$O$1+1-C1,FALSE)</code> dựa vào điều kiện nào ở hàng 1 để chạy đúng, và có thể thay bằng cặp hàm nào để không cần cột phụ <code>O</code>?</p>
+      <details>
+        <summary>Xem đáp án</summary>
+        <p>Công thức chạy đúng chỉ khi <code>C1:N1</code> là các số liên tiếp <code>1..12</code> và ô <code>O1</code> là số <code>13</code>. Có thể thay bằng <code class="cong-thuc">=INDEX($B$2:$B$25,MATCH(C26,C2:C25,0))</code> để tìm trực tiếp mã sản phẩm bán chạy nhất mà không cần tạo thêm cột <code>O</code>.</p>
+      </details>
+
+      <p><strong>Câu 2:</strong> Trong sheet <code>Calc05</code>, vì sao công thức <code class="cong-thuc">=RANK(E2,E2:E45)</code> của slide bị sai khi sao chép xuống dưới, và trường hợp đồng hạng gây ra lỗi gì?</p>
+      <details>
+        <summary>Xem đáp án</summary>
+        <p>Thiếu dấu <code>$</code> cố định vùng <code>$E$2:$E$45</code> khiến vùng xếp hạng bị trượt xuống khi sao chép. Ngoài ra, nếu hai nhân viên có cùng tổng doanh số (đặc biệt sau khi làm tròn bằng <code>ROUND</code>), hàm <code>RANK</code> sẽ gán trùng một hạng và bỏ trống hạng kế tiếp, làm hàm <code>VLOOKUP</code> tìm thứ hạng ở bảng Top 5 báo lỗi <code>#N/A</code>. Khắc phục bằng công thức <code class="cong-thuc">=RANK(E2,$E$2:$E$45)+COUNTIF($E$2:E2,E2)-1</code>.</p>
+      </details>
+
+      <p><strong>Câu 3:</strong> Tại sao khi bảo vệ <code>Final DashBoard</code> bằng <strong>Protect Sheet</strong>, các nút ComboBox và RadioButton vẫn hoạt động được nếu <code>Cell link</code> trỏ về <code>Calc01!$B$15</code> hoặc <code>Calc04!$B$15</code>?</p>
+      <details>
+        <summary>Xem đáp án</summary>
+        <p>Vì <code>Protect Sheet</code> chỉ khóa chỉnh sửa trên sheet <code>Final DashBoard</code>; các ô <code>Cell link</code> nằm ở những sheet tính toán khác (<code>Calc01</code>, <code>Calc02</code>, <code>Calc04</code>) không bị khóa nên các điều khiển vẫn ghi được giá trị chỉ số vào đó và biểu đồ vẫn cập nhật bình thường.</p>
+      </details>
+    </div>
+
+    <div class="giang-vien">
+      <ul>
+        <li>Chốt với sinh viên ngay đầu buổi thực hành Dashboard: chỉ sử dụng sheet <code>Data</code> (<code>Table1</code>), không đối chiếu với sheet <code>SaleReport</code> vì số liệu hai sheet này không khớp nhau; đồng thời nhắc sinh viên kiểm tra đúng các cột thật (<code>E=MON</code>, <code>J=SalerID</code>, <code>L=BranchID</code>, <code>N=ProductID</code>, <code>Q=ProductBrand</code>, <code>S=Quantity</code>, <code>U=Total</code>) hoặc dùng tên cột Table.</li>
+        <li>Dành thời gian giải thích lỗi đồng hạng của <code>RANK</code> và lỗi lệch chiều <code>TRANSPOSE</code> (12 ô thay vì 11 ô), đây là hai điểm sinh viên hay vướng nhất khi làm bài Dashboard hoàn chỉnh.</li>
+        <li>Nhắc sinh viên tách bạch file <code>Combobox, RadioButton.xlsx</code> (chỉ để luyện hai control) với file <code>Data_Dashboard.xlsx</code>.</li>
+      </ul>
+    </div>
+  </section>
+</article>
